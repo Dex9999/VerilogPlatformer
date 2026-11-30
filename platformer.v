@@ -2132,7 +2132,7 @@ module plat_loop (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, a
 
     // next X = prev_x +/- step, step = 8..31 px
     wire [4:0] r5   = rnd[4:0];
-    wire [7:0] step = (r5 < 5'd20) ? ({3'b000, r5} + 8'd20) : {3'b000, r5};
+    wire [7:0] step = (r5 < 5'd30) ? ({3'b000, r5} + 8'd30) : {3'b000, r5};
     wire [8:0] sum  = {1'b0, prev_x} + {1'b0, step};
     wire [7:0] diff = prev_x - step;
     wire can_add    = (sum <= {1'b0, MAX_X});
