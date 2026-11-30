@@ -1,56 +1,3 @@
-
-//module to testbench on
-
-module game_fsm (clock, Resetn, start, sc_done, player_fell, bird_hit, sw_death,
-                 in_idle, in_play, in_over, show_frame, run_objects);
-    input  wire clock, Resetn;
-    input  wire start, sc_done, player_fell, bird_hit, sw_death;
-    output reg  in_idle, in_play, in_over;
-    output wire show_frame, run_objects;
-
-    localparam [1:0] IDLE = 2'd0, GAME_ON = 2'd1, GAME_OVER = 2'd2;
-
-    wire death = sc_done & (player_fell | bird_hit | sw_death);
-
-    reg [1:0] y_Q, Y_D;
-
-    always @(*)
-        case (y_Q)
-            IDLE:      Y_D = start ? GAME_ON : IDLE;
-            GAME_ON:   Y_D = death ? GAME_OVER : GAME_ON;
-            GAME_OVER: Y_D = GAME_OVER;
-            default:   Y_D = IDLE;
-        endcase
-
-    always @(*) begin
-        in_idle = 1'b0; in_play = 1'b0; in_over = 1'b0;
-        case (y_Q)
-            IDLE:      in_idle = 1'b1;
-            GAME_ON:   in_play = 1'b1;
-            GAME_OVER: in_over = 1'b1;
-        endcase
-    end
-
-    always @(posedge clock)
-        if (!Resetn) y_Q <= IDLE;
-        else         y_Q <= Y_D;
-
-    // frozen-frame window
-    reg [16:0] idle_cnt;
-    always @(posedge clock)
-        if (!in_idle || !sc_done)
-            idle_cnt <= 17'd0;
-        else if (!idle_cnt[16])
-            idle_cnt <= idle_cnt + 1'b1;
-
-    assign show_frame  = in_idle & sc_done & ~idle_cnt[16];
-    assign run_objects = in_play | show_frame;
-endmodule
-
-
-//tesbench itself 
-
-
 `timescale 1ns/1ps
 
 module tb_game_fsm;
@@ -247,19 +194,3 @@ module tb_game_fsm;
     end
 
 endmodule
-
-
-
-// run in modelsim
-
-
-vlib work
-vlog game_fsm.v tb_game_fsm.v
-vsim -novopt tb_game_fsm
-add wave -divider FSM
-add wave -radix unsigned sim:/tb_game_fsm/DUT/y_Q
-add wave sim:/tb_game_fsm/clock sim:/tb_game_fsm/Resetn sim:/tb_game_fsm/start
-add wave sim:/tb_game_fsm/sc_done sim:/tb_game_fsm/player_fell sim:/tb_game_fsm/bird_hit sim:/tb_game_fsm/sw_death
-add wave sim:/tb_game_fsm/in_idle sim:/tb_game_fsm/in_play sim:/tb_game_fsm/in_over
-add wave sim:/tb_game_fsm/show_frame sim:/tb_game_fsm/run_objects
-run -all
