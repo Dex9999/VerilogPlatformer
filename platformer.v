@@ -5,14 +5,13 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
                   PS2_CLK, PS2_DAT,
                   AUD_ADCDAT, AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, AUD_XCK, AUD_DACDAT,
                   FPGA_I2C_SCLK, FPGA_I2C_SDAT,
-						HEX0, HEX1, HEX2, HEX3);
+						HEX0, HEX1, HEX2, HEX3, HEX4, HEX5);
 
-    parameter RESOLUTION = "160x120"; // "640x480" "320x240" "160x120"
+    parameter RESOLUTION = "160x120"; // options: "640x480" "320x240" "160x120"
     parameter COLOR_DEPTH = 3;        // 9 6 3
     parameter nX = 8;
     parameter nY = 7;
 
-    //keyboard
     //keyboard
     inout wire PS2_CLK;
     inout wire PS2_DAT;
@@ -91,7 +90,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     output wire FPGA_I2C_SCLK;
     inout  wire FPGA_I2C_SDAT;
 	 
-	 output wire [6:0] HEX0, HEX1, HEX2, HEX3;
+	 output wire [6:0] HEX0, HEX1, HEX2, HEX3, HEX4 ,HEX5;
 
 
     //player x,y to stop overwrites
@@ -153,7 +152,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         .yell(yell_mic),
         .level(mic_level));
 		  
-	assign LEDR = ~mic_level;
+	assign LEDR = mic_level;
 
 
     PS2_Controller PS2 (
@@ -317,15 +316,15 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire [NPL*8-1:0] mp_ox;
     wire [NPL*7-1:0] mp_oy;
 
-    plat_loop #(.X_POS(8'd100), .Y_INIT(7'd99), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP0
+    plat_loop #(.X_POS(8'd25), .Y_INIT(7'd99), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP0
     (platform_resetn, CLOCK_50, mp_gnt[0], mp_req[0], mp_x[7:0],   mp_y[6:0],   mp_color[2:0],   mp_write[0], pl_x, pl_y, mp_ox[7:0],   mp_oy[6:0]);
-    plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd51), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP1
+    plat_loop #(.X_POS(8'd89),  .Y_INIT(7'd51), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP1
     (platform_resetn, CLOCK_50, mp_gnt[1], mp_req[1], mp_x[15:8],  mp_y[13:7],  mp_color[5:3],   mp_write[1], pl_x, pl_y, mp_ox[15:8],  mp_oy[13:7]);
-    plat_loop #(.X_POS(8'd70),  .Y_INIT(7'd75), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP2
+    plat_loop #(.X_POS(8'd57),  .Y_INIT(7'd75), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP2
     (platform_resetn, CLOCK_50, mp_gnt[2], mp_req[2], mp_x[23:16], mp_y[20:14], mp_color[8:6],   mp_write[2], pl_x, pl_y, mp_ox[23:16], mp_oy[20:14]);
-    plat_loop #(.X_POS(8'd70),  .Y_INIT(7'd27), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP3
+    plat_loop #(.X_POS(8'd66),  .Y_INIT(7'd27), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP3
     (platform_resetn, CLOCK_50, mp_gnt[3], mp_req[3], mp_x[31:24], mp_y[27:21], mp_color[11:9],  mp_write[3], pl_x, pl_y, mp_ox[31:24], mp_oy[27:21]);
-    plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP4
+    plat_loop #(.X_POS(8'd45),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP4
     (platform_resetn, CLOCK_50, mp_gnt[4], mp_req[4], mp_x[39:32], mp_y[34:28], mp_color[14:12], mp_write[4], pl_x, pl_y, mp_ox[39:32], mp_oy[34:28]);
 
     // falling ground
@@ -476,17 +475,17 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
 	localparam [22:0] TICK_CLKS = 23'd5000000;   // 0.1 s per point. Use 50000000 for 1 point per second
 
 	reg [22:0] score_tick;
-	reg [3:0]  sd0, sd1, sd2, sd3;               
+	reg [3:0]  sd0, sd1, sd2, sd3,sd4,sd5;               
 
 	always @(posedge CLOCK_50)
 		 if (!Resetn || in_idle) begin   
 			  score_tick <= 23'd0;
-			  sd0 <= 4'd0; sd1 <= 4'd0; sd2 <= 4'd0; sd3 <= 4'd0;
+			  sd0 <= 4'd0; sd1 <= 4'd0; sd2 <= 4'd0; sd3 <= 4'd0; sd4 <= 4'd0; sd5 <= 4'd0;
 		 end
 		 else if (in_play) begin // only count while alive, hold value for GAME_OVER 
 			  if (score_tick == TICK_CLKS - 1) begin
 					score_tick <= 23'd0;
-					if (!(sd3 == 4'd9 && sd2 == 4'd9 && sd1 == 4'd9 && sd0 == 4'd9)) begin  // saturate at 9999
+					if (!(sd5 == 4'd9 && sd4 == 4'd9 && sd3 == 4'd9 && sd2 == 4'd9 && sd1 == 4'd9 && sd0 == 4'd9)) begin  // saturate at 9999
 						 if (sd0 != 4'd9) sd0 <= sd0 + 1'b1;
 						 else begin
 							  sd0 <= 4'd0;
@@ -494,10 +493,21 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
 							  else begin
 									sd1 <= 4'd0;
 									if (sd2 != 4'd9) sd2 <= sd2 + 1'b1;
-									else begin
-										 sd2 <= 4'd0;
-										 sd3 <= sd3 + 1'b1;
-									end
+								   else begin
+										sd2 <= 4'd0;
+										if (sd3 != 4'd9) sd3 <= sd3 + 1'b1;
+										else begin
+											sd3 <= 4'd0;
+											if (sd4 != 4'd9) sd4 <= sd4 + 1'b1;
+											else begin
+												sd4 <= 4'd0;
+												if (sd5 != 4'd9) sd5 <= sd5 + 1'b1;
+												else begin
+													sd5 <= sd5 + 1'b1;
+												end
+											end
+									   end
+										end
 							  end
 						 end
 					end
@@ -510,6 +520,9 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
 	hex7seg H1 (sd1, HEX1);
 	hex7seg H2 (sd2, HEX2);
 	hex7seg H3 (sd3, HEX3);
+	hex7seg H4 (sd4, HEX4);
+	hex7seg H5 (sd5, HEX5);
+	
 	 
     vga_adapter VGA (
             .resetn(Resetn),
