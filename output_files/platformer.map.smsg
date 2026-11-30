@@ -1,5 +1,5 @@
-Info (10281): Verilog HDL Declaration information at platformer.v(29): object "PLAYER_Y" differs only in case from object "player_y" in the same scope File: C:/intelFPGA/platform/platformer.v Line: 29
-Info (10281): Verilog HDL Declaration information at platformer.v(1148): object "GROUND_Y" differs only in case from object "ground_y" in the same scope File: C:/intelFPGA/platform/platformer.v Line: 1148
-Info (10281): Verilog HDL Declaration information at platformer.v(1172): object "I" differs only in case from object "i" in the same scope File: C:/intelFPGA/platform/platformer.v Line: 1172
-Info (10281): Verilog HDL Declaration information at platformer.v(1224): object "pY" differs only in case from object "py" in the same scope File: C:/intelFPGA/platform/platformer.v Line: 1224
-Info (10281): Verilog HDL Declaration information at platformer.v(1914): object "I" differs only in case from object "i" in the same scope File: C:/intelFPGA/platform/platformer.v Line: 1914
+Info (10281): Verilog HDL Declaration information at platformer.v(28): object "PLAYER_Y" differs only in case from object "player_y" in the same scope File: C:/intelFPGA/platformer/platformer.v Line: 28
+Info (10281): Verilog HDL Declaration information at platformer.v(1163): object "GROUND_Y" differs only in case from object "ground_y" in the same scope File: C:/intelFPGA/platformer/platformer.v Line: 1163
+Info (10281): Verilog HDL Declaration information at platformer.v(1187): object "I" differs only in case from object "i" in the same scope File: C:/intelFPGA/platformer/platformer.v Line: 1187
+Info (10281): Verilog HDL Declaration information at platformer.v(1243): object "pY" differs only in case from object "py" in the same scope File: C:/intelFPGA/platformer/platformer.v Line: 1243
+Info (10281): Verilog HDL Declaration information at platformer.v(1945): object "I" differs only in case from object "i" in the same scope File: C:/intelFPGA/platformer/platformer.v Line: 1945
