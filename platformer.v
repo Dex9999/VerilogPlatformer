@@ -11,6 +11,12 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     parameter COLOR_DEPTH = 3;        // 9 6 3
     parameter nX = 8;
     parameter nY = 7;
+	 
+	 // random bits for platform respawn
+	reg [15:0] lfsr = 16'hACE1;     // must never be 0
+	always @(posedge CLOCK_50)
+		 lfsr <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};
+	wire [5:0] rnd = lfsr[5:0];
 
     //keyboard
     inout wire PS2_CLK;
@@ -81,14 +87,14 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     output wire VGA_CLK;
 
     //audio ports
-    input  wire AUD_ADCDAT;
-    inout  wire AUD_BCLK;
-    inout  wire AUD_ADCLRCK;
-    inout  wire AUD_DACLRCK;
-    output wire AUD_XCK;
-    output wire AUD_DACDAT;
-    output wire FPGA_I2C_SCLK;
-    inout  wire FPGA_I2C_SDAT;
+    input  wire AUD_ADCDAT;        // serial audio data FROM the codec's ADC (the mic)
+	 inout  wire AUD_BCLK;          // bit clock (the codec generates it)
+	 inout  wire AUD_ADCLRCK;       // left/right select for the ADC data
+	 inout  wire AUD_DACLRCK;       // left/right select for the DAC data (unused)
+	 output wire AUD_XCK;           // master clock to the codec (made inside Audio_Controller)
+	 output wire AUD_DACDAT;        // serial data TO the codec (speaker, unused)
+	 output wire FPGA_I2C_SCLK;     // I2C clock used by avconf
+	 inout  wire FPGA_I2C_SDAT;     // I2C data used by avconf
 	 
 	 output wire [6:0] HEX0, HEX1, HEX2, HEX3, HEX4 ,HEX5;
 
@@ -105,11 +111,11 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire Resetn = rst_s[1];     // active low, synchronous
 
     //keyboard
-    wire [7:0] ps2_byte;
-    wire       ps2_byte_en;
+    wire [7:0] ps2_byte;  // last byte received
+    wire       ps2_byte_en; // pulse when new byte
 
     // audio chain for microphone
-    wire        audio_in_available;
+    wire        audio_in_available; // high when samples are waiting in the queue
     wire [32:1] left_channel_audio_in;
     wire [32:1] right_channel_audio_in;
     wire        audio_out_allowed;
@@ -127,7 +133,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         .clear_audio_in_memory(1'b0),
         .read_audio_in(read_audio_in),
         .clear_audio_out_memory(1'b0),
-        .left_channel_audio_out(32'd0),
+        .left_channel_audio_out(32'd0), // we don't play any sound
         .right_channel_audio_out(32'd0),
         .write_audio_out(1'b0),
         .AUD_ADCDAT(AUD_ADCDAT),
@@ -152,8 +158,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         .yell(yell_mic),
         .level(mic_level));
 		  
-	assign LEDR = mic_level;
-
+	assign LEDR = mic_level; //see volume on LEDs!
 
     PS2_Controller PS2 (
         .CLOCK_50(CLOCK_50),
@@ -316,18 +321,18 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire [NPL*8-1:0] mp_ox;
     wire [NPL*7-1:0] mp_oy;
 
-    plat_loop #(.X_POS(8'd25), .Y_INIT(7'd99), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP0
-    (platform_resetn, CLOCK_50, mp_gnt[0], mp_req[0], mp_x[7:0],   mp_y[6:0],   mp_color[2:0],   mp_write[0], pl_x, pl_y, mp_ox[7:0],   mp_oy[6:0]);
-    plat_loop #(.X_POS(8'd89),  .Y_INIT(7'd51), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP1
-    (platform_resetn, CLOCK_50, mp_gnt[1], mp_req[1], mp_x[15:8],  mp_y[13:7],  mp_color[5:3],   mp_write[1], pl_x, pl_y, mp_ox[15:8],  mp_oy[13:7]);
-    plat_loop #(.X_POS(8'd57),  .Y_INIT(7'd75), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP2
-    (platform_resetn, CLOCK_50, mp_gnt[2], mp_req[2], mp_x[23:16], mp_y[20:14], mp_color[8:6],   mp_write[2], pl_x, pl_y, mp_ox[23:16], mp_oy[20:14]);
-    plat_loop #(.X_POS(8'd66),  .Y_INIT(7'd27), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP3
-    (platform_resetn, CLOCK_50, mp_gnt[3], mp_req[3], mp_x[31:24], mp_y[27:21], mp_color[11:9],  mp_write[3], pl_x, pl_y, mp_ox[31:24], mp_oy[27:21]);
-    plat_loop #(.X_POS(8'd45),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP4
-    (platform_resetn, CLOCK_50, mp_gnt[4], mp_req[4], mp_x[39:32], mp_y[34:28], mp_color[14:12], mp_write[4], pl_x, pl_y, mp_ox[39:32], mp_oy[34:28]);
-
-    // falling ground
+    plat_loop #(.X_POS(8'd70),  .Y_INIT(7'd99), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP0
+		 (platform_resetn, CLOCK_50, mp_gnt[0], mp_req[0], mp_x[7:0],   mp_y[6:0],   mp_color[2:0],   mp_write[0], pl_x, pl_y, mp_ox[7:0],   mp_oy[6:0],   mp_ox[39:32], rnd);
+	 plat_loop #(.X_POS(8'd124), .Y_INIT(7'd51), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP1
+		 (platform_resetn, CLOCK_50, mp_gnt[1], mp_req[1], mp_x[15:8],  mp_y[13:7],  mp_color[5:3],   mp_write[1], pl_x, pl_y, mp_ox[15:8],  mp_oy[13:7],  mp_ox[23:16], rnd);
+	 plat_loop #(.X_POS(8'd100), .Y_INIT(7'd75), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP2
+	 	 (platform_resetn, CLOCK_50, mp_gnt[2], mp_req[2], mp_x[23:16], mp_y[20:14], mp_color[8:6],   mp_write[2], pl_x, pl_y, mp_ox[23:16], mp_oy[20:14], mp_ox[7:0],   rnd);
+	 plat_loop #(.X_POS(8'd98),  .Y_INIT(7'd27), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP3
+		 (platform_resetn, CLOCK_50, mp_gnt[3], mp_req[3], mp_x[31:24], mp_y[27:21], mp_color[11:9],  mp_write[3], pl_x, pl_y, mp_ox[31:24], mp_oy[27:21], mp_ox[15:8],  rnd);
+	 plat_loop #(.X_POS(8'd72),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP4
+		 (platform_resetn, CLOCK_50, mp_gnt[4], mp_req[4], mp_x[39:32], mp_y[34:28], mp_color[14:12], mp_write[4], pl_x, pl_y, mp_ox[39:32], mp_oy[34:28], mp_ox[31:24], rnd);
+    
+	 // falling ground
     wire [7:0] gr_x;
     wire [6:0] gr_y;
     wire [2:0] gr_color;
@@ -441,7 +446,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     reg [2:0] arb_color;
     reg       arb_write;
     integer k;
-    always @(*) begin
+    always @(*) begin // arbiter grant is one hot, source AND grant, OR together
         arb_x     = ({8{player_gnt}} & player_x)     | ({8{bl_gnt}} & bl_x)     | ({8{br_gnt}} & br_x);
         arb_y     = ({7{player_gnt}} & player_y)     | ({7{bl_gnt}} & bl_y)     | ({7{br_gnt}} & br_y);
         arb_color = ({3{player_gnt}} & player_color) | ({3{bl_gnt}} & bl_color) | ({3{br_gnt}} & br_color);
@@ -463,9 +468,11 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         arb_write = arb_write | (wall_gnt & wall_write);
     end
 
+	 
     wire sel_go    = in_over;
     wire sel_scene = (in_idle | in_play) & ~sc_done;
 
+	 //first match drives vga
     wire [7:0] adp_x = sel_go ? go_x : (sel_scene ? sc_x : arb_x);
     wire [6:0] adp_y = sel_go ? go_y : (sel_scene ? sc_y : arb_y);
     wire [COLOR_DEPTH-1:0] adp_color = sel_go ? go_color : (sel_scene ? sc_color : arb_color);
@@ -545,7 +552,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
 
 endmodule
 
-
+//control access of VGA
 module vga_arbiter (clock, resetn, req, gnt);
     parameter N = 8;
     input wire clock, resetn;
@@ -567,7 +574,7 @@ module vga_arbiter (clock, resetn, req, gnt);
     assign gnt = owner;
 endmodule
 
-
+//erase without damaging platforms
 module scene_color (x, y, color);
     parameter GROUND_Y     = 112;
     parameter BG_COLOR     = 3'b000;
@@ -684,6 +691,7 @@ module game_over (clock, resetn, start, x, y, color, write, done);
 
     wire letter;
 
+	 //40 by 30 grid 
     wire [5:0] cx = x[7:2];
     wire [4:0] cy = y[6:2];
 
@@ -1174,21 +1182,21 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
     input wire [NDP*7-1:0] dp_y;
     input wire [6:0]       ground_y;
 
-    parameter JUMP_V   = 8;
-    parameter GRAVITY  = 1;
+    parameter JUMP_V   = 8; // upward speed given by a jump (pixels per tick)
+    parameter GRAVITY  = 1; // speed change per tick (pixels per tick^2)
     parameter MAX_FALL = 2;
     localparam HALF_X  = BOX_SIZE_X >> 1;
-    localparam HALF_Y  = BOX_SIZE_Y >> 1;
+    localparam HALF_Y  = BOX_SIZE_Y >> 1; // feet row = centre row + HALF of Y
     localparam CEIL_Y  = HALF_Y;
 
     parameter A = 3'b000, B = 3'b001, C = 3'b010, D = 3'b011, E = 3'b100,
               F = 3'b101, G = 3'b110, H = 3'b111, I = 4'd8;
 
     input wire Resetn, Clock;
-    input wire key_right;
-    input wire key_left;
-    input wire yell_pressed;
-    input wire jump_pressed;
+    input wire key_right; // KEY[1] or right arrow or d
+    input wire key_left; // KEY[3] or left arrow or a
+    input wire yell_pressed; // SW[3] or mic input
+    input wire jump_pressed; // KEY[2] or up arrow or w or space
 
     input wire gnt;
     output wire req;
@@ -1198,6 +1206,7 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
     output wire [2:0] VGA_color;
     output wire VGA_write;
 
+	 // give access to x and y so bird/platform doesn't overwrite
     output wire [7:0] obj_x;
     output wire [6:0] obj_y;
 
@@ -1214,14 +1223,16 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
 
     assign X0 = XOFFSET;
 
+	 // right = 1, left = 0
     wire move_dir = key_right;
 
+	 // clamp at the left/right screen edge
     wire can_right = (X + HALF_X + 1 < XSCREEN);
     wire can_left  = (X > HALF_X);
     wire move_ok = (key_right && can_right) || (key_left && !key_right && can_left);
 
 
-    reg signed [4:0] vy;
+    reg signed [4:0] vy; // vertical speed in pixels per tick
 
     reg jump_req;
     always @(posedge Clock)
@@ -1230,8 +1241,9 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
         else if (y_Q == E)
             jump_req <= 1'b0;
         else if (jump_pressed)
-            jump_req <= 1'b1;
+            jump_req <= 1'b1; // only update if pressed and cur state != E
 
+	// platform collision checked every tick
     wire [NPLAT*8-1:0] pX0 = PLAT_X0;
     wire [NPLAT*8-1:0] pX1 = PLAT_X1;
     wire [NPLAT*8-1:0] pY  = PLAT_Y;
@@ -1258,6 +1270,7 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
                 supported = 1'b1;
         end
 
+		  // velocity (jump only if not already rising)
         if (supported && jump_req && vy >= 0)  vy_n = -JUMP_V;
         else if (supported && vy >= 0)         vy_n = 0;
         else if (vy + GRAVITY > MAX_FALL)      vy_n = MAX_FALL;
@@ -1290,6 +1303,7 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
         end
     end
 
+	 // apply the physics once per redraw, as X moves in state E
     always @(posedge Clock)
         if (!Resetn) begin
             Y  <= YOFFSET;
@@ -1303,6 +1317,7 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
     wire airborne   = !supported || (vy != 0);
     wire jump_start = jump_req && supported;
 
+	 // redraw when: init, horizontal move, yell change, jump, or in the air
     reg first;
     reg yell_drawn;
     wire yell_changed = (yell_pressed != yell_drawn);
@@ -1382,6 +1397,7 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
             yell_drawn <= yell_pressed;
         end
 
+	// character sprite
     wire glasses = (YC == 0) || (YC == 4) ||
                    (YC <= 4 && (XC == 0 || XC == 5 || XC == 10));
     wire eyes = (YC == 2) && (XC == 3 || XC == 7);
@@ -1417,6 +1433,7 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
         end
     end
 
+	 // current screen coords
     wire [7:0] px = X - HALF_X + XC;
     wire [6:0] py = Y - HALF_Y + YC;
 
@@ -1453,24 +1470,28 @@ module regn(R, Resetn, E, Clock, Q);
             Q <= R;
 endmodule
 
+// PS2 scan codes:
+//     release:  F0 
+//     extended:  E0 
 module ps2_keys (clock, reset, received_data, received_data_en, left, right, jump);
 
     parameter [7:0] CODE_A     = 8'h1C;
     parameter [7:0] CODE_D     = 8'h23;
     parameter [7:0] CODE_W     = 8'h1D;
     parameter [7:0] CODE_SPACE = 8'h29;
+	 // extended keys (E0, then)
     parameter [7:0] CODE_LEFT_ARROW  = 8'h6B;
     parameter [7:0] CODE_RIGHT_ARROW = 8'h74;
     parameter [7:0] CODE_UP_ARROW    = 8'h75;
 
     input  wire clock;
-    input  wire reset;
+    input  wire reset; // active HIGH
     input  wire [7:0] received_data;
     input  wire received_data_en;
     output wire left, right, jump;
 
-    reg got_break;
-    reg got_ext;
+    reg got_break; // next code is a key release
+    reg got_ext; // next code is extended key
 
     reg a_dn, d_dn, w_dn, space_dn;
     reg larrow_dn, rarrow_dn, uarrow_dn;
@@ -1618,42 +1639,6 @@ module ground_fall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
         else         y_Q <= Y_D;
 endmodule
 
-module plat_loop (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, avoid_x, avoid_y, plat_x, plat_y);
-    parameter [7:0] X_POS  = 8'd70;
-    parameter [6:0] Y_INIT = 7'd0;
-    parameter KK = 21;
-    parameter [2:0] sky_color = 3'b001;
-    parameter Y_END = 120;
-
-    input wire resetn, clock, gnt;
-    output wire req;
-    output wire [7:0] VGA_x;
-    output wire [6:0] VGA_y;
-    output wire [2:0] VGA_color;
-    output wire VGA_write;
-    input wire [7:0] avoid_x;
-    input wire [6:0] avoid_y;
-    output wire [7:0] plat_x;
-    output wire [6:0] plat_y;
-
-    wire done, busy;
-    wire [7:0] obj_x;
-    wire [6:0] obj_y;
-
-    reg first;
-    always @(posedge clock)
-        if (!resetn)
-            first <= 1'b1;
-        else if (done)
-            first <= 1'b0;
-
-    platform #(.KK(KK), .sky_color(sky_color), .Y_END(Y_END)) P (
-        resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
-        1'b1, done, busy, X_POS, (first ? Y_INIT : 7'd0), obj_x, obj_y, avoid_x, avoid_y);
-
-    assign plat_x = obj_x;
-    assign plat_y = obj_y;
-endmodule
 
 
 module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, start, done, busy, x_in, y_in, obj_x, obj_y, avoid_x, avoid_y);
@@ -1832,20 +1817,21 @@ module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, st
 
 endmodule
 
+// turn audio samples into a single signal, level for writing to LEDS
 module yell_detect (clock, resetn, sample_valid, sample, yell, level);
 
     parameter ATTACK_SHIFT = 2;
     parameter DECAY_SHIFT  = 11;
     parameter [15:0] THRESH_ON  = 16'd3000;
-    parameter [15:0] THRESH_OFF = 16'd1500;
-    parameter [23:0] HOLD_CLKS  = 24'd7500000;
+    parameter [15:0] THRESH_OFF = 16'd1500; 
+    parameter [23:0] HOLD_CLKS  = 24'd7500000; // keep yell on at least 150 ms
 
     input  wire clock, resetn, sample_valid;
     input  wire signed [15:0] sample;
     output reg  yell;
     output wire [9:0] level;
 
-    reg signed [23:0] dc;
+    reg signed [23:0] dc;  // remove DC offset
     wire signed [15:0] centred = sample - $signed(dc[23:8]);
 
     always @(posedge clock)
@@ -1856,6 +1842,7 @@ module yell_detect (clock, resetn, sample_valid, sample, yell, level);
 
     wire [15:0] mag = centred[15] ? (~centred + 1'b1) : centred;
 
+	 // follower for current loudness, aggregated over time
     reg [15:0] env;
     wire [15:0] decay_step = (env >> DECAY_SHIFT);
 
@@ -1869,6 +1856,7 @@ module yell_detect (clock, resetn, sample_valid, sample, yell, level);
                 env <= env - ((decay_step == 16'd0) ? 16'd1 : decay_step);
         end
 
+	// hold, so yell doesn't flicker player sprite
     reg [23:0] hold;
 
     always @(posedge clock)
@@ -2107,6 +2095,59 @@ module wall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
             y_Q <= A;
         else
             y_Q <= Y_D;
+
+endmodule
+
+module plat_loop (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, avoid_x, avoid_y, plat_x, plat_y, prev_x, rnd);
+    parameter [7:0] X_POS  = 8'd70;      // X for the very first fall only
+    parameter [6:0] Y_INIT = 7'd0;
+    parameter KK = 21;
+    parameter [2:0] sky_color = 3'b001;
+    parameter Y_END = 120;
+    parameter [7:0] MAX_X = 8'd140;      // rightmost left edge (platform is 20 wide)
+
+    input wire resetn, clock, gnt;
+    output wire req;
+    output wire [7:0] VGA_x;
+    output wire [6:0] VGA_y;
+    output wire [2:0] VGA_color;
+    output wire VGA_write;
+    input wire [7:0] avoid_x;
+    input wire [6:0] avoid_y;
+    output wire [7:0] plat_x;
+    output wire [6:0] plat_y;
+    input wire [7:0] prev_x;             // left edge of the platform just below this one's spawn
+    input wire [5:0] rnd;
+
+    wire done, busy;
+    wire [7:0] obj_x;
+    wire [6:0] obj_y;
+
+    reg first;   // 1 until the first fall has finished
+    always @(posedge clock)
+        if (!resetn)
+            first <= 1'b1;
+        else if (done)
+            first <= 1'b0;
+
+    // next X = prev_x +/- step, step = 8..31 px
+    wire [4:0] r5   = rnd[4:0];
+    wire [7:0] step = (r5 < 5'd20) ? ({3'b000, r5} + 8'd20) : {3'b000, r5};
+    wire [8:0] sum  = {1'b0, prev_x} + {1'b0, step};
+    wire [7:0] diff = prev_x - step;
+    wire can_add    = (sum <= {1'b0, MAX_X});
+    wire can_sub    = (prev_x >= step);
+    // rnd[5] picks the direction; if that side is off screen, go the other way
+    wire [7:0] new_x = rnd[5] ? (can_add ? sum[7:0] : diff)
+                              : (can_sub ? diff      : sum[7:0]);
+
+    platform #(.KK(KK), .sky_color(sky_color), .Y_END(Y_END)) P (
+        resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
+        1'b1, done, busy, (first ? X_POS : new_x), (first ? Y_INIT : 7'd0),
+        obj_x, obj_y, avoid_x, avoid_y);
+
+    assign plat_x = obj_x;
+    assign plat_y = obj_y;
 
 endmodule
 
