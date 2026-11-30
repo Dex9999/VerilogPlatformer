@@ -3,183 +3,183 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -4.709
-TNS   : -55.529
+Slack : -4.447
+TNS   : -42.622
 
 Type  : Slow 1100mV 85C Model Setup 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : -3.896
-TNS   : -196.416
+Slack : -4.210
+TNS   : -201.738
 
 Type  : Slow 1100mV 85C Model Setup 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 34.704
-TNS   : 0.000
-
-Type  : Slow 1100mV 85C Model Hold 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 0.234
+Slack : 35.007
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.241
+Slack : 0.228
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'avconf:AVC|mI2C_CTRL_CLK'
+Slack : 0.317
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Hold 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.384
+Slack : 0.338
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Recovery 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : -4.948
-TNS   : -125.614
+Slack : -4.871
+TNS   : -116.078
 
 Type  : Slow 1100mV 85C Model Recovery 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 14.384
+Slack : 14.645
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Recovery 'CLOCK_50'
-Slack : 16.940
+Slack : 16.969
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Removal 'CLOCK_50'
-Slack : 1.174
+Slack : 1.189
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Removal 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 1.741
+Slack : 1.197
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Removal 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 2.463
+Slack : 2.693
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'avconf:AVC|mI2C_CTRL_CLK'
 Slack : -0.394
-TNS   : -37.574
+TNS   : -36.817
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
 Slack : 1.666
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.867
+Slack : 8.872
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.777
+Slack : 18.781
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -4.546
-TNS   : -57.429
+Slack : -4.289
+TNS   : -44.443
 
 Type  : Slow 1100mV 0C Model Setup 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : -3.893
-TNS   : -195.983
+Slack : -4.185
+TNS   : -201.131
 
 Type  : Slow 1100mV 0C Model Setup 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 34.785
+Slack : 35.054
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.228
+Slack : 0.216
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 0.284
+Slack : 0.316
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.360
+Slack : 0.318
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Recovery 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : -4.930
-TNS   : -127.930
+Slack : -4.894
+TNS   : -118.256
 
 Type  : Slow 1100mV 0C Model Recovery 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 14.526
+Slack : 14.791
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Recovery 'CLOCK_50'
-Slack : 16.889
-TNS   : 0.000
-
-Type  : Slow 1100mV 0C Model Removal 'CLOCK_50'
-Slack : 1.330
+Slack : 16.846
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Removal 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 1.709
+Slack : 1.200
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Removal 'CLOCK_50'
+Slack : 1.324
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Removal 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 2.588
+Slack : 2.779
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'avconf:AVC|mI2C_CTRL_CLK'
 Slack : -0.394
-TNS   : -37.386
+TNS   : -36.304
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
 Slack : 1.666
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.820
+Slack : 8.827
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.755
+Slack : 18.761
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -3.876
-TNS   : -3.876
+Slack : -3.604
+TNS   : -3.604
 
 Type  : Fast 1100mV 85C Model Setup 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : -1.916
-TNS   : -91.555
+Slack : -2.099
+TNS   : -95.492
 
 Type  : Fast 1100mV 85C Model Setup 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 36.762
+Slack : 37.020
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Hold 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 0.003
+Slack : 0.114
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.137
+Slack : 0.135
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Hold 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.219
+Slack : 0.195
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Recovery 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : -2.786
-TNS   : -63.890
+Slack : -2.621
+TNS   : -56.477
 
 Type  : Fast 1100mV 85C Model Recovery 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 16.338
+Slack : 16.575
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Recovery 'CLOCK_50'
-Slack : 17.856
+Slack : 17.981
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Removal 'CLOCK_50'
-Slack : 0.788
+Slack : 0.665
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Removal 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 1.160
+Slack : 0.790
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Removal 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 1.191
+Slack : 1.357
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 0.002
+Slack : 0.076
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
@@ -187,63 +187,63 @@ Slack : 1.666
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.790
+Slack : 8.788
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.886
+Slack : 18.891
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -3.271
-TNS   : -3.271
+Slack : -3.040
+TNS   : -3.040
 
 Type  : Fast 1100mV 0C Model Setup 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : -1.820
-TNS   : -85.330
+Slack : -1.981
+TNS   : -88.713
 
 Type  : Fast 1100mV 0C Model Setup 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 37.067
+Slack : 37.290
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Hold 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 0.014
+Slack : 0.095
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.127
+Slack : 0.122
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Hold 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 0.196
+Slack : 0.177
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Recovery 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : -2.579
-TNS   : -60.964
+Slack : -2.445
+TNS   : -54.302
 
 Type  : Fast 1100mV 0C Model Recovery 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 16.657
+Slack : 16.870
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Recovery 'CLOCK_50'
-Slack : 17.949
+Slack : 18.059
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Removal 'CLOCK_50'
-Slack : 0.790
+Slack : 0.658
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Removal 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 1.006
+Slack : 0.681
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Removal 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 1.189
+Slack : 1.330
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'avconf:AVC|mI2C_CTRL_CLK'
-Slack : 0.032
+Slack : 0.095
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
@@ -251,11 +251,11 @@ Slack : 1.666
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
-Slack : 8.782
+Slack : 8.780
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
-Slack : 18.889
+Slack : 18.891
 TNS   : 0.000
 
 ------------------------------------------------------------
