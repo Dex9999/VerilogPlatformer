@@ -34,34 +34,36 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     localparam [NPLAT*8-1:0] PLAT_Y  = GROUND_Y8;
 
     // moving platforms
-    localparam NPL = 5;                          // how many moving platforms
+    localparam NPL = 5;
     parameter  PLAT_KK = 21;                     // platform & ground speed: smaller = faster
-    localparam PLAT_END = YSCREEN;               // platforms fall all the way off the bottom of the screen
-    // order they come down (X is the left edge, platforms are 20 wide):
-    //   MP0 left (10), MP1 right (130), MP2 middle (70), MP3 slightly left (40), MP4 slightly right (100)
-    // start rows are 22 apart so they stay evenly spaced while looping
-	 
-	 localparam NDP = NPL + 1;                 // 5 platforms + ground
+    localparam PLAT_END = YSCREEN;
 
-	wire [NDP*8-1:0] dp_x0, dp_x1;
-	wire [NDP*7-1:0] dp_y;
+    localparam NDP = NPL + 1;                 // 5 platforms + ground
 
-	genvar g;
-	generate
-		 for (g = 0; g < NPL; g = g + 1) begin : DP
-			  assign dp_x0[g*8 +: 8] = mp_ox[g*8 +: 8];
-			  assign dp_x1[g*8 +: 8] = mp_ox[g*8 +: 8] + 8'd19;   // 20 wide
-			  assign dp_y [g*7 +: 7] = mp_oy[g*7 +: 7];
-		 end
-	endgenerate
-	assign dp_x0[NPL*8 +: 8] = 8'd0;
-	assign dp_x1[NPL*8 +: 8] = 8'd159;
-	assign dp_y [NPL*7 +: 7] = gr_obj_y;
+    wire [NDP*8-1:0] dp_x0, dp_x1;
+    wire [NDP*7-1:0] dp_y;
+
+    genvar g;
+    generate
+        for (g = 0; g < NPL; g = g + 1) begin : DP
+            assign dp_x0[g*8 +: 8] = mp_ox[g*8 +: 8];
+            assign dp_x1[g*8 +: 8] = mp_ox[g*8 +: 8] + 8'd19;   // 20 wide
+            assign dp_y [g*7 +: 7] = mp_oy[g*7 +: 7];
+        end
+    endgenerate
+    assign dp_x0[NPL*8 +: 8] = 8'd0;
+    assign dp_x1[NPL*8 +: 8] = 8'd159;
+    assign dp_y [NPL*7 +: 7] = gr_obj_y;
 
     // birds
     parameter BIRD_KK = 19;                      // bird speed: smaller = faster
-    localparam [6:0] BIRD_L_Y = 7'd75;           // row the left bird flies on
-    localparam [6:0] BIRD_R_Y = 7'd45;           // row the right bird flies on
+    localparam [6:0] BIRD_L_Y = 7'd75;
+    localparam [6:0] BIRD_R_Y = 7'd45;
+
+    // wall
+    parameter WALL_KK = 22;                      // wall speed: smaller = faster (22 = about 10 s to cross, platforms are 21)
+    localparam WALL_W = 120;
+    localparam WALL_H = 4;
 
     input wire [3:0] KEY;
     input wire [9:0] SW;
@@ -76,16 +78,16 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     output wire VGA_BLANK_N;
     output wire VGA_SYNC_N;
     output wire VGA_CLK;
-	 
-	 //audio ports
-	 input  wire AUD_ADCDAT;        // serial audio data FROM the codec's ADC (the mic)
-	 inout  wire AUD_BCLK;          // bit clock (the codec generates it)
-	 inout  wire AUD_ADCLRCK;       // left/right select for the ADC data
-	 inout  wire AUD_DACLRCK;       // left/right select for the DAC data (unused, but the controller wants it)
-	 output wire AUD_XCK;           // master clock to the codec (made inside Audio_Controller)
-	 output wire AUD_DACDAT;        // serial data TO the codec (speaker, unused here)
-	 output wire FPGA_I2C_SCLK;     // I2C clock used by avconf
-	 inout  wire FPGA_I2C_SDAT;     // I2C data used by avconf
+
+    //audio ports
+    input  wire AUD_ADCDAT;
+    inout  wire AUD_BCLK;
+    inout  wire AUD_ADCLRCK;
+    inout  wire AUD_DACLRCK;
+    output wire AUD_XCK;
+    output wire AUD_DACDAT;
+    output wire FPGA_I2C_SCLK;
+    inout  wire FPGA_I2C_SDAT;
 
 
     //player x,y to stop overwrites
@@ -100,54 +102,52 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire Resetn = rst_s[1];     // active low, synchronous
 
     //keyboard
-    wire [7:0] ps2_byte;       // last byte received
-    wire       ps2_byte_en;    // 1 clock pulse for every new byte
-	 
-	  // audio chain for microphone
-	 wire        audio_in_available;                  // high when samples are waiting in the queue
-	 wire [32:1] left_channel_audio_in;               // 32-bit signed sample, bits are numbered 32-1
-	 wire [32:1] right_channel_audio_in;
-	 wire        audio_out_allowed;
-	 wire        read_audio_in = audio_in_available;  // keep reading the input first in, first out
- 
-	 // configures the codec over I2C (selects the MICROPHONE input). Runs again every reset.
-	 avconf #(.USE_MIC_INPUT(1)) AVC (
-		 .CLOCK_50(CLOCK_50),
-		 .reset(~Resetn),
-		 .FPGA_I2C_SCLK(FPGA_I2C_SCLK),
-		 .FPGA_I2C_SDAT(FPGA_I2C_SDAT));
+    wire [7:0] ps2_byte;
+    wire       ps2_byte_en;
 
-	 // receives the serial audio
-	 Audio_Controller AC (
-		 .CLOCK_50(CLOCK_50),
-		 .reset(~Resetn),
-		 .clear_audio_in_memory(1'b0),
-		 .read_audio_in(read_audio_in),
-		 .clear_audio_out_memory(1'b0),
-		 .left_channel_audio_out(32'd0),      // we don't play any sound
-		 .right_channel_audio_out(32'd0),
-		 .write_audio_out(1'b0),
-		 .AUD_ADCDAT(AUD_ADCDAT),
-		 .AUD_BCLK(AUD_BCLK),
-		 .AUD_ADCLRCK(AUD_ADCLRCK),
-		 .AUD_DACLRCK(AUD_DACLRCK),
-		 .left_channel_audio_in(left_channel_audio_in),
-		 .right_channel_audio_in(right_channel_audio_in),
-		 .audio_in_available(audio_in_available),
-		 .audio_out_allowed(audio_out_allowed),
-		 .AUD_XCK(AUD_XCK),
-		 .AUD_DACDAT(AUD_DACDAT));
-		 
-	 wire yell_mic;
-	 wire [9:0] mic_level;
+    // audio chain for microphone
+    wire        audio_in_available;
+    wire [32:1] left_channel_audio_in;
+    wire [32:1] right_channel_audio_in;
+    wire        audio_out_allowed;
+    wire        read_audio_in = audio_in_available;
 
-	 yell_detect YELL (
-		 .clock(CLOCK_50),
-		 .resetn(Resetn),
-		 .sample_valid(read_audio_in & audio_in_available),
-		 .sample(left_channel_audio_in[32:17]),
-		 .yell(yell_mic),
-		 .level(mic_level));
+    avconf #(.USE_MIC_INPUT(1)) AVC (
+        .CLOCK_50(CLOCK_50),
+        .reset(~Resetn),
+        .FPGA_I2C_SCLK(FPGA_I2C_SCLK),
+        .FPGA_I2C_SDAT(FPGA_I2C_SDAT));
+
+    Audio_Controller AC (
+        .CLOCK_50(CLOCK_50),
+        .reset(~Resetn),
+        .clear_audio_in_memory(1'b0),
+        .read_audio_in(read_audio_in),
+        .clear_audio_out_memory(1'b0),
+        .left_channel_audio_out(32'd0),
+        .right_channel_audio_out(32'd0),
+        .write_audio_out(1'b0),
+        .AUD_ADCDAT(AUD_ADCDAT),
+        .AUD_BCLK(AUD_BCLK),
+        .AUD_ADCLRCK(AUD_ADCLRCK),
+        .AUD_DACLRCK(AUD_DACLRCK),
+        .left_channel_audio_in(left_channel_audio_in),
+        .right_channel_audio_in(right_channel_audio_in),
+        .audio_in_available(audio_in_available),
+        .audio_out_allowed(audio_out_allowed),
+        .AUD_XCK(AUD_XCK),
+        .AUD_DACDAT(AUD_DACDAT));
+
+    wire yell_mic;
+    wire [9:0] mic_level;
+
+    yell_detect YELL (
+        .clock(CLOCK_50),
+        .resetn(Resetn),
+        .sample_valid(read_audio_in & audio_in_available),
+        .sample(left_channel_audio_in[32:17]),
+        .yell(yell_mic),
+        .level(mic_level));
 
 
     PS2_Controller PS2 (
@@ -173,7 +173,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         .right(kb_right),
         .jump(kb_jump));
 
-    // main game scene signals (declared early because the FSM uses sc_done)
+    // main game scene signals
     wire [nX-1:0] sc_x;
     wire [nY-1:0] sc_y;
     wire [COLOR_DEPTH-1:0] sc_color;
@@ -185,21 +185,22 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
                      GAME_ON   = 2'd1,
                      GAME_OVER = 2'd2;
 
-    wire player_fell;                      // driven in the collision section below
-    wire bird_hit;                         // driven in the collision section below
-    wire start       = ~KEY[2] | kb_jump;  // any jump key starts the game
-    wire death       = sc_done & (player_fell | bird_hit | SW[1]);  // SW[1] = fake death for testing
+    wire player_fell;
+    wire bird_hit;
+    wire wall_hit;                         // WALL: driven in the collision section below
+    wire start       = ~KEY[2] | kb_jump;
+    wire death       = sc_done & (player_fell | bird_hit | wall_hit | SW[1]);  // SW[1] = fake death for testing
 
-    reg [1:0] y_Q, Y_D; // FSM for which screen we are on
+    reg [1:0] y_Q, Y_D;
 
     always @ (*)
         case (y_Q)
-            IDLE:  if (start) Y_D = GAME_ON; else Y_D = IDLE;   //idle
+            IDLE:  if (start) Y_D = GAME_ON; else Y_D = IDLE;
 
             GAME_ON:  if (!death) Y_D = GAME_ON;
                 else Y_D = GAME_OVER;
 
-            GAME_OVER: Y_D = GAME_OVER;     // only the reset button leaves
+            GAME_OVER: Y_D = GAME_OVER;
 
             default: Y_D = IDLE;
         endcase
@@ -216,16 +217,14 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         endcase
     end
 
-    // FSM FFs
     always @(posedge CLOCK_50)
         if (Resetn == 0)
             y_Q <= IDLE;
         else
             y_Q <= Y_D;
-				
-	//count 16 bit number while the scene is allowed to be painted and then freeze
-	reg [16:0] idle_cnt;
-	
+
+    reg [16:0] idle_cnt;
+
     always @(posedge CLOCK_50)
         if (!in_idle || !sc_done)
             idle_cnt <= 17'd0;
@@ -235,21 +234,18 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire show_frame = in_idle & sc_done & ~idle_cnt[16];
     wire run_objects = in_play | show_frame;
 
-    // resets: each module only runs in the play state, after the background is painted
-       // scene is painted in IDLE and stays painted into GAME_ON
     wire scene_resetn    = Resetn & (in_idle | in_play);
     wire bird_resetn     = Resetn & run_objects & sc_done;
     wire player_resetn   = Resetn & run_objects & sc_done;
     wire platform_resetn = Resetn & run_objects & sc_done;
     wire ground_resetn   = Resetn & run_objects & sc_done;
 
-    // scene painter (sky + ground only)
     scene_draw #(.GROUND_Y(GROUND_Y), .BG_COLOR(BG_COLOR), .GROUND_COLOR(GROUND_COLOR),
                  .PLAT_COLOR(PLAT_COLOR), .NPLAT(NPLAT), .PLAT_H(PLAT_H),
                  .PLAT_X0(PLAT_X0), .PLAT_X1(PLAT_X1), .PLAT_Y(PLAT_Y)) SCENE
         (CLOCK_50, scene_resetn, sc_x, sc_y, sc_color, sc_write, sc_done);
 
-    // game over screen, runs only in GAME_OVER
+    // game over screen
     wire [nX-1:0] go_x;
     wire [nY-1:0] go_y;
     wire [COLOR_DEPTH-1:0] go_color;
@@ -257,22 +253,23 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
 
     game_over GO (CLOCK_50, Resetn, in_over, go_x, go_y, go_color, go_write, go_done);
 
-    //  bus arbiter: player, 2 birds, 5 platforms, ground 
-    // bit 0 = player, bit 1 = bird left, bit 2 = bird right, bits 3..7 = platforms 0-4, bit 8 = ground
-    wire player_req, bl_req, br_req, gr_req;
+    // bus arbiter
+    // bit 0 = player, 1 = bird left, 2 = bird right, 3..7 = platforms 0-4, 8 = ground, 9 = wall
+    wire player_req, bl_req, br_req, gr_req, wall_req;
     wire [NPL-1:0] mp_req;
-    wire [NPL+3:0] arb_req, arb_gnt;
-    assign arb_req = {gr_req, mp_req, br_req, bl_req, player_req};
+    wire [NPL+4:0] arb_req, arb_gnt;
+    assign arb_req = {wall_req, gr_req, mp_req, br_req, bl_req, player_req};
 
     wire player_gnt = arb_gnt[0];
     wire bl_gnt     = arb_gnt[1];
     wire br_gnt     = arb_gnt[2];
     wire [NPL-1:0] mp_gnt = arb_gnt[NPL+2:3];
     wire gr_gnt     = arb_gnt[NPL+3];
+    wire wall_gnt   = arb_gnt[NPL+4];
 
-    vga_arbiter #(.N(NPL+4)) ARB (CLOCK_50, Resetn, arb_req, arb_gnt);
+    vga_arbiter #(.N(NPL+5)) ARB (CLOCK_50, Resetn, arb_req, arb_gnt);
 
-    // Bird LEFT (enters at the right edge, flies left)
+    // Bird LEFT
     wire [7:0] bl_x;
     wire [6:0] bl_y;
     wire [2:0] bl_color;
@@ -280,7 +277,6 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire [nX-1:0] bl_obj_x;
     wire [nY-1:0] bl_obj_y;
 
-    // pulse about every 10.7 s; first bird after ~5.4 s
     spawn_timer #(.N(29), .INIT(29'h10000000)) BL_TIMER (CLOCK_50, bird_resetn, bl_busy, bl_start);
 
     bird_left #(.KK(BIRD_KK), .sky_color(BG_COLOR), .GROUND_Y(GROUND_Y),
@@ -290,7 +286,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         bird_resetn, CLOCK_50, bl_gnt, bl_req, bl_x, bl_y, bl_color, bl_write,
         bl_start, bl_done, bl_busy, BIRD_L_Y, bl_obj_x, bl_obj_y, pl_x, pl_y);
 
-    //  Bird RIGHT (enters at the left edge, flies right) 
+    // Bird RIGHT
     wire [7:0] br_x;
     wire [6:0] br_y;
     wire [2:0] br_color;
@@ -298,7 +294,6 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire [nX-1:0] br_obj_x;
     wire [nY-1:0] br_obj_y;
 
-    // pulse about every 10.7 s; first bird after ~10.7 s
     spawn_timer #(.N(29), .INIT(29'h00000000)) BR_TIMER (CLOCK_50, bird_resetn, br_busy, br_start);
 
     bird_right #(.KK(BIRD_KK), .sky_color(BG_COLOR), .GROUND_Y(GROUND_Y),
@@ -308,35 +303,68 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         bird_resetn, CLOCK_50, br_gnt, br_req, br_x, br_y, br_color, br_write,
         br_start, br_done, br_busy, BIRD_R_Y, br_obj_x, br_obj_y, pl_x, pl_y);
 
-    // 5 looping platforms 
+    // 5 looping platforms
     wire [NPL*8-1:0] mp_x;
     wire [NPL*7-1:0] mp_y;
     wire [NPL*3-1:0] mp_color;
     wire [NPL-1:0]   mp_write;
-    wire [NPL*8-1:0] mp_ox;   // each platform's left edge (for player_object later)
-    wire [NPL*7-1:0] mp_oy;   // each platform's top row (platform is 20 wide x 4 tall)
+    wire [NPL*8-1:0] mp_ox;
+    wire [NPL*7-1:0] mp_oy;
 
-    //  X position start row speed erase colour stop row
     plat_loop #(.X_POS(8'd100), .Y_INIT(7'd99), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP0
     (platform_resetn, CLOCK_50, mp_gnt[0], mp_req[0], mp_x[7:0],   mp_y[6:0],   mp_color[2:0],   mp_write[0], pl_x, pl_y, mp_ox[7:0],   mp_oy[6:0]);
-plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd51), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP1
+    plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd51), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP1
     (platform_resetn, CLOCK_50, mp_gnt[1], mp_req[1], mp_x[15:8],  mp_y[13:7],  mp_color[5:3],   mp_write[1], pl_x, pl_y, mp_ox[15:8],  mp_oy[13:7]);
-plat_loop #(.X_POS(8'd70),  .Y_INIT(7'd75), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP2
+    plat_loop #(.X_POS(8'd70),  .Y_INIT(7'd75), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP2
     (platform_resetn, CLOCK_50, mp_gnt[2], mp_req[2], mp_x[23:16], mp_y[20:14], mp_color[8:6],   mp_write[2], pl_x, pl_y, mp_ox[23:16], mp_oy[20:14]);
-plat_loop #(.X_POS(8'd70),  .Y_INIT(7'd27), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP3
+    plat_loop #(.X_POS(8'd70),  .Y_INIT(7'd27), .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP3
     (platform_resetn, CLOCK_50, mp_gnt[3], mp_req[3], mp_x[31:24], mp_y[27:21], mp_color[11:9],  mp_write[3], pl_x, pl_y, mp_ox[31:24], mp_oy[27:21]);
-plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP4
+    plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), .Y_END(PLAT_END)) MP4
     (platform_resetn, CLOCK_50, mp_gnt[4], mp_req[4], mp_x[39:32], mp_y[34:28], mp_color[14:12], mp_write[4], pl_x, pl_y, mp_ox[39:32], mp_oy[34:28]);
-    // falling ground 
-    // scene_draw paints the ground once: module erases it row by row, same speed as platforms
+
+    // falling ground
     wire [7:0] gr_x;
     wire [6:0] gr_y;
     wire [2:0] gr_color;
     wire gr_write, gr_done;
-    wire [6:0] gr_obj_y;     // current top row of the ground (for player_object later)
+    wire [6:0] gr_obj_y;
 
     ground_fall #(.KK(PLAT_KK), .Y_START(GROUND_Y), .YSCREEN(YSCREEN), .sky_color(BG_COLOR)) GROUND
         (ground_resetn, CLOCK_50, gr_gnt, gr_req, gr_x, gr_y, gr_color, gr_write, gr_done, gr_obj_y, pl_x, pl_y);
+
+    // WALL: starts about 10.7 s after the first bird launches, then every ~10.7 s, alternating gap side
+    wire [7:0] wall_x;
+    wire [6:0] wall_y;
+    wire [2:0] wall_color;
+    wire wall_write, wall_done, wall_busy, wall_start, wall_dying;
+    wire [7:0] wall_obj_x;
+    wire [6:0] wall_obj_y;
+
+    // TODO friend: replace SW[3] with the voice "destroy wall" signal
+    wire wall_kill = SW[3];
+
+    reg birds_started;
+    always @(posedge CLOCK_50)
+        if (!bird_resetn)
+            birds_started <= 1'b0;
+        else if (bl_start | br_start)
+            birds_started <= 1'b1;
+
+    wire wall_resetn = bird_resetn & birds_started;
+
+    spawn_timer #(.N(29), .INIT(29'h0)) WALL_TIMER (CLOCK_50, wall_resetn, wall_busy, wall_start);
+
+    reg wall_side;   // 0: wall at x=0 (gap on the right), 1: wall at x=40 (gap on the left)
+    always @(posedge CLOCK_50)
+        if (!wall_resetn)
+            wall_side <= 1'b0;
+        else if (wall_start)
+            wall_side <= ~wall_side;
+
+    wall #(.KK(WALL_KK), .sky_color(BG_COLOR), .GROUND_COLOR(GROUND_COLOR), .NPL(NPL)) WALL_INST (
+        wall_resetn, CLOCK_50, wall_gnt, wall_req, wall_x, wall_y, wall_color, wall_write,
+        wall_start, wall_done, wall_busy, (wall_side ? 8'd40 : 8'd0), 7'd0, wall_obj_x, wall_obj_y,
+        pl_x, pl_y, wall_kill, wall_dying, mp_ox, mp_oy, gr_obj_y);
 
     // player
     wire [7:0] player_x;
@@ -344,14 +372,13 @@ plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), 
     wire [2:0] player_color;
     wire player_write;
 
-    // KEY[1] = right, KEY[3] = left, KEY[2] = jump, SW[2] = yell
     player_object #(.YOFFSET(PLAYER_Y), .BG_COLOR(BG_COLOR), .GROUND_COLOR(GROUND_COLOR),
                 .NDP(NDP), .YSCREEN(YSCREEN)) PLAYER_INST (
         .Resetn(player_resetn),
         .Clock(CLOCK_50),
         .key_right(~KEY[1] | kb_right),
         .key_left(~KEY[3] | kb_left),
-        .yell_pressed(yell_mic | SW[2]), // temp until mic input
+        .yell_pressed(yell_mic | SW[2]),
         .jump_pressed(~KEY[2] | kb_jump),
         .gnt(player_gnt),
         .req(player_req),
@@ -360,20 +387,14 @@ plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), 
         .VGA_color(player_color),
         .VGA_write(player_write),
         .obj_x(pl_x),
-		 .obj_y(pl_y),
-		 .dp_x0(dp_x0),
-		 .dp_x1(dp_x1),
-		 .dp_y(dp_y),
-		 .ground_y(gr_obj_y)
-		  
+        .obj_y(pl_y),
+        .dp_x0(dp_x0),
+        .dp_x1(dp_x1),
+        .dp_y(dp_y),
+        .ground_y(gr_obj_y)
     );
 
     // collision + death
-    // Bird sprite is 11 wide x 7 tall, obj_x/obj_y is its top-left corner.
-    // Hitbox = sprite shrunk HB_IN pixels on every side (columns +2..+8, rows +2..+4).
-    // Player box = pl_x-5..pl_x+5, pl_y-6..pl_y+6.
-    // Two ranges overlap when each starts before the other ends. Subtractions are
-    // moved to the other side as additions so nothing goes negative.
     localparam BIRD_W = 11;
     localparam BIRD_H = 7;
     localparam HB_IN  = 2;
@@ -384,8 +405,9 @@ plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), 
     wire [8:0] bly = {2'b00, bl_obj_y};
     wire [8:0] brx = {1'b0, br_obj_x};
     wire [8:0] bry = {2'b00, br_obj_y};
+    wire [8:0] wlx = {1'b0, wall_obj_x};
+    wire [8:0] wly = {2'b00, wall_obj_y};
 
-    // only count a bird while it is flying (an idle bird keeps its last position)
     wire hit_bl = bl_busy &&
         (plx + 5 >= blx + HB_IN) && (plx <= blx + (BIRD_W-1-HB_IN) + 5) &&
         (ply + 6 >= bly + HB_IN) && (ply <= bly + (BIRD_H-1-HB_IN) + 6);
@@ -396,14 +418,17 @@ plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), 
 
     assign bird_hit = hit_bl | hit_br;
 
-    // dies when the bottom row of the player (pl_y + 6) reaches the last screen row (119)
+    // WALL: solid box, ignored while a kill is active
+    assign wall_hit = wall_busy && !wall_dying && !wall_kill &&
+        (plx + 5 >= wlx) && (plx <= wlx + (WALL_W-1) + 5) &&
+        (ply + 6 >= wly) && (ply <= wly + (WALL_H-1) + 6);
+
     wire [7:0] pl_bottom = {1'b0, pl_y} + 8'd6;
     assign player_fell = (pl_bottom >= YSCREEN - 1);
 
-    assign LEDR = SW[9] ? mic_level : SW; // print mic input on LEDS
+    assign LEDR = 10'b0;   // LEDs off
 
-    // pick the drawing module that owns the bus 
-    // The arbiter grant is one-hot, so AND each source with its grant and OR them together.
+    // bus mux
     reg [7:0] arb_x;
     reg [6:0] arb_y;
     reg [2:0] arb_color;
@@ -420,17 +445,17 @@ plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), 
             arb_color = arb_color | ({3{mp_gnt[k]}} & mp_color[k*3 +: 3]);
             arb_write = arb_write | (mp_gnt[k] & mp_write[k]);
         end
-        // ground
         arb_x     = arb_x     | ({8{gr_gnt}} & gr_x);
         arb_y     = arb_y     | ({7{gr_gnt}} & gr_y);
         arb_color = arb_color | ({3{gr_gnt}} & gr_color);
         arb_write = arb_write | (gr_gnt & gr_write);
+        // WALL
+        arb_x     = arb_x     | ({8{wall_gnt}} & wall_x);
+        arb_y     = arb_y     | ({7{wall_gnt}} & wall_y);
+        arb_color = arb_color | ({3{wall_gnt}} & wall_color);
+        arb_write = arb_write | (wall_gnt & wall_write);
     end
 
-    // Who drives the VGA adapter (first match wins):
-    //   game over state             -> game over screen
-    //   scene not finished drawing  -> scene_draw
-    //   otherwise                   -> whoever the arbiter granted (nobody = no write)
     wire sel_go    = in_over;
     wire sel_scene = (in_idle | in_play) & ~sc_done;
 
@@ -461,32 +486,28 @@ plat_loop #(.X_POS(8'd95),  .Y_INIT(7'd3),  .KK(PLAT_KK), .sky_color(BG_COLOR), 
 endmodule
 
 
-// give access to the VGA write port to one module at a time. A grant is held for as
-// a full erase/draw pass (keep high until done)
 module vga_arbiter (clock, resetn, req, gnt);
     parameter N = 8;
     input wire clock, resetn;
     input wire [N-1:0] req;
     output wire [N-1:0] gnt;
 
-    reg [N-1:0] owner;   // one-hot: which requester owns the bus, all zeros = nobody
+    reg [N-1:0] owner;
 
-    // keeps only the lowest set bit of req (0 if nobody asks)
     wire [N-1:0] pick = req & (~req + 1'b1);
 
     always @(posedge clock)
         if (!resetn)
             owner <= {N{1'b0}};
         else if (|(owner & req))
-            owner <= owner;         // owner still wants the bus: keep it
+            owner <= owner;
         else
-            owner <= pick;          // bus free: grant the highest priority requester
+            owner <= pick;
 
     assign gnt = owner;
 endmodule
 
 
-// Used by scene_draw to paint, and by the player to erase without damaging platforms.
 module scene_color (x, y, color);
     parameter GROUND_Y     = 112;
     parameter BG_COLOR     = 3'b000;
@@ -519,7 +540,6 @@ module scene_color (x, y, color);
     assign color = (y >= GROUND_Y) ? GROUND_COLOR : (hit ? PLAT_COLOR : BG_COLOR);
 endmodule
 
-// now paints with the sky + ground +platforms
 module scene_draw (clock, resetn, x, y, color, write, done);
     parameter GROUND_Y = 112;
     parameter BG_COLOR = 3'b000;
@@ -604,13 +624,12 @@ module game_over (clock, resetn, start, x, y, color, write, done);
 
     wire letter;
 
-    // i am working in 4x4 blocks for the game over letters so i can work on a 40 by 30 grid instead
     wire [5:0] cx = x[7:2];
     wire [4:0] cy = y[6:2];
 
 
     assign letter =
-    // G  (crossbar fixed: was `cx == 9 && cx == 10`, which can never be true)
+    // G
     (cy == 5 && cx >= 7 && cx <= 11) || (cx == 7 && cy >= 6 && cy <= 11) || (cy == 11 && cx >= 8 && cx <= 11)
     || (cx == 11 && cy >= 9 && cy <= 10) || (cy == 8 && cx >= 9 && cx <= 11)
     // A
@@ -644,23 +663,17 @@ module game_over (clock, resetn, start, x, y, color, write, done);
 endmodule
 
 
-// all of these are animated so look at the animate demo and take from there
-//module platforms()
-
-//module birds()
-// implements a moving colored object
 module bird_left (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, start, done, busy, y_in, obj_x, obj_y, avoid_x, avoid_y);
-    parameter RESOLUTION = "160x120"; 
+    parameter RESOLUTION = "160x120";
     parameter nX = 8;
     parameter nY = 7;
     parameter COLOR_DEPTH = 3;
     parameter XSCREEN = 160;
     parameter YSCREEN = 120;
-    parameter XDIM = 11, YDIM = 7; // object's width and height
-    parameter sky_color = 3'b001; 
-    parameter KK = 24; // controls animation speed (use 16 for DESim, 5 for ModelSim)
-	 
-	 // scene info (for erasing properly)
+    parameter XDIM = 11, YDIM = 7;
+    parameter sky_color = 3'b001;
+    parameter KK = 24;
+
     parameter GROUND_Y     = 112;
     parameter GROUND_COLOR = 3'b110;
     parameter PLAT_COLOR   = 3'b011;
@@ -669,8 +682,7 @@ module bird_left (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, s
     parameter [NPLAT*8-1:0] PLAT_X0 = 0;
     parameter [NPLAT*8-1:0] PLAT_X1 = 0;
     parameter [NPLAT*8-1:0] PLAT_Y  = 0;
-	 
-    // state codes
+
     parameter A = 4'b0000,
               B = 4'b0001,
               C = 4'b0010,
@@ -683,45 +695,36 @@ module bird_left (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, s
               J = 4'b1001,
               K = 4'b1010,
               L = 4'b1011,
-              M = 4'b1100, //done
-              N = 4'b1101; //wait for grant before the first draw
-
-
-
+              M = 4'b1100,
+              N = 4'b1101;
 
     input wire gnt;
     output reg req;
     input wire start;
-    input wire [nY-1:0] y_in;      // row to use for this flight (sampled when start = 1)
-    output wire busy;              // 1 from start until the FSM is idle again
-    output wire [nX-1:0] obj_x;    // current position (valid while busy, holds last value after)
+    input wire [nY-1:0] y_in;
+    output wire busy;
+    output wire [nX-1:0] obj_x;
     output wire [nY-1:0] obj_y;
     output reg done;
     input wire resetn, clock;
-	 output wire [7:0] VGA_x; 
-	 output wire [6:0] VGA_y; 
-	 output wire [2:0] VGA_color;  
-    output wire VGA_write; 
-	 
-	 input wire [7:0] avoid_x;   // player box to avoid
-    input wire [6:0] avoid_y;   
+    output wire [7:0] VGA_x;
+    output wire [6:0] VGA_y;
+    output wire [2:0] VGA_color;
+    output wire VGA_write;
 
+    input wire [7:0] avoid_x;
+    input wire [6:0] avoid_y;
 
+    wire [7:0] X, XC, X0;
+    wire [6:0] Y, YC, Y0;
+    wire [KK-1:0] slow;
 
-	wire [7:0] X, XC, X0;    // used to traverse the object's width
-	wire [6:0] Y, YC, Y0;    // used to traverse the object's height
-    wire [KK-1:0] slow;     // used to synchronize the object's speed using a counter
+    reg Lx, Ly, Ex, Lxc, Lyc, Exc, Eyc;
+    wire sync;
+    reg erase;
+    reg [3:0] y_Q, Y_D;
+    reg write;
 
-
-    reg Lx, Ly, Ex, Lxc, Lyc, Exc, Eyc; // load and enable signals for the object's 
-                                        // location (x,y) and the counters that traverse 
-                                        // the object's pixels (XC, YC)
-    wire sync;    // sync is for the slow counter
-    reg erase;    // erase is used to erase the object
-    reg [3:0] y_Q, Y_D; // FSM for controlling drawing/erasing of the object
-    reg write;          // used to write to a pixel
-
-    //bird colours
     wire is_yellow = (XC == 0 && YC == 4) || (XC == 1 && YC >= 3 && YC <= 4);
     wire is_black = (XC == 2 && YC == 3);
     wire is_white = ( YC == 0 && XC >= 7 && XC <= 9 )
@@ -736,7 +739,7 @@ module bird_left (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, s
     wire [2:0] px_color = is_yellow ? 3'b110 : is_black ? 3'b000 : 3'b111;
 
 
-    assign X0 = XSCREEN - XDIM;   // enters at the right edge
+    assign X0 = XSCREEN - XDIM;
     assign Y0 = y_in;
 
     assign busy  = (y_Q != A);
@@ -744,19 +747,17 @@ module bird_left (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, s
     assign obj_y = Y;
 
 
-    wire [7:0] px = X + XC;                         // pixel x coordinate
-    wire [6:0] py = Y + YC;                         // pixel y coordinate
+    wire [7:0] px = X + XC;
+    wire [6:0] py = Y + YC;
     assign VGA_x = px;
     assign VGA_y = py;
 
-    // find what's below this pixel (ground/sky/platform)
     wire [2:0] scene_px;
     scene_color #(.GROUND_Y(GROUND_Y), .BG_COLOR(sky_color), .GROUND_COLOR(GROUND_COLOR),
                   .PLAT_COLOR(PLAT_COLOR), .NPLAT(NPLAT), .PLAT_H(PLAT_H),
                   .PLAT_X0(PLAT_X0), .PLAT_X1(PLAT_X1), .PLAT_Y(PLAT_Y)) SCN (px, py, scene_px);
-	 assign VGA_color = erase ? scene_px : px_color;
-	 
-	 // never write inside the player's box
+    assign VGA_color = erase ? scene_px : px_color;
+
     wire signed [9:0] spx = {2'b00, px};
     wire signed [9:0] spy = {3'b000, py};
     wire signed [9:0] sax = {2'b00, avoid_x};
@@ -767,62 +768,49 @@ module bird_left (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, s
     assign VGA_write = write & ~in_player;
 
 
-        // X moves left: enable = Ex, direction 0 = count down
     UpDn_count U2 (X0, clock, resetn, Ex, Lx, 1'b0, X);
         defparam U2.n = nX;
 
-    // Y only loads: enable tied to 0
     UpDn_count U1 (Y0, clock, resetn, 1'b0, Ly, 1'b0, Y);
         defparam U1.n = nY;
 
-    // pixel counters walk through the sprite box
     UpDn_count U3 ({nX{1'b0}}, clock, resetn, Exc, Lxc, 1'b1, XC);
         defparam U3.n = nX;
 
     UpDn_count U4 ({nY{1'b0}}, clock, resetn, Eyc, Lyc, 1'b1, YC);
         defparam U4.n = nY;
 
-    // speed counter
     Up_count U6 (clock, resetn, slow);
         defparam U6.n = KK;
     assign sync = (slow == {KK{1'b1}});
 
-    // FSM Algorithm:
-    // 1. draw object
-    // 2. wait for object's delay time
-    // 3. request to draw, wait for grant
-    // 4. erase object (maintain request)
-    // 5. move object, check for boundary conditions (maintain request)
-    // 6. draw object (maintain request)
-    // 7. release request, goto 2.
-
     always @ (*)
         case (y_Q)
-            A:  if (start) Y_D = N; else Y_D = A;                    // initialize counters, registers
+            A:  if (start) Y_D = N; else Y_D = A;
 
-            N:  if (!gnt) Y_D = N;              // wait for VGA grant before the first draw
+            N:  if (!gnt) Y_D = N;
                 else Y_D = B;
 
-            B:  if (XC != XDIM-1) Y_D = B;      // initial draw, done once
+            B:  if (XC != XDIM-1) Y_D = B;
                 else Y_D = C;
             C:  if (YC != YDIM-1) Y_D = B;
                 else Y_D = D;
 
-            D:  if (!sync) Y_D = D;             // wait for object's delay time
+            D:  if (!sync) Y_D = D;
                 else Y_D = E;
-            E:  if (!gnt) Y_D = E;              // wait for VGA grant
+            E:  if (!gnt) Y_D = E;
                 else Y_D = F;
 
-            F:  if (XC != XDIM-1) Y_D = F;      // erase object
+            F:  if (XC != XDIM-1) Y_D = F;
                 else Y_D = G;
             G:  if (YC != YDIM-1) Y_D = F;
                 else Y_D = H;
 
-            H:  if (X == 0) Y_D = M;  
-            else Y_D = I;                      // move the object
+            H:  if (X == 0) Y_D = M;
+            else Y_D = I;
             I:  Y_D = J;
 
-            J:  if (XC != XDIM-1) Y_D = J;      // draw the object
+            J:  if (XC != XDIM-1) Y_D = J;
                 else Y_D = K;
             K:  if (YC != YDIM-1) Y_D = J;
                 else Y_D = L;
@@ -835,50 +823,42 @@ module bird_left (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, s
 
     always @ (*)
     begin
-        // default assignments
         Lx = 1'b0; Ly = 1'b0; Lxc = 1'b0; Lyc = 1'b0; Exc = 1'b0; Eyc = 1'b0; done = 1'b0;
         erase = 1'b0; write = 1'b0; Ex = 1'b0; req = 1'b0;
         case (y_Q)
-            A:  begin Lx = start; Ly = start; Lxc = 1'b1; Lyc = 1'b1; end // load position only on start
+            A:  begin Lx = start; Ly = start; Lxc = 1'b1; Lyc = 1'b1; end
 
-            N:  req = 1'b1; // request the adapter for the first draw
+            N:  req = 1'b1;
 
-            B:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end   // color a pixel, incr XC
-            C:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end     // reload XC, incr YC
+            B:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end
+            C:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
 
-            D:  Lyc = 1'b1; // reload YC
-            E:  req = 1'b1; // request a drawing cycle
+            D:  Lyc = 1'b1;
+            E:  req = 1'b1;
 
-            // erase the object
             F:  begin req = 1'b1; Exc = 1'b1; erase = 1'b1; write = 1'b1; end
             G:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
 
             H:  begin req = 1'b1; Lyc = 1'b1; end
 
-            // move the object
             I:  begin req = 1'b1; Ex = 1'b1; end
 
-            // draw the object
             J:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end
             K:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
-            L:  Lyc = 1'b1; // reload YC, and release the request
+            L:  Lyc = 1'b1;
 
             M: begin done = 1'b1; end
         endcase
     end
 
-    // FSM FFs 
     always @(posedge clock)
         if (resetn == 0)
             y_Q <= A;
         else
             y_Q <= Y_D;
 
-
-
 endmodule
 
-// up/down counter with reset, enable, and load controls
 module UpDn_count (R, Clock, Resetn, E, L, UpDn, Q);
     parameter n = 8;
     input wire [n-1:0] R;
@@ -897,7 +877,6 @@ module UpDn_count (R, Clock, Resetn, E, L, UpDn, Q);
                 Q <= Q - 1'b1;
 endmodule
 
-// counter
 module Up_count (Clock, Resetn, Q);
     parameter n = 8;
     input wire Clock, Resetn;
@@ -906,26 +885,22 @@ module Up_count (Clock, Resetn, Q);
     always @ (posedge Clock)
         if (Resetn == 0)
             Q <= 'b0;
-        else 
+        else
             Q <= Q + 1'b1;
 endmodule
 
-// bird right
-
-// implements a moving colored object
 module bird_right (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, start, done, busy, y_in, obj_x, obj_y, avoid_x, avoid_y);
 
-    parameter RESOLUTION = "160x120"; 
+    parameter RESOLUTION = "160x120";
     parameter nX = 8;
     parameter nY = 7;
     parameter COLOR_DEPTH = 3;
     parameter XSCREEN = 160;
     parameter YSCREEN = 120;
-    parameter XDIM = 11, YDIM = 7; // object's width and height
-    parameter sky_color = 3'b001; 
-    parameter KK = 24; // controls animation speed (use 16 for DESim, 5 for ModelSim)
-	
-	 // scene info (for erasing properly)
+    parameter XDIM = 11, YDIM = 7;
+    parameter sky_color = 3'b001;
+    parameter KK = 24;
+
     parameter GROUND_Y     = 112;
     parameter GROUND_COLOR = 3'b110;
     parameter PLAT_COLOR   = 3'b011;
@@ -934,8 +909,7 @@ module bird_right (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, 
     parameter [NPLAT*8-1:0] PLAT_X0 = 0;
     parameter [NPLAT*8-1:0] PLAT_X1 = 0;
     parameter [NPLAT*8-1:0] PLAT_Y  = 0;
-	 
-    // state codes
+
     parameter A = 4'b0000,
               B = 4'b0001,
               C = 4'b0010,
@@ -948,45 +922,36 @@ module bird_right (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, 
               J = 4'b1001,
               K = 4'b1010,
               L = 4'b1011,
-              M = 4'b1100, //done
-              N = 4'b1101; //wait for grant before the first draw
-
-
-
+              M = 4'b1100,
+              N = 4'b1101;
 
     input wire gnt;
     output reg req;
     input wire start;
-    input wire [nY-1:0] y_in;      // row to use for this flight (sampled when start = 1)
-    output wire busy;              // 1 from start until the FSM is idle again
-    output wire [nX-1:0] obj_x;    // current position (valid while busy, holds last value after)
+    input wire [nY-1:0] y_in;
+    output wire busy;
+    output wire [nX-1:0] obj_x;
     output wire [nY-1:0] obj_y;
     output reg done;
     input wire resetn, clock;
-	 output wire [7:0] VGA_x; 
-	 output wire [6:0] VGA_y; 
-	 output wire [2:0] VGA_color;  
-    output wire VGA_write; 
-	 
-	 input wire [7:0] avoid_x;   // player box to avoid
-    input wire [6:0] avoid_y;   
+    output wire [7:0] VGA_x;
+    output wire [6:0] VGA_y;
+    output wire [2:0] VGA_color;
+    output wire VGA_write;
 
+    input wire [7:0] avoid_x;
+    input wire [6:0] avoid_y;
 
+    wire [7:0] X, XC, X0;
+    wire [6:0] Y, YC, Y0;
+    wire [KK-1:0] slow;
 
-	wire [7:0] X, XC, X0;    // used to traverse the object's width
-	wire [6:0] Y, YC, Y0;    // used to traverse the object's height
-    wire [KK-1:0] slow;     // used to synchronize the object's speed using a counter
+    reg Lx, Ly, Ex, Lxc, Lyc, Exc, Eyc;
+    wire sync;
+    reg erase;
+    reg [3:0] y_Q, Y_D;
+    reg write;
 
-
-    reg Lx, Ly, Ex, Lxc, Lyc, Exc, Eyc; // load and enable signals for the object's 
-                                        // location (x,y) and the counters that traverse 
-                                        // the object's pixels (XC, YC)
-    wire sync;    // sync is for the slow counter
-    reg erase;    // erase is used to erase the object
-    reg [3:0] y_Q, Y_D; // FSM for controlling drawing/erasing of the object
-    reg write;          // used to write to a pixel
-
-    //bird colours
     wire is_yellow = (XC == 10 && YC == 4) || (XC == 9 && YC >= 3 && YC <= 4);
     wire is_black = (XC == 8 && YC == 3);
     wire is_white = ( YC == 0 && XC >= 1 && XC <= 3 )
@@ -1001,7 +966,7 @@ module bird_right (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, 
     wire [2:0] px_color = is_yellow ? 3'b110 : is_black ? 3'b000 : 3'b111;
 
 
-    assign X0 = 8'd0;             // enters at the left edge
+    assign X0 = 8'd0;
     assign Y0 = y_in;
 
     assign busy  = (y_Q != A);
@@ -1009,20 +974,18 @@ module bird_right (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, 
     assign obj_y = Y;
 
 
-    wire [7:0] px = X + XC;                         // pixel x coordinate
-    wire [6:0] py = Y + YC;                         // pixel y coordinate
+    wire [7:0] px = X + XC;
+    wire [6:0] py = Y + YC;
     assign VGA_x = px;
     assign VGA_y = py;
 
-    // find what's below this pixel (ground/sky/platform)
     wire [2:0] scene_px;
     scene_color #(.GROUND_Y(GROUND_Y), .BG_COLOR(sky_color), .GROUND_COLOR(GROUND_COLOR),
                   .PLAT_COLOR(PLAT_COLOR), .NPLAT(NPLAT), .PLAT_H(PLAT_H),
                   .PLAT_X0(PLAT_X0), .PLAT_X1(PLAT_X1), .PLAT_Y(PLAT_Y)) SCN (px, py, scene_px);
 
-    assign VGA_color = erase == 0 ? px_color : scene_px;    // pixel color to draw/erase
-	 
-	 // never write inside the player's box
+    assign VGA_color = erase == 0 ? px_color : scene_px;
+
     wire signed [9:0] spx = {2'b00, px};
     wire signed [9:0] spy = {3'b000, py};
     wire signed [9:0] sax = {2'b00, avoid_x};
@@ -1032,62 +995,49 @@ module bird_right (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, 
 
     assign VGA_write = write & ~in_player;
 
-        // X moves right: enable = Ex, direction 1 = count up
     UpDn_count U2 (X0, clock, resetn, Ex, Lx, 1'b1, X);
         defparam U2.n = nX;
 
-    // Y only loads: enable tied to 0
     UpDn_count U1 (Y0, clock, resetn, 1'b0, Ly, 1'b0, Y);
         defparam U1.n = nY;
 
-    // pixel counters walk through the sprite box
     UpDn_count U3 ({nX{1'b0}}, clock, resetn, Exc, Lxc, 1'b1, XC);
         defparam U3.n = nX;
 
     UpDn_count U4 ({nY{1'b0}}, clock, resetn, Eyc, Lyc, 1'b1, YC);
         defparam U4.n = nY;
 
-    // speed counter
     Up_count U6 (clock, resetn, slow);
         defparam U6.n = KK;
     assign sync = (slow == {KK{1'b1}});
 
-    // FSM Algorithm:
-    // 1. draw object
-    // 2. wait for object's delay time
-    // 3. request to draw, wait for grant
-    // 4. erase object (maintain request)
-    // 5. move object, check for boundary conditions (maintain request)
-    // 6. draw object (maintain request)
-    // 7. release request, goto 2.
-
     always @ (*)
         case (y_Q)
-            A:  if (start) Y_D = N; else Y_D = A;                    // initialize counters, registers
+            A:  if (start) Y_D = N; else Y_D = A;
 
-            N:  if (!gnt) Y_D = N;              // wait for VGA grant before the first draw
+            N:  if (!gnt) Y_D = N;
                 else Y_D = B;
 
-            B:  if (XC != XDIM-1) Y_D = B;      // initial draw, done once
+            B:  if (XC != XDIM-1) Y_D = B;
                 else Y_D = C;
             C:  if (YC != YDIM-1) Y_D = B;
                 else Y_D = D;
 
-            D:  if (!sync) Y_D = D;             // wait for object's delay time
+            D:  if (!sync) Y_D = D;
                 else Y_D = E;
-            E:  if (!gnt) Y_D = E;              // wait for VGA grant
+            E:  if (!gnt) Y_D = E;
                 else Y_D = F;
 
-            F:  if (XC != XDIM-1) Y_D = F;      // erase object
+            F:  if (XC != XDIM-1) Y_D = F;
                 else Y_D = G;
             G:  if (YC != YDIM-1) Y_D = F;
                 else Y_D = H;
 
-            H:  if (X >= XSCREEN - XDIM) Y_D = M;  
-            else Y_D = I;                      // move the object
+            H:  if (X >= XSCREEN - XDIM) Y_D = M;
+            else Y_D = I;
             I:  Y_D = J;
 
-            J:  if (XC != XDIM-1) Y_D = J;      // draw the object
+            J:  if (XC != XDIM-1) Y_D = J;
                 else Y_D = K;
             K:  if (YC != YDIM-1) Y_D = J;
                 else Y_D = L;
@@ -1100,111 +1050,99 @@ module bird_right (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, 
 
     always @ (*)
     begin
-        // default assignments
         Lx = 1'b0; Ly = 1'b0; Lxc = 1'b0; Lyc = 1'b0; Exc = 1'b0; Eyc = 1'b0; done = 1'b0;
         erase = 1'b0; write = 1'b0; Ex = 1'b0; req = 1'b0;
         case (y_Q)
-            A:  begin Lx = start; Ly = start; Lxc = 1'b1; Lyc = 1'b1; end // load position only on start
+            A:  begin Lx = start; Ly = start; Lxc = 1'b1; Lyc = 1'b1; end
 
-            N:  req = 1'b1; // request the adapter for the first draw
+            N:  req = 1'b1;
 
-            B:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end   // color a pixel, incr XC
-            C:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end     // reload XC, incr YC
+            B:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end
+            C:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
 
-            D:  Lyc = 1'b1; // reload YC
-            E:  req = 1'b1; // request a drawing cycle
+            D:  Lyc = 1'b1;
+            E:  req = 1'b1;
 
-            // erase the object
             F:  begin req = 1'b1; Exc = 1'b1; erase = 1'b1; write = 1'b1; end
             G:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
 
             H:  begin req = 1'b1; Lyc = 1'b1; end
 
-            // move the object
             I:  begin req = 1'b1; Ex = 1'b1; end
 
-            // draw the object
             J:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end
             K:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
-            L:  Lyc = 1'b1; // reload YC, and release the request
+            L:  Lyc = 1'b1;
 
             M: begin done = 1'b1; end
         endcase
     end
 
-    // FSM FFs 
     always @(posedge clock)
         if (resetn == 0)
             y_Q <= A;
         else
             y_Q <= Y_D;
 
-
-
 endmodule
 
-//added gravity and jumping, collisions with platforms, update to use arbiter
 module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pressed, gnt, req,
                       VGA_x, VGA_y, VGA_color, VGA_write, obj_x, obj_y,
-                      dp_x0, dp_x1, dp_y, ground_y);    
-	parameter XOFFSET = 80;
-    parameter YOFFSET = 105; // start on ground?
+                      dp_x0, dp_x1, dp_y, ground_y);
+    parameter XOFFSET = 80;
+    parameter YOFFSET = 105;
     parameter BOX_SIZE_X = 11;
     parameter BOX_SIZE_Y = 13;
     parameter XSCREEN = 160;
-	 parameter YSCREEN = 120;
+    parameter YSCREEN = 120;
     parameter KK = 20;
     parameter BG_COLOR = 3'b000;
-	 
-	 parameter GROUND_Y     = 112;
+
+    parameter GROUND_Y     = 112;
     parameter GROUND_COLOR = 3'b110;
     parameter PLAT_COLOR   = 3'b011;
-	 
+
     parameter NPLAT  = 5;
     parameter PLAT_H = 3;
     parameter [NPLAT*8-1:0] PLAT_X0 = 0;
     parameter [NPLAT*8-1:0] PLAT_X1 = 0;
     parameter [NPLAT*8-1:0] PLAT_Y  = 0;
-	 
-	 parameter NDP = 6;
-	 
-	input wire [NDP*8-1:0] dp_x0, dp_x1;
-	input wire [NDP*7-1:0] dp_y;
-	input wire [6:0]       ground_y;
 
+    parameter NDP = 6;
 
-    // physics (all in pixels, one redraw = 2^KK clocks)
-    parameter JUMP_V   = 8;         // upward speed given by a jump (pixels per tick)
-    parameter GRAVITY  = 1;         // speed change per tick (pixels per tick^2)
-    parameter MAX_FALL = 2;         // max falling speed
-    localparam HALF_X  = BOX_SIZE_X >> 1;   // 5
-    localparam HALF_Y  = BOX_SIZE_Y >> 1;   // feet row = centre row + HALF of Y
-    localparam CEIL_Y  = HALF_Y;            // ceiling check
+    input wire [NDP*8-1:0] dp_x0, dp_x1;
+    input wire [NDP*7-1:0] dp_y;
+    input wire [6:0]       ground_y;
+
+    parameter JUMP_V   = 8;
+    parameter GRAVITY  = 1;
+    parameter MAX_FALL = 2;
+    localparam HALF_X  = BOX_SIZE_X >> 1;
+    localparam HALF_Y  = BOX_SIZE_Y >> 1;
+    localparam CEIL_Y  = HALF_Y;
 
     parameter A = 3'b000, B = 3'b001, C = 3'b010, D = 3'b011, E = 3'b100,
-              F = 3'b101, G = 3'b110, H = 3'b111, I = 4'd8;   // I = wait for grant to write
+              F = 3'b101, G = 3'b110, H = 3'b111, I = 4'd8;
 
     input wire Resetn, Clock;
-    input wire key_right;     // KEY[1]
-    input wire key_left;      // KEY[3]
-    input wire yell_pressed;  // remap to SW[2] for now (future mic input)
-    input wire jump_pressed;  // KEY[2]
-    
-	 //arbiter control
-	 input wire gnt;
+    input wire key_right;
+    input wire key_left;
+    input wire yell_pressed;
+    input wire jump_pressed;
+
+    input wire gnt;
     output wire req;
 
-	 output wire [7:0] VGA_x;
+    output wire [7:0] VGA_x;
     output wire [6:0] VGA_y;
     output wire [2:0] VGA_color;
     output wire VGA_write;
-	 
-	 // give access to x and y so bird/platform doesn't overwrite
-	 output wire [7:0] obj_x;
+
+    output wire [7:0] obj_x;
     output wire [6:0] obj_y;
 
     wire [7:0] X, X0;
-    reg  [6:0] Y;   // centre row (now a register, for gravity physics)
+    reg  [6:0] Y;
     wire [3:0] XC;
     wire [3:0] YC;
     reg write, Lxc, Lyc, Exc, Eyc;
@@ -1216,18 +1154,15 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
 
     assign X0 = XOFFSET;
 
-    // direction: right = 1, left = 0
     wire move_dir = key_right;
 
-    // clamp at the left/right screen edge
     wire can_right = (X + HALF_X + 1 < XSCREEN);
     wire can_left  = (X > HALF_X);
     wire move_ok = (key_right && can_right) || (key_left && !key_right && can_left);
 
-    
-    reg signed [4:0] vy;  // vertical speed in pixels per tick
 
-    // jump latched so short tap between ticks isn't missed
+    reg signed [4:0] vy;
+
     reg jump_req;
     always @(posedge Clock)
         if (!Resetn)
@@ -1235,76 +1170,66 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
         else if (y_Q == E)
             jump_req <= 1'b0;
         else if (jump_pressed)
-            jump_req <= 1'b1; // only update if pressed and cur state != E
+            jump_req <= 1'b1;
 
-	 // platform collision checked every tick
-    //   supported : feet on top of a platform
-    //   landed    : this tick's fall would cross a platform top
     wire [NPLAT*8-1:0] pX0 = PLAT_X0;
     wire [NPLAT*8-1:0] pX1 = PLAT_X1;
     wire [NPLAT*8-1:0] pY  = PLAT_Y;
-	 
-    // next velocity / next row for this tick
+
     reg supported;
     reg signed [4:0] vy_n;
     reg signed [8:0] y_try;
     reg        [6:0] Y_n;
-	 
-	 integer i;
-	integer bnow, btry, ptop, qx0, qx1, land_row;
-	reg landed, ovl, near_top;
 
-	always @(*) begin
-		 bnow = Y + HALF_Y;                         // current feet row
+    integer i;
+    integer bnow, btry, ptop, qx0, qx1, land_row;
+    reg landed, ovl, near_top;
 
-		 // "supported" = feet on, or within 1px of, a platform top.
-		 // The 1px slack is needed because platforms move down under you.
-		 supported = 1'b0;
-		 for (i = 0; i < NDP; i = i + 1) begin
-			  ptop = dp_y[i*7 +: 7];
-			  qx0  = dp_x0[i*8 +: 8];
-			  qx1  = dp_x1[i*8 +: 8];
-			  if ((X + HALF_X >= qx0) && (X <= qx1 + HALF_X) &&
-					(bnow == ptop - 1 || bnow == ptop - 2))
-					supported = 1'b1;
-		 end
+    always @(*) begin
+        bnow = Y + HALF_Y;
 
-		 // velocity (jump only if not already rising, otherwise the slack
-		 // above would let you re-jump mid-air)
-		 if (supported && jump_req && vy >= 0)  vy_n = -JUMP_V;
-		 else if (supported && vy >= 0)         vy_n = 0;
-		 else if (vy + GRAVITY > MAX_FALL)      vy_n = MAX_FALL;
-		 else                                   vy_n = vy + GRAVITY;
+        supported = 1'b0;
+        for (i = 0; i < NDP; i = i + 1) begin
+            ptop = dp_y[i*7 +: 7];
+            qx0  = dp_x0[i*8 +: 8];
+            qx1  = dp_x1[i*8 +: 8];
+            if ((X + HALF_X >= qx0) && (X <= qx1 + HALF_X) &&
+                (bnow == ptop - 1 || bnow == ptop - 2))
+                supported = 1'b1;
+        end
 
-		 y_try = $signed({2'b00, Y}) + vy_n;
-		 Y_n   = y_try[6:0];
-		 btry  = y_try + HALF_Y;
+        if (supported && jump_req && vy >= 0)  vy_n = -JUMP_V;
+        else if (supported && vy >= 0)         vy_n = 0;
+        else if (vy + GRAVITY > MAX_FALL)      vy_n = MAX_FALL;
+        else                                   vy_n = vy + GRAVITY;
 
-		 // landing: feet cross (or sit just above) a platform top this tick
-		 landed = 1'b0; land_row = 0;
-		 for (i = 0; i < NDP; i = i + 1) begin
-			  ptop = dp_y[i*7 +: 7];
-			  qx0  = dp_x0[i*8 +: 8];
-			  qx1  = dp_x1[i*8 +: 8];
-			  ovl  = (X + HALF_X >= qx0) && (X <= qx1 + HALF_X);
-			  if (ovl && vy_n >= 0 && bnow <= ptop - 1 && btry >= ptop - 2) begin
-					if (!landed || (ptop - 1 - HALF_Y) < land_row)
-						 land_row = ptop - 1 - HALF_Y;
-					landed = 1'b1;
-			  end
-		 end
+        y_try = $signed({2'b00, Y}) + vy_n;
+        Y_n   = y_try[6:0];
+        btry  = y_try + HALF_Y;
 
-		 if (landed) begin
-			  Y_n  = land_row[6:0];
-			  vy_n = 0;
-		 end
-		 else if (y_try < CEIL_Y) begin
-			  Y_n  = CEIL_Y;
-			  vy_n = 0;
-		 end
-	end
+        landed = 1'b0; land_row = 0;
+        for (i = 0; i < NDP; i = i + 1) begin
+            ptop = dp_y[i*7 +: 7];
+            qx0  = dp_x0[i*8 +: 8];
+            qx1  = dp_x1[i*8 +: 8];
+            ovl  = (X + HALF_X >= qx0) && (X <= qx1 + HALF_X);
+            if (ovl && vy_n >= 0 && bnow <= ptop - 1 && btry >= ptop - 2) begin
+                if (!landed || (ptop - 1 - HALF_Y) < land_row)
+                    land_row = ptop - 1 - HALF_Y;
+                landed = 1'b1;
+            end
+        end
 
-    // apply the physics once per redraw, as X moves in state E
+        if (landed) begin
+            Y_n  = land_row[6:0];
+            vy_n = 0;
+        end
+        else if (y_try < CEIL_Y) begin
+            Y_n  = CEIL_Y;
+            vy_n = 0;
+        end
+    end
+
     always @(posedge Clock)
         if (!Resetn) begin
             Y  <= YOFFSET;
@@ -1314,18 +1239,17 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
             Y  <= Y_n;
             vy <= vy_n;
         end
-		  
-	 wire airborne   = !supported || (vy != 0);
+
+    wire airborne   = !supported || (vy != 0);
     wire jump_start = jump_req && supported;
 
-    // redraw when: init, horizontal move, yell change, jump, or in the air
-    reg first;        // 1 until the first draw has happened
-    reg yell_drawn;   // yell state for the current draw (latched in E)
+    reg first;
+    reg yell_drawn;
     wire yell_changed = (yell_pressed != yell_drawn);
     wire moved_y = (Y_n != Y);
     wire redraw = first | move_ok | yell_changed | airborne | jump_start | moved_y;
-    
-	 UpDn_count UX (X0, Clock, Resetn, Ex, Lx, move_dir, X);
+
+    UpDn_count UX (X0, Clock, Resetn, Ex, Lx, move_dir, X);
         defparam UX.n = 8;
 
     UpDn_count U3 (4'd0, Clock, Resetn, Exc, Lxc, 1'b1, XC);
@@ -1338,36 +1262,31 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
         defparam U_slow.n = KK;
     wire speed_sync = (slow == {KK{1'b1}});
 
-    //next-state logic
     always @ (*)
         case (y_Q)
             A:  Y_D = B;
-            B:  if (redraw && speed_sync) Y_D = I; //ask for bus first
+            B:  if (redraw && speed_sync) Y_D = I;
                 else Y_D = B;
 
-            // erase old sprite
             C:  if (XC != BOX_SIZE_X-1) Y_D = C;
                 else Y_D = D;
             D:  if (YC != BOX_SIZE_Y-1) Y_D = C;
                 else Y_D = E;
 
-            // move (X and Y) + reset pixel counters
             E:  Y_D = F;
 
-            // draw new sprite
             F:  if (XC != BOX_SIZE_X-1) Y_D = F;
                 else Y_D = G;
             G:  if (YC != BOX_SIZE_Y-1) Y_D = F;
                 else Y_D = H;
 
             H:  Y_D = B;
-				I:  if (gnt) Y_D = C;  // wait for VGA grant
+            I:  if (gnt) Y_D = C;
                 else Y_D = I;
 
             default: Y_D = A;
         endcase
 
-    // output logic
     always @ (*)
     begin
         Lx = 1'b0; Ex = 1'b0; write = 1'b0;
@@ -1377,18 +1296,15 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
             B:  begin Lxc = 1'b1; Lyc = 1'b1; end
             C:  begin Exc = 1'b1; write = 1'b1; erase = 1'b1; end
             D:  begin Lxc = 1'b1; Eyc = 1'b1; erase = 1'b1; end
-            // X moves here (Y is updated in its own always block, also at E);
-            // reload both pixel counters so the draw pass starts at (0,0)
             E:  begin Ex = move_ok; Lxc = 1'b1; Lyc = 1'b1; end
             F:  begin Exc = 1'b1; write = 1'b1; end
             G:  begin Lxc = 1'b1; Eyc = 1'b1; end
             H:  ;
-				I:  ;
+            I:  ;
         endcase
     end
-	 
-	 //hold request until done drawing
-	 assign req = (y_Q >= C) && (y_Q <= I);
+
+    assign req = (y_Q >= C) && (y_Q <= I);
 
     always @(posedge Clock)
         if (!Resetn)
@@ -1396,7 +1312,6 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
         else
             y_Q <= Y_D;
 
-    // latch yell state and clear "first" at the move state
     always @(posedge Clock)
         if (!Resetn) begin
             first <= 1'b1;
@@ -1407,13 +1322,12 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
             yell_drawn <= yell_pressed;
         end
 
-    // 11x13 sprite using 3-bit RGB
     wire glasses = (YC == 0) || (YC == 4) ||
                    (YC <= 4 && (XC == 0 || XC == 5 || XC == 10));
     wire eyes = (YC == 2) && (XC == 3 || XC == 7);
 
     always @(*) begin
-        obj_color = 3'b010; // green body fill
+        obj_color = 3'b010;
 
         if (yell_drawn) begin
             if (glasses)
@@ -1421,13 +1335,13 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
             else if (eyes)
                 obj_color = 3'b000;
             else if (YC == 5 && XC >= 4 && XC <= 6)
-                obj_color = 3'b111; // white teeth
+                obj_color = 3'b111;
             else if (YC == 5 && XC == 7)
                 obj_color = 3'b100;
             else if (YC >= 5 && YC <= 7 && XC >= 3 && XC <= 7)
-                obj_color = 3'b100; // red tongue
+                obj_color = 3'b100;
             else if (YC == 8 && XC >= 3 && XC <= 7)
-                obj_color = 3'b000; // lips
+                obj_color = 3'b000;
             else if (XC == 2 && YC >= 5 && YC <= 7)
                 obj_color = 3'b000;
             else if (XC == 8 && YC >= 5 && YC <= 7)
@@ -1438,18 +1352,16 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
                 obj_color = 3'b000;
             else if (eyes)
                 obj_color = 3'b000;
-            else if (YC == 6 && XC >= 2 && XC <= 8) // mouth
+            else if (YC == 6 && XC >= 2 && XC <= 8)
                 obj_color = 3'b000;
         end
     end
-	 
-	 // current screen coords
+
     wire [7:0] px = X - HALF_X + XC;
     wire [6:0] py = Y - HALF_Y + YC;
 
-    // what colour to erase to (platform/ground/sky)
     wire [2:0] scene_px = (py >= ground_y) ? GROUND_COLOR : BG_COLOR;
-    
+
 
     regn U7 (X - (BOX_SIZE_X >> 1) + XC, Resetn, 1'b1, Clock, VGA_x);
         defparam U7.n = 8;
@@ -1462,8 +1374,8 @@ module player_object (Resetn, Clock, key_right, key_left, yell_pressed, jump_pre
     wire [2:0] color_next = erase ? scene_px : obj_color;
     regn U10 (color_next, Resetn, 1'b1, Clock, VGA_color);
         defparam U10.n = 3;
-		  
-	 assign obj_x = X; // export x,y for drawing
+
+    assign obj_x = X;
     assign obj_y = Y;
 
 endmodule
@@ -1481,47 +1393,25 @@ module regn(R, Resetn, E, Clock, Q);
             Q <= R;
 endmodule
 
-// decodes the byte stream from the course PS2_Controller into
-// simpler keypressed signals
-//
-//   received_data / received_data_en   from PS2_Controller
-//                                      (received_data_en = 1-clock pulse per byte)
-//   left   = A  or  Left arrow
-//   right  = D  or  Right arrow
-//   jump   = W  or  Space  or  Up arrow
-//
-// PS/2 scan codes:
-//     press:  <code>                 (repeated about 10x/s while the key is held)
-//     release:  F0 <code>
-//   "extended" keys (arrows) get an E0 prefix:
-//     press:  E0 <code>
-//     release:  E0 F0 <code>
-// decoder remembers whether it has just seen F0 (release) and/or E0
-// (extended), then modifies with the NEXT code properly
-
 module ps2_keys (clock, reset, received_data, received_data_en, left, right, jump);
 
-    // scan codes, from Table 7 of PS/2 controller doc
     parameter [7:0] CODE_A     = 8'h1C;
     parameter [7:0] CODE_D     = 8'h23;
     parameter [7:0] CODE_W     = 8'h1D;
     parameter [7:0] CODE_SPACE = 8'h29;
-    // extended keys (arrive as E0, then code)
     parameter [7:0] CODE_LEFT_ARROW  = 8'h6B;
     parameter [7:0] CODE_RIGHT_ARROW = 8'h74;
     parameter [7:0] CODE_UP_ARROW    = 8'h75;
 
     input  wire clock;
-    input  wire reset;   // active HIGH like PS2_Controller
+    input  wire reset;
     input  wire [7:0] received_data;
     input  wire received_data_en;
     output wire left, right, jump;
 
-    // track prefixes
-    reg got_break;      // F0: the next code is a key RELEASE
-    reg got_ext;        // E0: the next code is an extended key
+    reg got_break;
+    reg got_ext;
 
-    // one flag per physical key: 1 = currently held down
     reg a_dn, d_dn, w_dn, space_dn;
     reg larrow_dn, rarrow_dn, uarrow_dn;
 
@@ -1534,22 +1424,20 @@ module ps2_keys (clock, reset, received_data, received_data_en, left, right, jum
         end
         else if (received_data_en) begin
             case (received_data)
-                8'hF0: got_break <= 1'b1;     // prefix: next code is release
-                8'hE0: got_ext   <= 1'b1;     // prefix: next code is extended key
+                8'hF0: got_break <= 1'b1;
+                8'hE0: got_ext   <= 1'b1;
                 default: begin
-                    // key is down unless an F0 came first
                     if (!got_ext) begin
                         if (received_data == CODE_A)     a_dn     <= !got_break;
                         if (received_data == CODE_D)     d_dn     <= !got_break;
                         if (received_data == CODE_W)     w_dn     <= !got_break;
                         if (received_data == CODE_SPACE) space_dn <= !got_break;
                     end
-                    else begin // arrow is down unless an F0 came first
+                    else begin
                         if (received_data == CODE_LEFT_ARROW)  larrow_dn <= !got_break;
                         if (received_data == CODE_RIGHT_ARROW) rarrow_dn <= !got_break;
                         if (received_data == CODE_UP_ARROW)    uarrow_dn <= !got_break;
                     end
-                    // forget the prefixes/other codes we don't care about to restart next loop
                     got_break <= 1'b0;
                     got_ext   <= 1'b0;
                 end
@@ -1557,15 +1445,13 @@ module ps2_keys (clock, reset, received_data, received_data_en, left, right, jum
         end
     end
 
-    assign left  = a_dn | larrow_dn; // combine inputs
+    assign left  = a_dn | larrow_dn;
     assign right = d_dn | rarrow_dn;
     assign jump  = w_dn | space_dn | uarrow_dn;
 
 endmodule
 
-// gives a one-clock start pulse every 2^29 clocks ( ~10.7 s at 50 MHz).
-// INIT is the value the counter starts from after reset, so a bigger INIT means the first pulse
-// comes sooner. The pulse is skipped if the bird is still busy.
+// one-clock start pulse every 2^N clocks; skipped while busy
 module spawn_timer (clock, resetn, busy, start);
     parameter N = 29;
     parameter [N-1:0] INIT = 0;
@@ -1582,17 +1468,13 @@ module spawn_timer (clock, resetn, busy, start);
     assign start = (count == {N{1'b1}}) & ~busy;
 endmodule
 
-// slides the ground off the bottom of the screen
-// scene_draw paints the ground once; this module then erases it one row at a time,
-// top row first. ground runs from Y_START to the bottom edge, so nothing is
-// ever drawn under it. never writes inside the player box.
 module ground_fall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, done, obj_y, avoid_x, avoid_y);
     parameter nX = 8;
     parameter nY = 7;
     parameter XSCREEN = 160;
     parameter YSCREEN = 120;
-    parameter [6:0] Y_START = 7'd112;   // first row of the ground
-    parameter KK = 21;                  // step period = 2^KK clocks (smaller = faster)
+    parameter [6:0] Y_START = 7'd112;
+    parameter KK = 21;
     parameter [2:0] sky_color = 3'b001;
 
     parameter S_INIT       = 3'd0,
@@ -1610,13 +1492,13 @@ module ground_fall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
     output wire [6:0] VGA_y;
     output wire [2:0] VGA_color;
     output wire VGA_write;
-    output wire done;                   // 1 once the ground has left the screen
-    output wire [6:0] obj_y;            // current top row of the ground
-    input wire [7:0] avoid_x;           // player position (box is +/-5 wide, +/-6 tall)
+    output wire done;
+    output wire [6:0] obj_y;
+    input wire [7:0] avoid_x;
     input wire [6:0] avoid_y;
 
-    wire [7:0] XC;                      // column being erased
-    wire [6:0] Y;                       // top row of the ground
+    wire [7:0] XC;
+    wire [6:0] Y;
     wire [KK-1:0] slow;
     wire sync;
 
@@ -1631,7 +1513,6 @@ module ground_fall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
     assign VGA_y     = Y;
     assign VGA_color = sky_color;
 
-    // skip pixels inside the player's box 
     wire in_player = (XC + 5 >= avoid_x) && (XC <= avoid_x + 5) &&
                      (Y + 6 >= avoid_y) && (Y <= avoid_y + 6);
 
@@ -1646,30 +1527,28 @@ module ground_fall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
         defparam U6.n = KK;
     assign sync = (slow == {KK{1'b1}});
 
-    // next state
     always @(*)
         case (y_Q)
             S_INIT:       Y_D = S_WAIT;
-            S_WAIT:       Y_D = sync ? S_REQ : S_WAIT;                       // wait for next step
-            S_REQ:        Y_D = gnt ? S_ERASE : S_REQ;                       // wait for the bus
-            S_ERASE:      Y_D = (XC != XSCREEN-1) ? S_ERASE : S_ERASE_NEXT;  // erase the row
+            S_WAIT:       Y_D = sync ? S_REQ : S_WAIT;
+            S_REQ:        Y_D = gnt ? S_ERASE : S_REQ;
+            S_ERASE:      Y_D = (XC != XSCREEN-1) ? S_ERASE : S_ERASE_NEXT;
             S_ERASE_NEXT: Y_D = S_MOVE;
             S_MOVE:       Y_D = S_CHECK;
-            S_CHECK:      Y_D = (Y >= YSCREEN) ? S_DONE : S_WAIT;            // off screen = finished
+            S_CHECK:      Y_D = (Y >= YSCREEN) ? S_DONE : S_WAIT;
             S_DONE:       Y_D = S_DONE;
             default:      Y_D = S_INIT;
         endcase
 
-    // outputs
     always @(*) begin
         Ey = 1'b0; Ly = 1'b0; Exc = 1'b0; Lxc = 1'b0;
         write = 1'b0; req = 1'b0;
         case (y_Q)
-            S_INIT:       begin Ly = 1'b1; Lxc = 1'b1; end                   // load start row, column 0
+            S_INIT:       begin Ly = 1'b1; Lxc = 1'b1; end
             S_REQ:        req = 1'b1;
             S_ERASE:      begin req = 1'b1; Exc = 1'b1; write = 1'b1; end
-            S_ERASE_NEXT: begin req = 1'b1; Lxc = 1'b1; end                  // back to column 0
-            S_MOVE:       begin req = 1'b1; Ey = 1'b1; end                   // top row moves down one
+            S_ERASE_NEXT: begin req = 1'b1; Lxc = 1'b1; end
+            S_MOVE:       begin req = 1'b1; Ey = 1'b1; end
             default: ;
         endcase
     end
@@ -1679,9 +1558,6 @@ module ground_fall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
         else         y_Q <= Y_D;
 endmodule
 
-// one platform that falls, disappears at the bottom and restarts from the top
-// first run starts at Y_INIT (so platforms are staggered), later runs start at 0
-// plat_x / plat_y give platform's left edge and top row
 module plat_loop (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, avoid_x, avoid_y, plat_x, plat_y);
     parameter [7:0] X_POS  = 8'd70;
     parameter [6:0] Y_INIT = 7'd0;
@@ -1704,14 +1580,13 @@ module plat_loop (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, a
     wire [7:0] obj_x;
     wire [6:0] obj_y;
 
-    reg first;   // 1 until the first fall has finished
+    reg first;
     always @(posedge clock)
         if (!resetn)
             first <= 1'b1;
         else if (done)
             first <= 1'b0;
 
-    // start is tied to 1, ie whenever the platform is idle it immediately starts the next fall
     platform #(.KK(KK), .sky_color(sky_color), .Y_END(Y_END)) P (
         resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
         1'b1, done, busy, X_POS, (first ? Y_INIT : 7'd0), obj_x, obj_y, avoid_x, avoid_y);
@@ -1721,8 +1596,6 @@ module plat_loop (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, a
 endmodule
 
 
-// Y_END is row where it stops, avoid_x/avoid_y so it never writes inside the player box.
-// rows at or below YSCREEN are outside the frame buffer, so they are never written thats why it is safe
 module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, start, done, busy, x_in, y_in, obj_x, obj_y, avoid_x, avoid_y);
 
     parameter RESOLUTION = "160x120";
@@ -1731,12 +1604,11 @@ module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, st
     parameter COLOR_DEPTH = 3;
     parameter XSCREEN = 160;
     parameter YSCREEN = 120;
-    parameter XDIM = 20, YDIM = 4; // object's width and height
+    parameter XDIM = 20, YDIM = 4;
     parameter sky_color = 3'b001;
-    parameter KK = 24; // controls animation speed (use 16 for DESim, 5 for ModelSim)
-    parameter Y_END = 116;   // when Y reaches this row the platform is done (erased, no redraw)
+    parameter KK = 24;
+    parameter Y_END = 116;
 
-    // state codes
     parameter A = 4'b0000,
               B = 4'b0001,
               C = 4'b0010,
@@ -1749,16 +1621,16 @@ module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, st
               J = 4'b1001,
               K = 4'b1010,
               L = 4'b1011,
-              M = 4'b1100, //done
-              N = 4'b1101; //wait for grant before the first draw
+              M = 4'b1100,
+              N = 4'b1101;
 
     input wire gnt;
     output reg req;
     input wire start;
-    input wire [nX-1:0] x_in;      // column for this fall (sampled when start = 1)
-    input wire [nY-1:0] y_in;      // row to start from (sampled when start = 1)
-    output wire busy;              // 1 from start until the FSM is idle again
-    output wire [nX-1:0] obj_x;    // current position (valid while busy, holds last value after)
+    input wire [nX-1:0] x_in;
+    input wire [nY-1:0] y_in;
+    output wire busy;
+    output wire [nX-1:0] obj_x;
     output wire [nY-1:0] obj_y;
     output reg done;
     input wire resetn, clock;
@@ -1767,22 +1639,18 @@ module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, st
     output wire [2:0] VGA_color;
     output wire VGA_write;
 
-    input wire [7:0] avoid_x;   // player box to avoid
+    input wire [7:0] avoid_x;
     input wire [6:0] avoid_y;
 
-    wire [7:0] X, XC, X0;    // used to traverse the object's width
-    wire [6:0] Y, YC, Y0;    // used to traverse the object's height
-    wire [KK-1:0] slow;     // used to synchronize the object's speed using a counter
+    wire [7:0] X, XC, X0;
+    wire [6:0] Y, YC, Y0;
+    wire [KK-1:0] slow;
 
-    reg Lx, Ly, Ey, Lxc, Lyc, Exc, Eyc; // load and enable signals for the object's
-                                        // location (x,y) and the counters that traverse
-                                        // the object's pixels (XC, YC)
-    wire sync;    // sync is for the slow counter
-    reg erase;    // erase is used to erase the object
-    reg [3:0] y_Q, Y_D; // FSM for controlling drawing/erasing of the object
-    reg write;          // used to write to a pixel
-
-    //platform colour
+    reg Lx, Ly, Ey, Lxc, Lyc, Exc, Eyc;
+    wire sync;
+    reg erase;
+    reg [3:0] y_Q, Y_D;
+    reg write;
 
     wire is_green = ( YC == 0 && XC >= 0 && XC <= 19 )
                     || ( YC == 1 && XC >= 2 && XC <= 17 )
@@ -1798,13 +1666,12 @@ module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, st
     assign obj_x = X;
     assign obj_y = Y;
 
-    wire [7:0] px = X + XC;                         // pixel x coordinate
-    wire [6:0] py = Y + YC;                         // pixel y coordinate
+    wire [7:0] px = X + XC;
+    wire [6:0] py = Y + YC;
     assign VGA_x = px;
     assign VGA_y = py;
-    assign VGA_color = erase == 0 ? px_color : sky_color;    // pixel color to draw/erase
+    assign VGA_color = erase == 0 ? px_color : sky_color;
 
-    // never write inside the player's box
     wire signed [9:0] spx = {2'b00, px};
     wire signed [9:0] spy = {3'b000, py};
     wire signed [9:0] sax = {2'b00, avoid_x};
@@ -1812,65 +1679,51 @@ module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, st
     wire in_player = (spx >= sax - 5) && (spx <= sax + 5) &&
                      (spy >= say - 6) && (spy <= say + 6);
 
-    // rows past the bottom of the screen are not written
     assign VGA_write = write & ~in_player & (py < YSCREEN);
 
-    // X does not move
     UpDn_count U2 (X0, clock, resetn, 1'b0, Lx, 1'b0, X);
         defparam U2.n = nX;
 
-    // Y moves down
     UpDn_count U1 (Y0, clock, resetn, Ey, Ly, 1'b1, Y);
         defparam U1.n = nY;
 
-    // pixel counters walk through the sprite box
     UpDn_count U3 ({nX{1'b0}}, clock, resetn, Exc, Lxc, 1'b1, XC);
         defparam U3.n = nX;
 
     UpDn_count U4 ({nY{1'b0}}, clock, resetn, Eyc, Lyc, 1'b1, YC);
         defparam U4.n = nY;
 
-    // speed counter
     Up_count U6 (clock, resetn, slow);
         defparam U6.n = KK;
     assign sync = (slow == {KK{1'b1}});
 
-    // FSM Algorithm:
-    // 1. draw object
-    // 2. wait for object's delay time
-    // 3. request to draw, wait for grant
-    // 4. erase object (maintain request)
-    // 5. move object, check for boundary conditions (maintain request)
-    // 6. draw object (maintain request)
-    // 7. release request, goto 2.
-
     always @ (*)
         case (y_Q)
-            A:  if (start) Y_D = N; else Y_D = A;                    // initialize counters, registers
+            A:  if (start) Y_D = N; else Y_D = A;
 
-            N:  if (!gnt) Y_D = N;              // wait for VGA grant before the first draw
+            N:  if (!gnt) Y_D = N;
                 else Y_D = B;
 
-            B:  if (XC != XDIM-1) Y_D = B;      // initial draw, done once
+            B:  if (XC != XDIM-1) Y_D = B;
                 else Y_D = C;
             C:  if (YC != YDIM-1) Y_D = B;
                 else Y_D = D;
 
-            D:  if (!sync) Y_D = D;             // wait for object's delay time
+            D:  if (!sync) Y_D = D;
                 else Y_D = E;
-            E:  if (!gnt) Y_D = E;              // wait for VGA grant
+            E:  if (!gnt) Y_D = E;
                 else Y_D = F;
 
-            F:  if (XC != XDIM-1) Y_D = F;      // erase object
+            F:  if (XC != XDIM-1) Y_D = F;
                 else Y_D = G;
             G:  if (YC != YDIM-1) Y_D = F;
                 else Y_D = H;
 
-            H:  if (Y >= Y_END) Y_D = M;        // reached the bottom: stay erased and finish
-            else Y_D = I;                      // move the object
+            H:  if (Y >= Y_END) Y_D = M;
+            else Y_D = I;
             I:  Y_D = J;
 
-            J:  if (XC != XDIM-1) Y_D = J;      // draw the object
+            J:  if (XC != XDIM-1) Y_D = J;
                 else Y_D = K;
             K:  if (YC != YDIM-1) Y_D = J;
                 else Y_D = L;
@@ -1883,39 +1736,34 @@ module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, st
 
     always @ (*)
     begin
-        // default assignments
         Lx = 1'b0; Ly = 1'b0; Lxc = 1'b0; Lyc = 1'b0; Exc = 1'b0; Eyc = 1'b0; done = 1'b0;
         erase = 1'b0; write = 1'b0; Ey = 1'b0; req = 1'b0;
         case (y_Q)
-            A:  begin Lx = start; Ly = start; Lxc = 1'b1; Lyc = 1'b1; end // load position only on start
+            A:  begin Lx = start; Ly = start; Lxc = 1'b1; Lyc = 1'b1; end
 
-            N:  req = 1'b1; // request the adapter for the first draw
+            N:  req = 1'b1;
 
-            B:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end   // color a pixel, incr XC
-            C:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end     // reload XC, incr YC
+            B:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end
+            C:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
 
-            D:  Lyc = 1'b1; // reload YC
-            E:  req = 1'b1; // request a drawing cycle
+            D:  Lyc = 1'b1;
+            E:  req = 1'b1;
 
-            // erase the object
             F:  begin req = 1'b1; Exc = 1'b1; erase = 1'b1; write = 1'b1; end
             G:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
 
             H:  begin req = 1'b1; Lyc = 1'b1; end
 
-            // move the object
             I:  begin req = 1'b1; Ey = 1'b1; end
 
-            // draw the object
             J:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end
             K:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
-            L:  Lyc = 1'b1; // reload YC, and release the request
+            L:  Lyc = 1'b1;
 
             M: begin done = 1'b1; end
         endcase
     end
 
-    // FSM FFs
     always @(posedge clock)
         if (resetn == 0)
             y_Q <= A;
@@ -1924,30 +1772,19 @@ module platform (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, st
 
 endmodule
 
-// turn audio samples into a single signal
-//
-//   sample_valid  1-clock strobe, high when NEW audio sample to read
-//   sample        signed 16-bit audio sample (mono)
-//   yell          1 while yell, else 0
-//   level         10-bit "volume bar": shown on LEDR to calibrate thresholds
-
-// audio controller handles sampling in clock domain
 module yell_detect (clock, resetn, sample_valid, sample, yell, level);
 
-    parameter ATTACK_SHIFT = 2;           // sudden yell
-    parameter DECAY_SHIFT  = 11;          // slow quiet (2^11 samples = ~43 ms)
-    parameter [15:0] THRESH_ON  = 16'd3000;   // threshold  -> yell ON
-    parameter [15:0] THRESH_OFF = 16'd1500;   // below threshold  -> yell go OFF
-    parameter [23:0] HOLD_CLKS  = 24'd7500000;  // keep yell on at least 150 ms (50 MHz clocks)
+    parameter ATTACK_SHIFT = 2;
+    parameter DECAY_SHIFT  = 11;
+    parameter [15:0] THRESH_ON  = 16'd3000;
+    parameter [15:0] THRESH_OFF = 16'd1500;
+    parameter [23:0] HOLD_CLKS  = 24'd7500000;
 
     input  wire clock, resetn, sample_valid;
     input  wire signed [15:0] sample;
     output reg  yell;
     output wire [9:0] level;
 
-    // remove the DC offset.
-    //  `dc` is a slow running average of the samples (8 extra fraction bits).
-    //  subtracting it centres the signal on 0 even if the codec/mic has a bias.
     reg signed [23:0] dc;
     wire signed [15:0] centred = sample - $signed(dc[23:8]);
 
@@ -1957,13 +1794,8 @@ module yell_detect (clock, resetn, sample_valid, sample, yell, level);
         else if (sample_valid)
             dc <= dc + (($signed({sample, 8'b0}) - dc) >>> 10);
 
-    // magnitude (absolute value)
     wire [15:0] mag = centred[15] ? (~centred + 1'b1) : centred;
 
-    // follower for current loudness
-    //    - if the new sample is louder than the envelope, jump up quickly
-    //    - otherwise let the envelope decay slowly (at least 1 per sample)
-    //    This turns the rapidly swinging audio wave into a smooth loudness value.
     reg [15:0] env;
     wire [15:0] decay_step = (env >> DECAY_SHIFT);
 
@@ -1977,9 +1809,6 @@ module yell_detect (clock, resetn, sample_valid, sample, yell, level);
                 env <= env - ((decay_step == 16'd0) ? 16'd1 : decay_step);
         end
 
-    // hold, so yell doesn't flicker player sprite
-    //    - ON  when env > THRESH_ON
-    //    - OFF only when env < THRESH_OFF AND the hold timer has run out
     reg [23:0] hold;
 
     always @(posedge clock)
@@ -1998,27 +1827,35 @@ module yell_detect (clock, resetn, sample_valid, sample, yell, level);
                 yell <= 1'b0;
         end
 
-    // ledr loudness for calibration
-	 assign level = { env > 16'd16384, env > 16'd8192, env > 16'd4096, env > 16'd2048,
+    assign level = { env > 16'd16384, env > 16'd8192, env > 16'd4096, env > 16'd2048,
                      env > 16'd1024,  env > 16'd512,  env > 16'd256,  env > 16'd128,
                      env > 16'd64,    env > 16'd32 };
 
 endmodule
 
-// implements a moving colored object
-module wall(resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, start, done, busy, x_in, y_in, obj_x, obj_y);
+// WALL: 120x4 red bar falling from the top.
+// kill is latched while the wall is active; the wall then finishes its erase and goes idle.
+// dying is high while a kill is pending, so main can ignore the collision.
+// erase paints the real background (ground / moving platforms / sky).
+module wall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
+             start, done, busy, x_in, y_in, obj_x, obj_y,
+             avoid_x, avoid_y, kill, dying,
+             mp_ox, mp_oy, ground_y);
 
-    parameter RESOLUTION = "160x120"; 
+    parameter RESOLUTION = "160x120";
     parameter nX = 8;
     parameter nY = 7;
     parameter COLOR_DEPTH = 3;
     parameter XSCREEN = 160;
     parameter YSCREEN = 120;
-    parameter XDIM = 120, YDIM = 4; // object's width and height
-    parameter sky_color = 3'b001; 
-    parameter KK = 24; // controls animation speed (use 16 for DESim, 5 for ModelSim)
+    parameter XDIM = 120, YDIM = 4;
+    parameter sky_color    = 3'b001;
+    parameter GROUND_COLOR = 3'b110;
+    parameter MPLAT_COLOR  = 3'b010;
+    parameter WALL_COLOR   = 3'b100;
+    parameter NPL = 5;
+    parameter KK = 20;
 
-    // state codes
     parameter A = 4'b0000,
               B = 4'b0001,
               C = 4'b0010,
@@ -2031,48 +1868,53 @@ module wall(resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, start, 
               J = 4'b1001,
               K = 4'b1010,
               L = 4'b1011,
-              M = 4'b1100, //done
-              N = 4'b1101; //wait for grant before the first draw
-
-
-
+              M = 4'b1100,
+              N = 4'b1101;
 
     input wire gnt;
     output reg req;
     input wire start;
-    input wire [nX-1:0] x_in;      // column for this fall (sampled when start = 1)
-    input wire [nY-1:0] y_in;      // row to use for this flight (sampled when start = 1)
-    output wire busy;              // 1 from start until the FSM is idle again
-    output wire [nX-1:0] obj_x;    // current position (valid while busy, holds last value after)
+    input wire [nX-1:0] x_in;
+    input wire [nY-1:0] y_in;
+    output wire busy;
+    output wire [nX-1:0] obj_x;
     output wire [nY-1:0] obj_y;
     output reg done;
     input wire resetn, clock;
-	output wire [7:0] VGA_x; 
-	output wire [6:0] VGA_y; 
-	output wire [2:0] VGA_color;  
-    output wire VGA_write; 
+    output wire [7:0] VGA_x;
+    output wire [6:0] VGA_y;
+    output wire [2:0] VGA_color;
+    output wire VGA_write;
 
+    input wire [7:0] avoid_x;
+    input wire [6:0] avoid_y;
+    input wire kill;
+    output wire dying;
 
+    input wire [NPL*8-1:0] mp_ox;
+    input wire [NPL*7-1:0] mp_oy;
+    input wire [6:0] ground_y;
 
-	wire [7:0] X, XC, X0;    // used to traverse the object's width
-	wire [6:0] Y, YC, Y0;    // used to traverse the object's height
-    wire [KK-1:0] slow;     // used to synchronize the object's speed using a counter
+    wire [7:0] X, XC, X0;
+    wire [6:0] Y, YC, Y0;
+    wire [KK-1:0] slow;
 
+    reg Lx, Ly, Ey, Lxc, Lyc, Exc, Eyc;
+    wire sync;
+    reg erase;
+    reg [3:0] y_Q, Y_D;
+    reg write;
 
-    reg Lx, Ly, Ey, Lxc, Lyc, Exc, Eyc; // load and enable signals for the object's 
-                                        // location (x,y) and the counters that traverse 
-                                        // the object's pixels (XC, YC)
-    wire sync;    // sync is for the slow counter
-    reg erase;    // erase is used to erase the object
-    reg [3:0] y_Q, Y_D; // FSM for controlling drawing/erasing of the object
-    reg write;          // used to write to a pixel
+    reg kill_q;
+    always @(posedge clock)
+        if (!resetn || y_Q == A)
+            kill_q <= 1'b0;
+        else if (kill)
+            kill_q <= 1'b1;
+    assign dying = kill_q;
 
-    //wall colour
-
-	wire is_red = ( YC >= 0 && YC <= 4  && XC >= 2 && XC <= 17 );
-    wire px_solid = is_red;
-	wire [2:0] px_color = 3'b001;
-
+    wire px_solid = 1'b1;
+    wire [2:0] px_color = WALL_COLOR;
 
     assign X0 = x_in;
     assign Y0 = y_in;
@@ -2081,69 +1923,85 @@ module wall(resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, start, 
     assign obj_x = X;
     assign obj_y = Y;
 
+    wire [7:0] px = X + XC;
+    wire [6:0] py = Y + YC;
+    assign VGA_x = px;
+    assign VGA_y = py;
 
-    assign VGA_x = X + XC;                          // pixel x coordinate
-    assign VGA_y = Y + YC;                          // pixel y coordinate
-    assign VGA_color = erase == 0 ? px_color : sky_color;    // pixel color to draw/erase
-    assign VGA_write = write;                       // pixel write control
+    // background under (px, py): ground, else moving platform, else sky
+    integer i, dx, dy;
+    reg on_plat;
+    always @(*) begin
+        on_plat = 1'b0;
+        for (i = 0; i < NPL; i = i + 1) begin
+            dx = px - mp_ox[i*8 +: 8];
+            dy = py - mp_oy[i*7 +: 7];
+            if (dy >= 0 && dy <= 3 && dx >= 0 && dx <= 19) begin
+                case (dy)
+                    0: on_plat = 1'b1;
+                    1: if (dx >= 2 && dx <= 17) on_plat = 1'b1;
+                    2: if (dx >= 5 && dx <= 14) on_plat = 1'b1;
+                    3: if (dx >= 7 && dx <= 12) on_plat = 1'b1;
+                endcase
+            end
+        end
+    end
+    wire [2:0] bg_px = (py >= ground_y) ? GROUND_COLOR : (on_plat ? MPLAT_COLOR : sky_color);
 
+    assign VGA_color = erase ? bg_px : px_color;
 
-        // X does not move
+    wire signed [9:0] spx = {2'b00, px};
+    wire signed [9:0] spy = {3'b000, py};
+    wire signed [9:0] sax = {2'b00, avoid_x};
+    wire signed [9:0] say = {3'b000, avoid_y};
+    wire in_player = (spx >= sax - 5) && (spx <= sax + 5) &&
+                     (spy >= say - 6) && (spy <= say + 6);
+
+    assign VGA_write = write & ~in_player & (py < YSCREEN);
+
     UpDn_count U2 (X0, clock, resetn, 1'b0, Lx, 1'b0, X);
         defparam U2.n = nX;
 
-    // Y moves down
     UpDn_count U1 (Y0, clock, resetn, Ey, Ly, 1'b1, Y);
         defparam U1.n = nY;
 
-    // pixel counters walk through the sprite box
     UpDn_count U3 ({nX{1'b0}}, clock, resetn, Exc, Lxc, 1'b1, XC);
         defparam U3.n = nX;
 
     UpDn_count U4 ({nY{1'b0}}, clock, resetn, Eyc, Lyc, 1'b1, YC);
         defparam U4.n = nY;
 
-    // speed counter
     Up_count U6 (clock, resetn, slow);
         defparam U6.n = KK;
     assign sync = (slow == {KK{1'b1}});
 
-    // FSM Algorithm:
-    // 1. draw object
-    // 2. wait for object's delay time
-    // 3. request to draw, wait for grant
-    // 4. erase object (maintain request)
-    // 5. move object, check for boundary conditions (maintain request)
-    // 6. draw object (maintain request)
-    // 7. release request, goto 2.
-
     always @ (*)
         case (y_Q)
-            A:  if (start) Y_D = N; else Y_D = A;                    // initialize counters, registers
+            A:  if (start) Y_D = N; else Y_D = A;
 
-            N:  if (!gnt) Y_D = N;              // wait for VGA grant before the first draw
+            N:  if (!gnt) Y_D = N;
                 else Y_D = B;
 
-            B:  if (XC != XDIM-1) Y_D = B;      // initial draw, done once
+            B:  if (XC != XDIM-1) Y_D = B;
                 else Y_D = C;
             C:  if (YC != YDIM-1) Y_D = B;
                 else Y_D = D;
 
-            D:  if (!sync) Y_D = D;             // wait for object's delay time
+            D:  if (!sync) Y_D = D;
                 else Y_D = E;
-            E:  if (!gnt) Y_D = E;              // wait for VGA grant
+            E:  if (!gnt) Y_D = E;
                 else Y_D = F;
 
-            F:  if (XC != XDIM-1) Y_D = F;      // erase object
+            F:  if (XC != XDIM-1) Y_D = F;
                 else Y_D = G;
             G:  if (YC != YDIM-1) Y_D = F;
                 else Y_D = H;
 
-            H:  if (Y >= YSCREEN - YDIM) Y_D = M;  
-            else Y_D = I;                      // move the object
+            H:  if (Y >= YSCREEN - YDIM || kill_q) Y_D = M;
+                else Y_D = I;
             I:  Y_D = J;
 
-            J:  if (XC != XDIM-1) Y_D = J;      // draw the object
+            J:  if (XC != XDIM-1) Y_D = J;
                 else Y_D = K;
             K:  if (YC != YDIM-1) Y_D = J;
                 else Y_D = L;
@@ -2156,45 +2014,38 @@ module wall(resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write, start, 
 
     always @ (*)
     begin
-        // default assignments
         Lx = 1'b0; Ly = 1'b0; Lxc = 1'b0; Lyc = 1'b0; Exc = 1'b0; Eyc = 1'b0; done = 1'b0;
         erase = 1'b0; write = 1'b0; Ey = 1'b0; req = 1'b0;
         case (y_Q)
-            A:  begin Lx = start; Ly = start; Lxc = 1'b1; Lyc = 1'b1; end // load position only on start
+            A:  begin Lx = start; Ly = start; Lxc = 1'b1; Lyc = 1'b1; end
 
-            N:  req = 1'b1; // request the adapter for the first draw
+            N:  req = 1'b1;
 
-            B:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end   // color a pixel, incr XC
-            C:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end     // reload XC, incr YC
+            B:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end
+            C:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
 
-            D:  Lyc = 1'b1; // reload YC
-            E:  req = 1'b1; // request a drawing cycle
+            D:  Lyc = 1'b1;
+            E:  req = 1'b1;
 
-            // erase the object
             F:  begin req = 1'b1; Exc = 1'b1; erase = 1'b1; write = 1'b1; end
             G:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
 
             H:  begin req = 1'b1; Lyc = 1'b1; end
 
-            // move the object
             I:  begin req = 1'b1; Ey = 1'b1; end
 
-            // draw the object
             J:  begin req = 1'b1; Exc = 1'b1; write = px_solid; end
             K:  begin req = 1'b1; Lxc = 1'b1; Eyc = 1'b1; end
-            L:  Lyc = 1'b1; // reload YC, and release the request
+            L:  Lyc = 1'b1;
 
             M: begin done = 1'b1; end
         endcase
     end
 
-    // FSM FFs 
     always @(posedge clock)
         if (resetn == 0)
             y_Q <= A;
         else
             y_Q <= Y_D;
-
-
 
 endmodule
