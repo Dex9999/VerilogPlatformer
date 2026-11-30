@@ -1,0 +1,61 @@
+# compiled directories
+db/
+incremental_db/
+simulation/
+timing/
+greybox_tmp/
+hc_output/
+reconfig_mif/
+
+# reports and logs directories
+output_files/*
+!output_files/*.sof
+!output_files/*.pof
+!output_files/*.jic
+!output_files/*.rbf
+
+# reports, logs, and summaries
+*.rpt
+*.summary
+*.smsg
+*.pin
+*.done
+*.bak
+*.qws
+*.ddb
+*.eqn
+*.fld
+*.html
+*.csv
+*.txt
+!README.txt
+
+# sim and temporary files
+*.wlf
+*.vcd
+*.fst
+*.mti
+*.mpf
+*.cr.mti
+transcript
+vsim.wlf
+modelsim.ini
+*.tmp
+*.log
+*.bak*
+*.orig
+*.swp
+*~
+
+# Platform Designer
+*_sim/
+*_tb/
+*/synthesis/
+*/submodules/
+*.sopcinfo
+*.cmp
+*.spd
+*.bsf
+*.ppf
+*.qip
+*.sip
