@@ -4,13 +4,15 @@
 module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK,
                   PS2_CLK, PS2_DAT,
                   AUD_ADCDAT, AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, AUD_XCK, AUD_DACDAT,
-                  FPGA_I2C_SCLK, FPGA_I2C_SDAT);
+                  FPGA_I2C_SCLK, FPGA_I2C_SDAT,
+						HEX0, HEX1, HEX2, HEX3);
 
     parameter RESOLUTION = "160x120"; // "640x480" "320x240" "160x120"
     parameter COLOR_DEPTH = 3;        // 9 6 3
     parameter nX = 8;
     parameter nY = 7;
 
+    //keyboard
     //keyboard
     inout wire PS2_CLK;
     inout wire PS2_DAT;
@@ -88,6 +90,8 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     output wire AUD_DACDAT;
     output wire FPGA_I2C_SCLK;
     inout  wire FPGA_I2C_SDAT;
+	 
+	 output wire [6:0] HEX0, HEX1, HEX2, HEX3;
 
 
     //player x,y to stop overwrites
@@ -148,6 +152,8 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         .sample(left_channel_audio_in[32:17]),
         .yell(yell_mic),
         .level(mic_level));
+		  
+	assign LEDR = ~mic_level;
 
 
     PS2_Controller PS2 (
@@ -340,9 +346,6 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire [7:0] wall_obj_x;
     wire [6:0] wall_obj_y;
 
-    // TODO friend: replace SW[3] with the voice "destroy wall" signal
-    wire wall_kill = SW[3];
-
     reg birds_started;
     always @(posedge CLOCK_50)
         if (!bird_resetn)
@@ -355,11 +358,17 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     spawn_timer #(.N(29), .INIT(29'h0)) WALL_TIMER (CLOCK_50, wall_resetn, wall_busy, wall_start);
 
     reg wall_side;   // 0: wall at x=0 (gap on the right), 1: wall at x=40 (gap on the left)
-    always @(posedge CLOCK_50)
-        if (!wall_resetn)
-            wall_side <= 1'b0;
-        else if (wall_start)
-            wall_side <= ~wall_side;
+    reg kill_latch; // add latch so short yells count 
+
+	 always @(posedge CLOCK_50)
+    if (!wall_resetn || !wall_busy)
+        kill_latch <= 1'b0;                  
+    else if (yell_mic | SW[3])
+        kill_latch <= 1'b1;  // link yell input to wall breaking
+    else if (wall_start)
+        wall_side <= ~wall_side;
+	
+	wire wall_kill = kill_latch;
 
     wall #(.KK(WALL_KK), .sky_color(BG_COLOR), .GROUND_COLOR(GROUND_COLOR), .NPL(NPL)) WALL_INST (
         wall_resetn, CLOCK_50, wall_gnt, wall_req, wall_x, wall_y, wall_color, wall_write,
@@ -426,7 +435,6 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire [7:0] pl_bottom = {1'b0, pl_y} + 8'd6;
     assign player_fell = (pl_bottom >= YSCREEN - 1);
 
-    assign LEDR = 10'b0;   // LEDs off
 
     // bus mux
     reg [7:0] arb_x;
@@ -464,6 +472,45 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     wire [COLOR_DEPTH-1:0] adp_color = sel_go ? go_color : (sel_scene ? sc_color : arb_color);
     wire adp_write = sel_go ? go_write : (sel_scene ? sc_write : arb_write);
 
+	 // scorekeeping clock
+	localparam [22:0] TICK_CLKS = 23'd5000000;   // 0.1 s per point. Use 50000000 for 1 point per second
+
+	reg [22:0] score_tick;
+	reg [3:0]  sd0, sd1, sd2, sd3;               
+
+	always @(posedge CLOCK_50)
+		 if (!Resetn || in_idle) begin   
+			  score_tick <= 23'd0;
+			  sd0 <= 4'd0; sd1 <= 4'd0; sd2 <= 4'd0; sd3 <= 4'd0;
+		 end
+		 else if (in_play) begin // only count while alive, hold value for GAME_OVER 
+			  if (score_tick == TICK_CLKS - 1) begin
+					score_tick <= 23'd0;
+					if (!(sd3 == 4'd9 && sd2 == 4'd9 && sd1 == 4'd9 && sd0 == 4'd9)) begin  // saturate at 9999
+						 if (sd0 != 4'd9) sd0 <= sd0 + 1'b1;
+						 else begin
+							  sd0 <= 4'd0;
+							  if (sd1 != 4'd9) sd1 <= sd1 + 1'b1;
+							  else begin
+									sd1 <= 4'd0;
+									if (sd2 != 4'd9) sd2 <= sd2 + 1'b1;
+									else begin
+										 sd2 <= 4'd0;
+										 sd3 <= sd3 + 1'b1;
+									end
+							  end
+						 end
+					end
+			  end
+			  else
+					score_tick <= score_tick + 1'b1;
+		 end
+
+	hex7seg H0 (sd0, HEX0);
+	hex7seg H1 (sd1, HEX1);
+	hex7seg H2 (sd2, HEX2);
+	hex7seg H3 (sd3, HEX3);
+	 
     vga_adapter VGA (
             .resetn(Resetn),
             .clock(CLOCK_50),
@@ -2048,4 +2095,24 @@ module wall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
         else
             y_Q <= Y_D;
 
+endmodule
+
+module hex7seg (digit, seg);
+    input  wire [3:0] digit;
+    output reg  [6:0] seg;
+
+    always @(*)
+        case (digit)
+            4'd0: seg = 7'b1000000;
+            4'd1: seg = 7'b1111001;
+            4'd2: seg = 7'b0100100;
+            4'd3: seg = 7'b0110000;
+            4'd4: seg = 7'b0011001;
+            4'd5: seg = 7'b0010010;
+            4'd6: seg = 7'b0000010;
+            4'd7: seg = 7'b1111000;
+            4'd8: seg = 7'b0000000;
+            4'd9: seg = 7'b0010000;
+            default: seg = 7'b1111111;   // blank
+        endcase
 endmodule
