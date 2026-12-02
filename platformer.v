@@ -69,7 +69,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
 
     // wall
     parameter WALL_KK = 22;                      // wall speed: smaller = faster (22 = about 10 s to cross, platforms are 21)
-    localparam WALL_W = 120;
+    localparam WALL_W = 160;                     // full screen width: no gap
     localparam WALL_H = 4;
 
     input wire [3:0] KEY;
@@ -342,7 +342,7 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     ground_fall #(.KK(PLAT_KK), .Y_START(GROUND_Y), .YSCREEN(YSCREEN), .sky_color(BG_COLOR)) GROUND
         (ground_resetn, CLOCK_50, gr_gnt, gr_req, gr_x, gr_y, gr_color, gr_write, gr_done, gr_obj_y, pl_x, pl_y);
 
-    // WALL: starts about 10.7 s after the first bird launches, then every ~10.7 s, alternating gap side
+    // WALL: starts about 10.7 s after the first bird launches, then every ~10.7 s. Full screen width, no gap.
     wire [7:0] wall_x;
     wire [6:0] wall_y;
     wire [2:0] wall_color;
@@ -361,7 +361,6 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
 
     spawn_timer #(.N(29), .INIT(29'h0)) WALL_TIMER (CLOCK_50, wall_resetn, wall_busy, wall_start);
 
-    reg wall_side;   // 0: wall at x=0 (gap on the right), 1: wall at x=40 (gap on the left)
     reg kill_latch; // add latch so short yells count 
 
 	 always @(posedge CLOCK_50)
@@ -369,14 +368,12 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
         kill_latch <= 1'b0;                  
     else if (yell_mic | SW[3])
         kill_latch <= 1'b1;  // link yell input to wall breaking
-    else if (wall_start)
-        wall_side <= ~wall_side;
 	
 	wire wall_kill = kill_latch;
 
-    wall #(.KK(WALL_KK), .sky_color(BG_COLOR), .GROUND_COLOR(GROUND_COLOR), .NPL(NPL)) WALL_INST (
+    wall #(.KK(WALL_KK), .XDIM(WALL_W), .sky_color(BG_COLOR), .GROUND_COLOR(GROUND_COLOR), .NPL(NPL)) WALL_INST (
         wall_resetn, CLOCK_50, wall_gnt, wall_req, wall_x, wall_y, wall_color, wall_write,
-        wall_start, wall_done, wall_busy, (wall_side ? 8'd40 : 8'd0), 7'd0, wall_obj_x, wall_obj_y,
+        wall_start, wall_done, wall_busy, 8'd0, 7'd0, wall_obj_x, wall_obj_y,
         pl_x, pl_y, wall_kill, wall_dying, mp_ox, mp_oy, gr_obj_y);
 
     // player
@@ -1881,7 +1878,7 @@ module yell_detect (clock, resetn, sample_valid, sample, yell, level);
 
 endmodule
 
-// WALL: 120x4 red bar falling from the top.
+// WALL: 160x4 red bar (full screen width, no gap) falling from the top.
 // kill is latched while the wall is active; the wall then finishes its erase and goes idle.
 // dying is high while a kill is pending, so main can ignore the collision.
 // erase paints the real background (ground / moving platforms / sky).
@@ -1896,7 +1893,7 @@ module wall (resetn, clock, gnt, req, VGA_x, VGA_y, VGA_color, VGA_write,
     parameter COLOR_DEPTH = 3;
     parameter XSCREEN = 160;
     parameter YSCREEN = 120;
-    parameter XDIM = 120, YDIM = 4;
+    parameter XDIM = 160, YDIM = 4;
     parameter sky_color    = 3'b001;
     parameter GROUND_COLOR = 3'b110;
     parameter MPLAT_COLOR  = 3'b010;
