@@ -1,12 +1,12 @@
-Fitter Status : Successful - Mon Nov 30 12:35:19 2026
+Fitter Status : Successful - Thu Dec  3 09:21:32 2026
 Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 Revision Name : platformer
 Top-level Entity Name : platformer
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 1,960 / 32,070 ( 6 % )
-Total registers : 1412
+Logic utilization (in ALMs) : 1,967 / 32,070 ( 6 % )
+Total registers : 1421
 Total pins : 106 / 457 ( 23 % )
 Total virtual pins : 0
 Total block memory bits : 67,840 / 4,065,280 ( 2 % )
