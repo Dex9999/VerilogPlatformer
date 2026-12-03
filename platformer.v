@@ -442,27 +442,43 @@ module platformer(CLOCK_50, KEY, SW, LEDR, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, 
     reg [6:0] arb_y;
     reg [2:0] arb_color;
     reg       arb_write;
-    integer k;
-    always @(*) begin // arbiter grant is one hot, source AND grant, OR together
-        arb_x     = ({8{player_gnt}} & player_x)     | ({8{bl_gnt}} & bl_x)     | ({8{br_gnt}} & br_x);
-        arb_y     = ({7{player_gnt}} & player_y)     | ({7{bl_gnt}} & bl_y)     | ({7{br_gnt}} & br_y);
-        arb_color = ({3{player_gnt}} & player_color) | ({3{bl_gnt}} & bl_color) | ({3{br_gnt}} & br_color);
-        arb_write = (player_gnt & player_write)      | (bl_gnt & bl_write)      | (br_gnt & br_write);
-        for (k = 0; k < NPL; k = k + 1) begin
-            arb_x     = arb_x     | ({8{mp_gnt[k]}} & mp_x[k*8 +: 8]);
-            arb_y     = arb_y     | ({7{mp_gnt[k]}} & mp_y[k*7 +: 7]);
-            arb_color = arb_color | ({3{mp_gnt[k]}} & mp_color[k*3 +: 3]);
-            arb_write = arb_write | (mp_gnt[k] & mp_write[k]);
+
+    always @(*) begin
+        arb_x     = 8'd0;
+        arb_y     = 7'd0;
+        arb_color = 3'd0;
+        arb_write = 1'b0;
+
+        if (player_gnt) begin
+            arb_x = player_x;  arb_y = player_y;  arb_color = player_color;  arb_write = player_write;
         end
-        arb_x     = arb_x     | ({8{gr_gnt}} & gr_x);
-        arb_y     = arb_y     | ({7{gr_gnt}} & gr_y);
-        arb_color = arb_color | ({3{gr_gnt}} & gr_color);
-        arb_write = arb_write | (gr_gnt & gr_write);
-        // WALL
-        arb_x     = arb_x     | ({8{wall_gnt}} & wall_x);
-        arb_y     = arb_y     | ({7{wall_gnt}} & wall_y);
-        arb_color = arb_color | ({3{wall_gnt}} & wall_color);
-        arb_write = arb_write | (wall_gnt & wall_write);
+        else if (bl_gnt) begin
+            arb_x = bl_x;  arb_y = bl_y;  arb_color = bl_color;  arb_write = bl_write;
+        end
+        else if (br_gnt) begin
+            arb_x = br_x;  arb_y = br_y;  arb_color = br_color;  arb_write = br_write;
+        end
+        else if (mp_gnt[0]) begin
+            arb_x = mp_x[7:0];  arb_y = mp_y[6:0];  arb_color = mp_color[2:0];  arb_write = mp_write[0];
+        end
+        else if (mp_gnt[1]) begin
+            arb_x = mp_x[15:8];  arb_y = mp_y[13:7];  arb_color = mp_color[5:3];  arb_write = mp_write[1];
+        end
+        else if (mp_gnt[2]) begin
+            arb_x = mp_x[23:16];  arb_y = mp_y[20:14];  arb_color = mp_color[8:6];  arb_write = mp_write[2];
+        end
+        else if (mp_gnt[3]) begin
+            arb_x = mp_x[31:24];  arb_y = mp_y[27:21];  arb_color = mp_color[11:9];  arb_write = mp_write[3];
+        end
+        else if (mp_gnt[4]) begin
+            arb_x = mp_x[39:32];  arb_y = mp_y[34:28];  arb_color = mp_color[14:12];  arb_write = mp_write[4];
+        end
+        else if (gr_gnt) begin
+            arb_x = gr_x;  arb_y = gr_y;  arb_color = gr_color;  arb_write = gr_write;
+        end
+        else if (wall_gnt) begin
+            arb_x = wall_x;  arb_y = wall_y;  arb_color = wall_color;  arb_write = wall_write;
+        end
     end
 
 	 
