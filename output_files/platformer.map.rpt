@@ -1,5 +1,5 @@
 Analysis & Synthesis report for platformer
-Thu Dec  3 10:12:15 2026
+Thu Dec  3 21:16:26 2026
 Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
@@ -211,7 +211,7 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Thu Dec  3 10:12:15 2026          ;
+; Analysis & Synthesis Status     ; Successful - Thu Dec  3 21:16:26 2026          ;
 ; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
 ; Revision Name                   ; platformer                                     ;
 ; Top-level Entity Name           ; platformer                                     ;
@@ -323,11 +323,11 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 28          ;
-; Maximum allowed            ; 16          ;
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 6           ;
 ;                            ;             ;
 ; Average used               ; 1.00        ;
-; Maximum used               ; 16          ;
+; Maximum used               ; 6           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
@@ -336,9 +336,6 @@ https://fpgasoftware.intel.com/eula.
 ;     Processor 4            ;   0.0%      ;
 ;     Processor 5            ;   0.0%      ;
 ;     Processor 6            ;   0.0%      ;
-;     Processor 7            ;   0.0%      ;
-;     Processor 8            ;   0.0%      ;
-;     Processors 9-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -347,24 +344,24 @@ https://fpgasoftware.intel.com/eula.
 +-----------------------------------------------+-----------------+----------------------------------+--------------------------------------------------------------------------------------------+---------+
 ; File Name with User-Entered Path              ; Used in Netlist ; File Type                        ; File Name with Absolute Path                                                               ; Library ;
 +-----------------------------------------------+-----------------+----------------------------------+--------------------------------------------------------------------------------------------+---------+
-; VideoHelper/vga_pll.v                         ; yes             ; User Wizard-Generated File       ; C:/intelFPGA/AhJump/platformer/VideoHelper/vga_pll.v                                       ;         ;
-; VideoHelper/vga_controller.v                  ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/VideoHelper/vga_controller.v                                ;         ;
-; VideoHelper/vga_address_translator.v          ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/VideoHelper/vga_address_translator.v                        ;         ;
-; VideoHelper/vga_adapter.v                     ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/VideoHelper/vga_adapter.v                                   ;         ;
-; KeyboardHelper/PS2_Controller.v               ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/KeyboardHelper/PS2_Controller.v                             ;         ;
-; AudioHelper/I2C_Controller.v                  ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/I2C_Controller.v                                ;         ;
-; AudioHelper/avconf.v                          ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/avconf.v                                        ;         ;
-; AudioHelper/Audio_Controller.v                ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Controller.v                              ;         ;
-; AudioHelper/Audio_Clock.v                     ; yes             ; User Wizard-Generated File       ; C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Clock.v                                   ;         ;
-; AudioHelper/Altera_UP_SYNC_FIFO.v             ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_SYNC_FIFO.v                           ;         ;
-; AudioHelper/Altera_UP_PS2_Data_In.v           ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_PS2_Data_In.v                         ;         ;
-; AudioHelper/Altera_UP_PS2_Command_Out.v       ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_PS2_Command_Out.v                     ;         ;
-; AudioHelper/Altera_UP_Clock_Edge.v            ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Clock_Edge.v                          ;         ;
-; AudioHelper/Altera_UP_Audio_Out_Serializer.v  ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Audio_Out_Serializer.v                ;         ;
-; AudioHelper/Altera_UP_Audio_In_Deserializer.v ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Audio_In_Deserializer.v               ;         ;
-; AudioHelper/Altera_UP_Audio_Bit_Counter.v     ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Audio_Bit_Counter.v                   ;         ;
-; MIF/background.mif                            ; yes             ; User Memory Initialization File  ; C:/intelFPGA/AhJump/platformer/MIF/background.mif                                          ;         ;
-; platformer.v                                  ; yes             ; User Verilog HDL File            ; C:/intelFPGA/AhJump/platformer/platformer.v                                                ;         ;
+; VideoHelper/vga_pll.v                         ; yes             ; User Wizard-Generated File       ; C:/intelFPGA/poop/VideoHelper/vga_pll.v                                                    ;         ;
+; VideoHelper/vga_controller.v                  ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/VideoHelper/vga_controller.v                                             ;         ;
+; VideoHelper/vga_address_translator.v          ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/VideoHelper/vga_address_translator.v                                     ;         ;
+; VideoHelper/vga_adapter.v                     ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/VideoHelper/vga_adapter.v                                                ;         ;
+; KeyboardHelper/PS2_Controller.v               ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/KeyboardHelper/PS2_Controller.v                                          ;         ;
+; AudioHelper/I2C_Controller.v                  ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/I2C_Controller.v                                             ;         ;
+; AudioHelper/avconf.v                          ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/avconf.v                                                     ;         ;
+; AudioHelper/Audio_Controller.v                ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/Audio_Controller.v                                           ;         ;
+; AudioHelper/Audio_Clock.v                     ; yes             ; User Wizard-Generated File       ; C:/intelFPGA/poop/AudioHelper/Audio_Clock.v                                                ;         ;
+; AudioHelper/Altera_UP_SYNC_FIFO.v             ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/Altera_UP_SYNC_FIFO.v                                        ;         ;
+; AudioHelper/Altera_UP_PS2_Data_In.v           ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/Altera_UP_PS2_Data_In.v                                      ;         ;
+; AudioHelper/Altera_UP_PS2_Command_Out.v       ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/Altera_UP_PS2_Command_Out.v                                  ;         ;
+; AudioHelper/Altera_UP_Clock_Edge.v            ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/Altera_UP_Clock_Edge.v                                       ;         ;
+; AudioHelper/Altera_UP_Audio_Out_Serializer.v  ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/Altera_UP_Audio_Out_Serializer.v                             ;         ;
+; AudioHelper/Altera_UP_Audio_In_Deserializer.v ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/Altera_UP_Audio_In_Deserializer.v                            ;         ;
+; AudioHelper/Altera_UP_Audio_Bit_Counter.v     ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/AudioHelper/Altera_UP_Audio_Bit_Counter.v                                ;         ;
+; MIF/background.mif                            ; yes             ; User Memory Initialization File  ; C:/intelFPGA/poop/MIF/background.mif                                                       ;         ;
+; platformer.v                                  ; yes             ; User Verilog HDL File            ; C:/intelFPGA/poop/platformer.v                                                             ;         ;
 ; scfifo.tdf                                    ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/scfifo.tdf            ;         ;
 ; a_regfifo.inc                                 ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/a_regfifo.inc         ;         ;
 ; a_dpfifo.inc                                  ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/a_dpfifo.inc          ;         ;
@@ -372,18 +369,18 @@ https://fpgasoftware.intel.com/eula.
 ; a_fffifo.inc                                  ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/a_fffifo.inc          ;         ;
 ; a_f2fifo.inc                                  ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/a_f2fifo.inc          ;         ;
 ; aglobal231.inc                                ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/aglobal231.inc        ;         ;
-; db/scfifo_7ba1.tdf                            ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/scfifo_7ba1.tdf                                          ;         ;
-; db/a_dpfifo_q2a1.tdf                          ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/a_dpfifo_q2a1.tdf                                        ;         ;
-; db/altsyncram_n3i1.tdf                        ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf                                      ;         ;
-; db/cmpr_6l8.tdf                               ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/cmpr_6l8.tdf                                             ;         ;
-; db/cntr_h2b.tdf                               ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/cntr_h2b.tdf                                             ;         ;
-; db/cntr_u27.tdf                               ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/cntr_u27.tdf                                             ;         ;
-; db/cntr_i2b.tdf                               ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/cntr_i2b.tdf                                             ;         ;
+; db/scfifo_7ba1.tdf                            ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/scfifo_7ba1.tdf                                                       ;         ;
+; db/a_dpfifo_q2a1.tdf                          ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/a_dpfifo_q2a1.tdf                                                     ;         ;
+; db/altsyncram_n3i1.tdf                        ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/altsyncram_n3i1.tdf                                                   ;         ;
+; db/cmpr_6l8.tdf                               ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/cmpr_6l8.tdf                                                          ;         ;
+; db/cntr_h2b.tdf                               ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/cntr_h2b.tdf                                                          ;         ;
+; db/cntr_u27.tdf                               ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/cntr_u27.tdf                                                          ;         ;
+; db/cntr_i2b.tdf                               ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/cntr_i2b.tdf                                                          ;         ;
 ; altpll.tdf                                    ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altpll.tdf            ;         ;
 ; stratix_pll.inc                               ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/stratix_pll.inc       ;         ;
 ; stratixii_pll.inc                             ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/stratixii_pll.inc     ;         ;
 ; cycloneii_pll.inc                             ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/cycloneii_pll.inc     ;         ;
-; db/audio_clock_altpll.v                       ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/audio_clock_altpll.v                                     ;         ;
+; db/audio_clock_altpll.v                       ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/audio_clock_altpll.v                                                  ;         ;
 ; altsyncram.tdf                                ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf        ;         ;
 ; stratix_ram_block.inc                         ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/stratix_ram_block.inc ;         ;
 ; lpm_mux.inc                                   ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/lpm_mux.inc           ;         ;
@@ -392,11 +389,11 @@ https://fpgasoftware.intel.com/eula.
 ; altrom.inc                                    ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altrom.inc            ;         ;
 ; altram.inc                                    ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altram.inc            ;         ;
 ; altdpram.inc                                  ; yes             ; Megafunction                     ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altdpram.inc          ;         ;
-; db/altsyncram_16n1.tdf                        ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/altsyncram_16n1.tdf                                      ;         ;
-; db/decode_7la.tdf                             ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/decode_7la.tdf                                           ;         ;
-; db/decode_01a.tdf                             ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/decode_01a.tdf                                           ;         ;
-; db/mux_ifb.tdf                                ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/mux_ifb.tdf                                              ;         ;
-; db/altpll_80u.tdf                             ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/AhJump/platformer/db/altpll_80u.tdf                                           ;         ;
+; db/altsyncram_16n1.tdf                        ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/altsyncram_16n1.tdf                                                   ;         ;
+; db/decode_7la.tdf                             ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/decode_7la.tdf                                                        ;         ;
+; db/decode_01a.tdf                             ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/decode_01a.tdf                                                        ;         ;
+; db/mux_ifb.tdf                                ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/mux_ifb.tdf                                                           ;         ;
+; db/altpll_80u.tdf                             ; yes             ; Auto-Generated Megafunction      ; C:/intelFPGA/poop/db/altpll_80u.tdf                                                        ;         ;
 +-----------------------------------------------+-----------------+----------------------------------+--------------------------------------------------------------------------------------------+---------+
 
 
@@ -4112,7 +4109,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:05     ;
+; Top            ; 00:00:08     ;
 +----------------+--------------+
 
 
@@ -4122,81 +4119,81 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Processing started: Thu Dec  3 10:12:03 2026
+    Info: Processing started: Thu Dec  3 21:16:08 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off platformer -c platformer
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
-Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
+Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file videohelper/vga_pll.v
-    Info (12023): Found entity 1: vga_pll File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_pll.v Line: 36
+    Info (12023): Found entity 1: vga_pll File: C:/intelFPGA/poop/VideoHelper/vga_pll.v Line: 36
 Info (12021): Found 1 design units, including 1 entities, in source file videohelper/vga_controller.v
-    Info (12023): Found entity 1: vga_controller File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_controller.v Line: 8
+    Info (12023): Found entity 1: vga_controller File: C:/intelFPGA/poop/VideoHelper/vga_controller.v Line: 8
 Info (12021): Found 1 design units, including 1 entities, in source file videohelper/vga_address_translator.v
-    Info (12023): Found entity 1: vga_address_translator File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_address_translator.v Line: 4
+    Info (12023): Found entity 1: vga_address_translator File: C:/intelFPGA/poop/VideoHelper/vga_address_translator.v Line: 4
 Info (12021): Found 1 design units, including 1 entities, in source file videohelper/vga_adapter.v
-    Info (12023): Found entity 1: vga_adapter File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_adapter.v Line: 42
+    Info (12023): Found entity 1: vga_adapter File: C:/intelFPGA/poop/VideoHelper/vga_adapter.v Line: 42
 Info (12021): Found 1 design units, including 1 entities, in source file keyboardhelper/ps2_controller.v
-    Info (12023): Found entity 1: PS2_Controller File: C:/intelFPGA/AhJump/platformer/KeyboardHelper/PS2_Controller.v Line: 9
+    Info (12023): Found entity 1: PS2_Controller File: C:/intelFPGA/poop/KeyboardHelper/PS2_Controller.v Line: 9
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/i2c_controller.v
-    Info (12023): Found entity 1: I2C_Controller File: C:/intelFPGA/AhJump/platformer/AudioHelper/I2C_Controller.v Line: 43
+    Info (12023): Found entity 1: I2C_Controller File: C:/intelFPGA/poop/AudioHelper/I2C_Controller.v Line: 43
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/avconf.v
-    Info (12023): Found entity 1: avconf File: C:/intelFPGA/AhJump/platformer/AudioHelper/avconf.v Line: 1
+    Info (12023): Found entity 1: avconf File: C:/intelFPGA/poop/AudioHelper/avconf.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/audio_controller.v
-    Info (12023): Found entity 1: Audio_Controller File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Controller.v Line: 11
+    Info (12023): Found entity 1: Audio_Controller File: C:/intelFPGA/poop/AudioHelper/Audio_Controller.v Line: 11
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/audio_clock.v
-    Info (12023): Found entity 1: Audio_Clock File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Clock.v Line: 39
+    Info (12023): Found entity 1: Audio_Clock File: C:/intelFPGA/poop/AudioHelper/Audio_Clock.v Line: 39
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/altera_up_sync_fifo.v
-    Info (12023): Found entity 1: Altera_UP_SYNC_FIFO File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_SYNC_FIFO.v Line: 9
+    Info (12023): Found entity 1: Altera_UP_SYNC_FIFO File: C:/intelFPGA/poop/AudioHelper/Altera_UP_SYNC_FIFO.v Line: 9
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/altera_up_ps2_data_in.v
-    Info (12023): Found entity 1: Altera_UP_PS2_Data_In File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_PS2_Data_In.v Line: 10
+    Info (12023): Found entity 1: Altera_UP_PS2_Data_In File: C:/intelFPGA/poop/AudioHelper/Altera_UP_PS2_Data_In.v Line: 10
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/altera_up_ps2_command_out.v
-    Info (12023): Found entity 1: Altera_UP_PS2_Command_Out File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_PS2_Command_Out.v Line: 10
+    Info (12023): Found entity 1: Altera_UP_PS2_Command_Out File: C:/intelFPGA/poop/AudioHelper/Altera_UP_PS2_Command_Out.v Line: 10
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/altera_up_clock_edge.v
-    Info (12023): Found entity 1: Altera_UP_Clock_Edge File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Clock_Edge.v Line: 10
+    Info (12023): Found entity 1: Altera_UP_Clock_Edge File: C:/intelFPGA/poop/AudioHelper/Altera_UP_Clock_Edge.v Line: 10
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/altera_up_audio_out_serializer.v
-    Info (12023): Found entity 1: Altera_UP_Audio_Out_Serializer File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Audio_Out_Serializer.v Line: 9
+    Info (12023): Found entity 1: Altera_UP_Audio_Out_Serializer File: C:/intelFPGA/poop/AudioHelper/Altera_UP_Audio_Out_Serializer.v Line: 9
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/altera_up_audio_in_deserializer.v
-    Info (12023): Found entity 1: Altera_UP_Audio_In_Deserializer File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Audio_In_Deserializer.v Line: 9
+    Info (12023): Found entity 1: Altera_UP_Audio_In_Deserializer File: C:/intelFPGA/poop/AudioHelper/Altera_UP_Audio_In_Deserializer.v Line: 9
 Info (12021): Found 1 design units, including 1 entities, in source file audiohelper/altera_up_audio_bit_counter.v
-    Info (12023): Found entity 1: Altera_UP_Audio_Bit_Counter File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Audio_Bit_Counter.v Line: 11
+    Info (12023): Found entity 1: Altera_UP_Audio_Bit_Counter File: C:/intelFPGA/poop/AudioHelper/Altera_UP_Audio_Bit_Counter.v Line: 11
 Info (12021): Found 19 design units, including 19 entities, in source file platformer.v
-    Info (12023): Found entity 1: platformer File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 4
-    Info (12023): Found entity 2: vga_arbiter File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 569
-    Info (12023): Found entity 3: scene_color File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 591
-    Info (12023): Found entity 4: scene_draw File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 623
-    Info (12023): Found entity 5: game_over File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 671
-    Info (12023): Found entity 6: bird_left File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 747
-    Info (12023): Found entity 7: UpDn_count File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 943
-    Info (12023): Found entity 8: Up_count File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 961
-    Info (12023): Found entity 9: bird_right File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 973
-    Info (12023): Found entity 10: player_object File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1170
-    Info (12023): Found entity 11: regn File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1473
-    Info (12023): Found entity 12: ps2_keys File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1489
-    Info (12023): Found entity 13: spawn_timer File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1549
-    Info (12023): Found entity 14: ground_fall File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1565
-    Info (12023): Found entity 15: platform File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1657
-    Info (12023): Found entity 16: yell_detect File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1834
-    Info (12023): Found entity 17: wall File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1901
-    Info (12023): Found entity 18: plat_loop File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 2114
-    Info (12023): Found entity 19: hex7seg File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 2167
+    Info (12023): Found entity 1: platformer File: C:/intelFPGA/poop/platformer.v Line: 4
+    Info (12023): Found entity 2: vga_arbiter File: C:/intelFPGA/poop/platformer.v Line: 569
+    Info (12023): Found entity 3: scene_color File: C:/intelFPGA/poop/platformer.v Line: 591
+    Info (12023): Found entity 4: scene_draw File: C:/intelFPGA/poop/platformer.v Line: 623
+    Info (12023): Found entity 5: game_over File: C:/intelFPGA/poop/platformer.v Line: 671
+    Info (12023): Found entity 6: bird_left File: C:/intelFPGA/poop/platformer.v Line: 747
+    Info (12023): Found entity 7: UpDn_count File: C:/intelFPGA/poop/platformer.v Line: 943
+    Info (12023): Found entity 8: Up_count File: C:/intelFPGA/poop/platformer.v Line: 961
+    Info (12023): Found entity 9: bird_right File: C:/intelFPGA/poop/platformer.v Line: 973
+    Info (12023): Found entity 10: player_object File: C:/intelFPGA/poop/platformer.v Line: 1170
+    Info (12023): Found entity 11: regn File: C:/intelFPGA/poop/platformer.v Line: 1473
+    Info (12023): Found entity 12: ps2_keys File: C:/intelFPGA/poop/platformer.v Line: 1489
+    Info (12023): Found entity 13: spawn_timer File: C:/intelFPGA/poop/platformer.v Line: 1549
+    Info (12023): Found entity 14: ground_fall File: C:/intelFPGA/poop/platformer.v Line: 1565
+    Info (12023): Found entity 15: platform File: C:/intelFPGA/poop/platformer.v Line: 1657
+    Info (12023): Found entity 16: yell_detect File: C:/intelFPGA/poop/platformer.v Line: 1834
+    Info (12023): Found entity 17: wall File: C:/intelFPGA/poop/platformer.v Line: 1901
+    Info (12023): Found entity 18: plat_loop File: C:/intelFPGA/poop/platformer.v Line: 2114
+    Info (12023): Found entity 19: hex7seg File: C:/intelFPGA/poop/platformer.v Line: 2167
 Info (12127): Elaborating entity "platformer" for the top level hierarchy
-Warning (10230): Verilog HDL assignment warning at platformer.v(38): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 38
-Info (12128): Elaborating entity "avconf" for hierarchy "avconf:AVC" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 128
-Warning (10230): Verilog HDL assignment warning at avconf.v(68): truncated value with size 32 to match size of target (16) File: C:/intelFPGA/AhJump/platformer/AudioHelper/avconf.v Line: 68
-Warning (10230): Verilog HDL assignment warning at avconf.v(119): truncated value with size 32 to match size of target (6) File: C:/intelFPGA/AhJump/platformer/AudioHelper/avconf.v Line: 119
-Warning (10230): Verilog HDL assignment warning at avconf.v(137): truncated value with size 32 to match size of target (16) File: C:/intelFPGA/AhJump/platformer/AudioHelper/avconf.v Line: 137
-Warning (10270): Verilog HDL Case Statement warning at avconf.v(131): incomplete case statement has no default case item File: C:/intelFPGA/AhJump/platformer/AudioHelper/avconf.v Line: 131
-Info (12128): Elaborating entity "I2C_Controller" for hierarchy "avconf:AVC|I2C_Controller:u0" File: C:/intelFPGA/AhJump/platformer/AudioHelper/avconf.v Line: 84
-Warning (10230): Verilog HDL assignment warning at I2C_Controller.v(79): truncated value with size 32 to match size of target (1) File: C:/intelFPGA/AhJump/platformer/AudioHelper/I2C_Controller.v Line: 79
-Warning (10230): Verilog HDL assignment warning at I2C_Controller.v(78): truncated value with size 32 to match size of target (1) File: C:/intelFPGA/AhJump/platformer/AudioHelper/I2C_Controller.v Line: 78
-Warning (10230): Verilog HDL assignment warning at I2C_Controller.v(91): truncated value with size 32 to match size of target (6) File: C:/intelFPGA/AhJump/platformer/AudioHelper/I2C_Controller.v Line: 91
-Info (12128): Elaborating entity "Audio_Controller" for hierarchy "Audio_Controller:AC" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 148
-Info (12128): Elaborating entity "Altera_UP_Clock_Edge" for hierarchy "Audio_Controller:AC|Altera_UP_Clock_Edge:Bit_Clock_Edges" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Controller.v Line: 182
-Info (12128): Elaborating entity "Altera_UP_Audio_In_Deserializer" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Controller.v Line: 237
-Info (12128): Elaborating entity "Altera_UP_Audio_Bit_Counter" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_Audio_Bit_Counter:Audio_Out_Bit_Counter" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Audio_In_Deserializer.v Line: 159
-Info (12128): Elaborating entity "Altera_UP_SYNC_FIFO" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_Audio_In_Deserializer.v Line: 181
-Info (12128): Elaborating entity "scfifo" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_SYNC_FIFO.v Line: 115
-Info (12130): Elaborated megafunction instantiation "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_SYNC_FIFO.v Line: 115
-Info (12133): Instantiated megafunction "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO" with the following parameter: File: C:/intelFPGA/AhJump/platformer/AudioHelper/Altera_UP_SYNC_FIFO.v Line: 115
+Warning (10230): Verilog HDL assignment warning at platformer.v(38): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/poop/platformer.v Line: 38
+Info (12128): Elaborating entity "avconf" for hierarchy "avconf:AVC" File: C:/intelFPGA/poop/platformer.v Line: 128
+Warning (10230): Verilog HDL assignment warning at avconf.v(68): truncated value with size 32 to match size of target (16) File: C:/intelFPGA/poop/AudioHelper/avconf.v Line: 68
+Warning (10230): Verilog HDL assignment warning at avconf.v(119): truncated value with size 32 to match size of target (6) File: C:/intelFPGA/poop/AudioHelper/avconf.v Line: 119
+Warning (10230): Verilog HDL assignment warning at avconf.v(137): truncated value with size 32 to match size of target (16) File: C:/intelFPGA/poop/AudioHelper/avconf.v Line: 137
+Warning (10270): Verilog HDL Case Statement warning at avconf.v(131): incomplete case statement has no default case item File: C:/intelFPGA/poop/AudioHelper/avconf.v Line: 131
+Info (12128): Elaborating entity "I2C_Controller" for hierarchy "avconf:AVC|I2C_Controller:u0" File: C:/intelFPGA/poop/AudioHelper/avconf.v Line: 84
+Warning (10230): Verilog HDL assignment warning at I2C_Controller.v(79): truncated value with size 32 to match size of target (1) File: C:/intelFPGA/poop/AudioHelper/I2C_Controller.v Line: 79
+Warning (10230): Verilog HDL assignment warning at I2C_Controller.v(78): truncated value with size 32 to match size of target (1) File: C:/intelFPGA/poop/AudioHelper/I2C_Controller.v Line: 78
+Warning (10230): Verilog HDL assignment warning at I2C_Controller.v(91): truncated value with size 32 to match size of target (6) File: C:/intelFPGA/poop/AudioHelper/I2C_Controller.v Line: 91
+Info (12128): Elaborating entity "Audio_Controller" for hierarchy "Audio_Controller:AC" File: C:/intelFPGA/poop/platformer.v Line: 148
+Info (12128): Elaborating entity "Altera_UP_Clock_Edge" for hierarchy "Audio_Controller:AC|Altera_UP_Clock_Edge:Bit_Clock_Edges" File: C:/intelFPGA/poop/AudioHelper/Audio_Controller.v Line: 182
+Info (12128): Elaborating entity "Altera_UP_Audio_In_Deserializer" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer" File: C:/intelFPGA/poop/AudioHelper/Audio_Controller.v Line: 237
+Info (12128): Elaborating entity "Altera_UP_Audio_Bit_Counter" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_Audio_Bit_Counter:Audio_Out_Bit_Counter" File: C:/intelFPGA/poop/AudioHelper/Altera_UP_Audio_In_Deserializer.v Line: 159
+Info (12128): Elaborating entity "Altera_UP_SYNC_FIFO" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO" File: C:/intelFPGA/poop/AudioHelper/Altera_UP_Audio_In_Deserializer.v Line: 181
+Info (12128): Elaborating entity "scfifo" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO" File: C:/intelFPGA/poop/AudioHelper/Altera_UP_SYNC_FIFO.v Line: 115
+Info (12130): Elaborated megafunction instantiation "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO" File: C:/intelFPGA/poop/AudioHelper/Altera_UP_SYNC_FIFO.v Line: 115
+Info (12133): Instantiated megafunction "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO" with the following parameter: File: C:/intelFPGA/poop/AudioHelper/Altera_UP_SYNC_FIFO.v Line: 115
     Info (12134): Parameter "add_ram_output_register" = "OFF"
     Info (12134): Parameter "intended_device_family" = "Cyclone II"
     Info (12134): Parameter "lpm_numwords" = "128"
@@ -4208,32 +4205,32 @@ Info (12133): Instantiated megafunction "Audio_Controller:AC|Altera_UP_Audio_In_
     Info (12134): Parameter "underflow_checking" = "OFF"
     Info (12134): Parameter "use_eab" = "ON"
 Info (12021): Found 1 design units, including 1 entities, in source file db/scfifo_7ba1.tdf
-    Info (12023): Found entity 1: scfifo_7ba1 File: C:/intelFPGA/AhJump/platformer/db/scfifo_7ba1.tdf Line: 25
+    Info (12023): Found entity 1: scfifo_7ba1 File: C:/intelFPGA/poop/db/scfifo_7ba1.tdf Line: 25
 Info (12128): Elaborating entity "scfifo_7ba1" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/scfifo.tdf Line: 300
 Info (12021): Found 1 design units, including 1 entities, in source file db/a_dpfifo_q2a1.tdf
-    Info (12023): Found entity 1: a_dpfifo_q2a1 File: C:/intelFPGA/AhJump/platformer/db/a_dpfifo_q2a1.tdf Line: 33
-Info (12128): Elaborating entity "a_dpfifo_q2a1" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo" File: C:/intelFPGA/AhJump/platformer/db/scfifo_7ba1.tdf Line: 38
+    Info (12023): Found entity 1: a_dpfifo_q2a1 File: C:/intelFPGA/poop/db/a_dpfifo_q2a1.tdf Line: 33
+Info (12128): Elaborating entity "a_dpfifo_q2a1" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo" File: C:/intelFPGA/poop/db/scfifo_7ba1.tdf Line: 38
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_n3i1.tdf
-    Info (12023): Found entity 1: altsyncram_n3i1 File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 28
-Info (12128): Elaborating entity "altsyncram_n3i1" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram" File: C:/intelFPGA/AhJump/platformer/db/a_dpfifo_q2a1.tdf Line: 46
+    Info (12023): Found entity 1: altsyncram_n3i1 File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_n3i1" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram" File: C:/intelFPGA/poop/db/a_dpfifo_q2a1.tdf Line: 46
 Info (12021): Found 1 design units, including 1 entities, in source file db/cmpr_6l8.tdf
-    Info (12023): Found entity 1: cmpr_6l8 File: C:/intelFPGA/AhJump/platformer/db/cmpr_6l8.tdf Line: 23
-Info (12128): Elaborating entity "cmpr_6l8" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cmpr_6l8:almost_full_comparer" File: C:/intelFPGA/AhJump/platformer/db/a_dpfifo_q2a1.tdf Line: 55
-Info (12128): Elaborating entity "cmpr_6l8" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cmpr_6l8:three_comparison" File: C:/intelFPGA/AhJump/platformer/db/a_dpfifo_q2a1.tdf Line: 56
+    Info (12023): Found entity 1: cmpr_6l8 File: C:/intelFPGA/poop/db/cmpr_6l8.tdf Line: 23
+Info (12128): Elaborating entity "cmpr_6l8" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cmpr_6l8:almost_full_comparer" File: C:/intelFPGA/poop/db/a_dpfifo_q2a1.tdf Line: 55
+Info (12128): Elaborating entity "cmpr_6l8" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cmpr_6l8:three_comparison" File: C:/intelFPGA/poop/db/a_dpfifo_q2a1.tdf Line: 56
 Info (12021): Found 1 design units, including 1 entities, in source file db/cntr_h2b.tdf
-    Info (12023): Found entity 1: cntr_h2b File: C:/intelFPGA/AhJump/platformer/db/cntr_h2b.tdf Line: 26
-Info (12128): Elaborating entity "cntr_h2b" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cntr_h2b:rd_ptr_msb" File: C:/intelFPGA/AhJump/platformer/db/a_dpfifo_q2a1.tdf Line: 57
+    Info (12023): Found entity 1: cntr_h2b File: C:/intelFPGA/poop/db/cntr_h2b.tdf Line: 26
+Info (12128): Elaborating entity "cntr_h2b" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cntr_h2b:rd_ptr_msb" File: C:/intelFPGA/poop/db/a_dpfifo_q2a1.tdf Line: 57
 Info (12021): Found 1 design units, including 1 entities, in source file db/cntr_u27.tdf
-    Info (12023): Found entity 1: cntr_u27 File: C:/intelFPGA/AhJump/platformer/db/cntr_u27.tdf Line: 26
-Info (12128): Elaborating entity "cntr_u27" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cntr_u27:usedw_counter" File: C:/intelFPGA/AhJump/platformer/db/a_dpfifo_q2a1.tdf Line: 58
+    Info (12023): Found entity 1: cntr_u27 File: C:/intelFPGA/poop/db/cntr_u27.tdf Line: 26
+Info (12128): Elaborating entity "cntr_u27" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cntr_u27:usedw_counter" File: C:/intelFPGA/poop/db/a_dpfifo_q2a1.tdf Line: 58
 Info (12021): Found 1 design units, including 1 entities, in source file db/cntr_i2b.tdf
-    Info (12023): Found entity 1: cntr_i2b File: C:/intelFPGA/AhJump/platformer/db/cntr_i2b.tdf Line: 26
-Info (12128): Elaborating entity "cntr_i2b" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cntr_i2b:wr_ptr" File: C:/intelFPGA/AhJump/platformer/db/a_dpfifo_q2a1.tdf Line: 59
-Info (12128): Elaborating entity "Altera_UP_Audio_Out_Serializer" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_Out_Serializer:Audio_Out_Serializer" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Controller.v Line: 265
-Info (12128): Elaborating entity "Audio_Clock" for hierarchy "Audio_Controller:AC|Audio_Clock:Audio_Clock" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Controller.v Line: 277
-Info (12128): Elaborating entity "altpll" for hierarchy "Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Clock.v Line: 94
-Info (12130): Elaborated megafunction instantiation "Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component" File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Clock.v Line: 94
-Info (12133): Instantiated megafunction "Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component" with the following parameter: File: C:/intelFPGA/AhJump/platformer/AudioHelper/Audio_Clock.v Line: 94
+    Info (12023): Found entity 1: cntr_i2b File: C:/intelFPGA/poop/db/cntr_i2b.tdf Line: 26
+Info (12128): Elaborating entity "cntr_i2b" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|cntr_i2b:wr_ptr" File: C:/intelFPGA/poop/db/a_dpfifo_q2a1.tdf Line: 59
+Info (12128): Elaborating entity "Altera_UP_Audio_Out_Serializer" for hierarchy "Audio_Controller:AC|Altera_UP_Audio_Out_Serializer:Audio_Out_Serializer" File: C:/intelFPGA/poop/AudioHelper/Audio_Controller.v Line: 265
+Info (12128): Elaborating entity "Audio_Clock" for hierarchy "Audio_Controller:AC|Audio_Clock:Audio_Clock" File: C:/intelFPGA/poop/AudioHelper/Audio_Controller.v Line: 277
+Info (12128): Elaborating entity "altpll" for hierarchy "Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component" File: C:/intelFPGA/poop/AudioHelper/Audio_Clock.v Line: 94
+Info (12130): Elaborated megafunction instantiation "Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component" File: C:/intelFPGA/poop/AudioHelper/Audio_Clock.v Line: 94
+Info (12133): Instantiated megafunction "Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component" with the following parameter: File: C:/intelFPGA/poop/AudioHelper/Audio_Clock.v Line: 94
     Info (12134): Parameter "clk0_divide_by" = "4"
     Info (12134): Parameter "clk0_duty_cycle" = "50"
     Info (12134): Parameter "clk0_multiply_by" = "1"
@@ -4289,66 +4286,66 @@ Info (12133): Instantiated megafunction "Audio_Controller:AC|Audio_Clock:Audio_C
     Info (12134): Parameter "port_extclk3" = "PORT_UNUSED"
     Info (12134): Parameter "valid_lock_multiplier" = "1"
 Info (12021): Found 1 design units, including 1 entities, in source file db/audio_clock_altpll.v
-    Info (12023): Found entity 1: Audio_Clock_altpll File: C:/intelFPGA/AhJump/platformer/db/audio_clock_altpll.v Line: 30
+    Info (12023): Found entity 1: Audio_Clock_altpll File: C:/intelFPGA/poop/db/audio_clock_altpll.v Line: 30
 Info (12128): Elaborating entity "Audio_Clock_altpll" for hierarchy "Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component|Audio_Clock_altpll:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altpll.tdf Line: 898
-Info (12128): Elaborating entity "yell_detect" for hierarchy "yell_detect:YELL" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 159
-Info (12128): Elaborating entity "PS2_Controller" for hierarchy "PS2_Controller:PS2" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 173
-Info (12128): Elaborating entity "Altera_UP_PS2_Data_In" for hierarchy "PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In" File: C:/intelFPGA/AhJump/platformer/KeyboardHelper/PS2_Controller.v Line: 237
-Info (12128): Elaborating entity "Altera_UP_PS2_Command_Out" for hierarchy "PS2_Controller:PS2|Altera_UP_PS2_Command_Out:PS2_Command_Out" File: C:/intelFPGA/AhJump/platformer/KeyboardHelper/PS2_Controller.v Line: 257
-Info (12128): Elaborating entity "ps2_keys" for hierarchy "ps2_keys:KEYS" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 184
-Info (12128): Elaborating entity "scene_draw" for hierarchy "scene_draw:SCENE" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 256
-Info (12128): Elaborating entity "scene_color" for hierarchy "scene_draw:SCENE|scene_color:SC" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 666
-Info (12128): Elaborating entity "game_over" for hierarchy "game_over:GO" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 264
-Warning (10230): Verilog HDL assignment warning at platformer.v(697): truncated value with size 32 to match size of target (7) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 697
-Warning (10230): Verilog HDL assignment warning at platformer.v(700): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 700
-Info (12128): Elaborating entity "vga_arbiter" for hierarchy "vga_arbiter:ARB" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 280
-Info (12128): Elaborating entity "spawn_timer" for hierarchy "spawn_timer:BL_TIMER" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 290
-Info (12128): Elaborating entity "bird_left" for hierarchy "bird_left:BIRD_L" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 297
-Warning (10230): Verilog HDL assignment warning at platformer.v(823): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 823
-Info (12128): Elaborating entity "UpDn_count" for hierarchy "bird_left:BIRD_L|UpDn_count:U2" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 852
-Info (12128): Elaborating entity "UpDn_count" for hierarchy "bird_left:BIRD_L|UpDn_count:U1" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 855
-Info (12128): Elaborating entity "Up_count" for hierarchy "bird_left:BIRD_L|Up_count:U6" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 864
-Info (12128): Elaborating entity "spawn_timer" for hierarchy "spawn_timer:BR_TIMER" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 307
-Info (12128): Elaborating entity "bird_right" for hierarchy "bird_right:BIRD_R" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 314
-Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP0" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 325
-Info (12128): Elaborating entity "platform" for hierarchy "plat_loop:MP0|platform:P" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 2160
-Info (12128): Elaborating entity "Up_count" for hierarchy "plat_loop:MP0|platform:P|Up_count:U6" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1754
-Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP1" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 327
-Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP2" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 329
-Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP3" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 331
-Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP4" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 333
-Info (12128): Elaborating entity "ground_fall" for hierarchy "ground_fall:GROUND" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 343
-Info (10264): Verilog HDL Case Statement information at platformer.v(1640): all case item expressions in this case statement are onehot File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1640
-Info (12128): Elaborating entity "wall" for hierarchy "wall:WALL_INST" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 377
-Warning (10762): Verilog HDL Case Statement warning at platformer.v(2001): can't check case statement for completeness because the case expression has too many possible states File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 2001
-Warning (10270): Verilog HDL Case Statement warning at platformer.v(2001): incomplete case statement has no default case item File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 2001
-Info (12128): Elaborating entity "Up_count" for hierarchy "wall:WALL_INST|Up_count:U6" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 2035
-Info (12128): Elaborating entity "player_object" for hierarchy "player_object:PLAYER_INST" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 405
-Warning (10036): Verilog HDL or VHDL warning at platformer.v(1260): object "pX0" assigned a value but never read File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1260
-Warning (10036): Verilog HDL or VHDL warning at platformer.v(1261): object "pX1" assigned a value but never read File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1261
-Warning (10036): Verilog HDL or VHDL warning at platformer.v(1262): object "pY" assigned a value but never read File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1262
-Warning (10036): Verilog HDL or VHDL warning at platformer.v(1450): object "px" assigned a value but never read File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1450
-Warning (10230): Verilog HDL assignment warning at platformer.v(1237): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1237
-Warning (10230): Verilog HDL assignment warning at platformer.v(1287): truncated value with size 32 to match size of target (5) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1287
-Warning (10230): Verilog HDL assignment warning at platformer.v(1289): truncated value with size 32 to match size of target (5) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1289
-Warning (10230): Verilog HDL assignment warning at platformer.v(1290): truncated value with size 32 to match size of target (5) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1290
-Warning (10230): Verilog HDL assignment warning at platformer.v(1314): truncated value with size 32 to match size of target (7) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1314
-Warning (10230): Verilog HDL assignment warning at platformer.v(1322): truncated value with size 32 to match size of target (7) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1322
-Warning (10270): Verilog HDL Case Statement warning at platformer.v(1382): incomplete case statement has no default case item File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1382
-Warning (10230): Verilog HDL assignment warning at platformer.v(1450): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1450
-Warning (10230): Verilog HDL assignment warning at platformer.v(1451): truncated value with size 32 to match size of target (7) File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1451
-Info (12128): Elaborating entity "UpDn_count" for hierarchy "player_object:PLAYER_INST|UpDn_count:U3" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1343
-Info (12128): Elaborating entity "Up_count" for hierarchy "player_object:PLAYER_INST|Up_count:U_slow" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1349
-Info (12128): Elaborating entity "regn" for hierarchy "player_object:PLAYER_INST|regn:U7" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1456
-Info (12128): Elaborating entity "regn" for hierarchy "player_object:PLAYER_INST|regn:U8" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1458
-Info (12128): Elaborating entity "regn" for hierarchy "player_object:PLAYER_INST|regn:U9" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1461
-Info (12128): Elaborating entity "regn" for hierarchy "player_object:PLAYER_INST|regn:U10" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 1465
-Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:H0" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 539
-Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_adapter:VGA" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 561
-Info (12128): Elaborating entity "vga_address_translator" for hierarchy "vga_adapter:VGA|vga_address_translator:user_input_translator" File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_adapter.v Line: 128
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory" File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_adapter.v Line: 151
-Info (12130): Elaborated megafunction instantiation "vga_adapter:VGA|altsyncram:VideoMemory" File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_adapter.v Line: 151
-Info (12133): Instantiated megafunction "vga_adapter:VGA|altsyncram:VideoMemory" with the following parameter: File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_adapter.v Line: 151
+Info (12128): Elaborating entity "yell_detect" for hierarchy "yell_detect:YELL" File: C:/intelFPGA/poop/platformer.v Line: 159
+Info (12128): Elaborating entity "PS2_Controller" for hierarchy "PS2_Controller:PS2" File: C:/intelFPGA/poop/platformer.v Line: 173
+Info (12128): Elaborating entity "Altera_UP_PS2_Data_In" for hierarchy "PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In" File: C:/intelFPGA/poop/KeyboardHelper/PS2_Controller.v Line: 237
+Info (12128): Elaborating entity "Altera_UP_PS2_Command_Out" for hierarchy "PS2_Controller:PS2|Altera_UP_PS2_Command_Out:PS2_Command_Out" File: C:/intelFPGA/poop/KeyboardHelper/PS2_Controller.v Line: 257
+Info (12128): Elaborating entity "ps2_keys" for hierarchy "ps2_keys:KEYS" File: C:/intelFPGA/poop/platformer.v Line: 184
+Info (12128): Elaborating entity "scene_draw" for hierarchy "scene_draw:SCENE" File: C:/intelFPGA/poop/platformer.v Line: 256
+Info (12128): Elaborating entity "scene_color" for hierarchy "scene_draw:SCENE|scene_color:SC" File: C:/intelFPGA/poop/platformer.v Line: 666
+Info (12128): Elaborating entity "game_over" for hierarchy "game_over:GO" File: C:/intelFPGA/poop/platformer.v Line: 264
+Warning (10230): Verilog HDL assignment warning at platformer.v(697): truncated value with size 32 to match size of target (7) File: C:/intelFPGA/poop/platformer.v Line: 697
+Warning (10230): Verilog HDL assignment warning at platformer.v(700): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/poop/platformer.v Line: 700
+Info (12128): Elaborating entity "vga_arbiter" for hierarchy "vga_arbiter:ARB" File: C:/intelFPGA/poop/platformer.v Line: 280
+Info (12128): Elaborating entity "spawn_timer" for hierarchy "spawn_timer:BL_TIMER" File: C:/intelFPGA/poop/platformer.v Line: 290
+Info (12128): Elaborating entity "bird_left" for hierarchy "bird_left:BIRD_L" File: C:/intelFPGA/poop/platformer.v Line: 297
+Warning (10230): Verilog HDL assignment warning at platformer.v(823): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/poop/platformer.v Line: 823
+Info (12128): Elaborating entity "UpDn_count" for hierarchy "bird_left:BIRD_L|UpDn_count:U2" File: C:/intelFPGA/poop/platformer.v Line: 852
+Info (12128): Elaborating entity "UpDn_count" for hierarchy "bird_left:BIRD_L|UpDn_count:U1" File: C:/intelFPGA/poop/platformer.v Line: 855
+Info (12128): Elaborating entity "Up_count" for hierarchy "bird_left:BIRD_L|Up_count:U6" File: C:/intelFPGA/poop/platformer.v Line: 864
+Info (12128): Elaborating entity "spawn_timer" for hierarchy "spawn_timer:BR_TIMER" File: C:/intelFPGA/poop/platformer.v Line: 307
+Info (12128): Elaborating entity "bird_right" for hierarchy "bird_right:BIRD_R" File: C:/intelFPGA/poop/platformer.v Line: 314
+Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP0" File: C:/intelFPGA/poop/platformer.v Line: 325
+Info (12128): Elaborating entity "platform" for hierarchy "plat_loop:MP0|platform:P" File: C:/intelFPGA/poop/platformer.v Line: 2160
+Info (12128): Elaborating entity "Up_count" for hierarchy "plat_loop:MP0|platform:P|Up_count:U6" File: C:/intelFPGA/poop/platformer.v Line: 1754
+Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP1" File: C:/intelFPGA/poop/platformer.v Line: 327
+Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP2" File: C:/intelFPGA/poop/platformer.v Line: 329
+Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP3" File: C:/intelFPGA/poop/platformer.v Line: 331
+Info (12128): Elaborating entity "plat_loop" for hierarchy "plat_loop:MP4" File: C:/intelFPGA/poop/platformer.v Line: 333
+Info (12128): Elaborating entity "ground_fall" for hierarchy "ground_fall:GROUND" File: C:/intelFPGA/poop/platformer.v Line: 343
+Info (10264): Verilog HDL Case Statement information at platformer.v(1640): all case item expressions in this case statement are onehot File: C:/intelFPGA/poop/platformer.v Line: 1640
+Info (12128): Elaborating entity "wall" for hierarchy "wall:WALL_INST" File: C:/intelFPGA/poop/platformer.v Line: 377
+Warning (10762): Verilog HDL Case Statement warning at platformer.v(2001): can't check case statement for completeness because the case expression has too many possible states File: C:/intelFPGA/poop/platformer.v Line: 2001
+Warning (10270): Verilog HDL Case Statement warning at platformer.v(2001): incomplete case statement has no default case item File: C:/intelFPGA/poop/platformer.v Line: 2001
+Info (12128): Elaborating entity "Up_count" for hierarchy "wall:WALL_INST|Up_count:U6" File: C:/intelFPGA/poop/platformer.v Line: 2035
+Info (12128): Elaborating entity "player_object" for hierarchy "player_object:PLAYER_INST" File: C:/intelFPGA/poop/platformer.v Line: 405
+Warning (10036): Verilog HDL or VHDL warning at platformer.v(1260): object "pX0" assigned a value but never read File: C:/intelFPGA/poop/platformer.v Line: 1260
+Warning (10036): Verilog HDL or VHDL warning at platformer.v(1261): object "pX1" assigned a value but never read File: C:/intelFPGA/poop/platformer.v Line: 1261
+Warning (10036): Verilog HDL or VHDL warning at platformer.v(1262): object "pY" assigned a value but never read File: C:/intelFPGA/poop/platformer.v Line: 1262
+Warning (10036): Verilog HDL or VHDL warning at platformer.v(1450): object "px" assigned a value but never read File: C:/intelFPGA/poop/platformer.v Line: 1450
+Warning (10230): Verilog HDL assignment warning at platformer.v(1237): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/poop/platformer.v Line: 1237
+Warning (10230): Verilog HDL assignment warning at platformer.v(1287): truncated value with size 32 to match size of target (5) File: C:/intelFPGA/poop/platformer.v Line: 1287
+Warning (10230): Verilog HDL assignment warning at platformer.v(1289): truncated value with size 32 to match size of target (5) File: C:/intelFPGA/poop/platformer.v Line: 1289
+Warning (10230): Verilog HDL assignment warning at platformer.v(1290): truncated value with size 32 to match size of target (5) File: C:/intelFPGA/poop/platformer.v Line: 1290
+Warning (10230): Verilog HDL assignment warning at platformer.v(1314): truncated value with size 32 to match size of target (7) File: C:/intelFPGA/poop/platformer.v Line: 1314
+Warning (10230): Verilog HDL assignment warning at platformer.v(1322): truncated value with size 32 to match size of target (7) File: C:/intelFPGA/poop/platformer.v Line: 1322
+Warning (10270): Verilog HDL Case Statement warning at platformer.v(1382): incomplete case statement has no default case item File: C:/intelFPGA/poop/platformer.v Line: 1382
+Warning (10230): Verilog HDL assignment warning at platformer.v(1450): truncated value with size 32 to match size of target (8) File: C:/intelFPGA/poop/platformer.v Line: 1450
+Warning (10230): Verilog HDL assignment warning at platformer.v(1451): truncated value with size 32 to match size of target (7) File: C:/intelFPGA/poop/platformer.v Line: 1451
+Info (12128): Elaborating entity "UpDn_count" for hierarchy "player_object:PLAYER_INST|UpDn_count:U3" File: C:/intelFPGA/poop/platformer.v Line: 1343
+Info (12128): Elaborating entity "Up_count" for hierarchy "player_object:PLAYER_INST|Up_count:U_slow" File: C:/intelFPGA/poop/platformer.v Line: 1349
+Info (12128): Elaborating entity "regn" for hierarchy "player_object:PLAYER_INST|regn:U7" File: C:/intelFPGA/poop/platformer.v Line: 1456
+Info (12128): Elaborating entity "regn" for hierarchy "player_object:PLAYER_INST|regn:U8" File: C:/intelFPGA/poop/platformer.v Line: 1458
+Info (12128): Elaborating entity "regn" for hierarchy "player_object:PLAYER_INST|regn:U9" File: C:/intelFPGA/poop/platformer.v Line: 1461
+Info (12128): Elaborating entity "regn" for hierarchy "player_object:PLAYER_INST|regn:U10" File: C:/intelFPGA/poop/platformer.v Line: 1465
+Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:H0" File: C:/intelFPGA/poop/platformer.v Line: 539
+Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_adapter:VGA" File: C:/intelFPGA/poop/platformer.v Line: 561
+Info (12128): Elaborating entity "vga_address_translator" for hierarchy "vga_adapter:VGA|vga_address_translator:user_input_translator" File: C:/intelFPGA/poop/VideoHelper/vga_adapter.v Line: 128
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory" File: C:/intelFPGA/poop/VideoHelper/vga_adapter.v Line: 151
+Info (12130): Elaborated megafunction instantiation "vga_adapter:VGA|altsyncram:VideoMemory" File: C:/intelFPGA/poop/VideoHelper/vga_adapter.v Line: 151
+Info (12133): Instantiated megafunction "vga_adapter:VGA|altsyncram:VideoMemory" with the following parameter: File: C:/intelFPGA/poop/VideoHelper/vga_adapter.v Line: 151
     Info (12134): Parameter "width_a" = "3"
     Info (12134): Parameter "width_b" = "3"
     Info (12134): Parameter "intended_device_family" = "Cyclone V"
@@ -4365,21 +4362,21 @@ Info (12133): Instantiated megafunction "vga_adapter:VGA|altsyncram:VideoMemory"
     Info (12134): Parameter "power_up_uninitialized" = "FALSE"
     Info (12134): Parameter "init_file" = "./MIF/background.mif"
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_16n1.tdf
-    Info (12023): Found entity 1: altsyncram_16n1 File: C:/intelFPGA/AhJump/platformer/db/altsyncram_16n1.tdf Line: 34
+    Info (12023): Found entity 1: altsyncram_16n1 File: C:/intelFPGA/poop/db/altsyncram_16n1.tdf Line: 34
 Info (12128): Elaborating entity "altsyncram_16n1" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_16n1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_7la.tdf
-    Info (12023): Found entity 1: decode_7la File: C:/intelFPGA/AhJump/platformer/db/decode_7la.tdf Line: 23
-Info (12128): Elaborating entity "decode_7la" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_16n1:auto_generated|decode_7la:decode2" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_16n1.tdf Line: 47
+    Info (12023): Found entity 1: decode_7la File: C:/intelFPGA/poop/db/decode_7la.tdf Line: 23
+Info (12128): Elaborating entity "decode_7la" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_16n1:auto_generated|decode_7la:decode2" File: C:/intelFPGA/poop/db/altsyncram_16n1.tdf Line: 47
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_01a.tdf
-    Info (12023): Found entity 1: decode_01a File: C:/intelFPGA/AhJump/platformer/db/decode_01a.tdf Line: 23
-Info (12128): Elaborating entity "decode_01a" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_16n1:auto_generated|decode_01a:rden_decode_b" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_16n1.tdf Line: 48
+    Info (12023): Found entity 1: decode_01a File: C:/intelFPGA/poop/db/decode_01a.tdf Line: 23
+Info (12128): Elaborating entity "decode_01a" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_16n1:auto_generated|decode_01a:rden_decode_b" File: C:/intelFPGA/poop/db/altsyncram_16n1.tdf Line: 48
 Info (12021): Found 1 design units, including 1 entities, in source file db/mux_ifb.tdf
-    Info (12023): Found entity 1: mux_ifb File: C:/intelFPGA/AhJump/platformer/db/mux_ifb.tdf Line: 23
-Info (12128): Elaborating entity "mux_ifb" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_16n1:auto_generated|mux_ifb:mux3" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_16n1.tdf Line: 50
-Info (12128): Elaborating entity "vga_pll" for hierarchy "vga_adapter:VGA|vga_pll:mypll" File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_adapter.v Line: 173
-Info (12128): Elaborating entity "altpll" for hierarchy "vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_pll.v Line: 53
-Info (12130): Elaborated megafunction instantiation "vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_pll.v Line: 53
-Info (12133): Instantiated megafunction "vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" with the following parameter: File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_pll.v Line: 53
+    Info (12023): Found entity 1: mux_ifb File: C:/intelFPGA/poop/db/mux_ifb.tdf Line: 23
+Info (12128): Elaborating entity "mux_ifb" for hierarchy "vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_16n1:auto_generated|mux_ifb:mux3" File: C:/intelFPGA/poop/db/altsyncram_16n1.tdf Line: 50
+Info (12128): Elaborating entity "vga_pll" for hierarchy "vga_adapter:VGA|vga_pll:mypll" File: C:/intelFPGA/poop/VideoHelper/vga_adapter.v Line: 173
+Info (12128): Elaborating entity "altpll" for hierarchy "vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: C:/intelFPGA/poop/VideoHelper/vga_pll.v Line: 53
+Info (12130): Elaborated megafunction instantiation "vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: C:/intelFPGA/poop/VideoHelper/vga_pll.v Line: 53
+Info (12133): Instantiated megafunction "vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" with the following parameter: File: C:/intelFPGA/poop/VideoHelper/vga_pll.v Line: 53
     Info (12134): Parameter "operation_mode" = "NORMAL"
     Info (12134): Parameter "intended_device_family" = "Cyclone II"
     Info (12134): Parameter "lpm_type" = "altpll"
@@ -4392,81 +4389,81 @@ Info (12133): Instantiated megafunction "vga_adapter:VGA|vga_pll:mypll|altpll:al
     Info (12134): Parameter "clk0_multiply_by" = "1"
     Info (12134): Parameter "clk0_duty_cycle" = "50"
 Info (12021): Found 1 design units, including 1 entities, in source file db/altpll_80u.tdf
-    Info (12023): Found entity 1: altpll_80u File: C:/intelFPGA/AhJump/platformer/db/altpll_80u.tdf Line: 26
+    Info (12023): Found entity 1: altpll_80u File: C:/intelFPGA/poop/db/altpll_80u.tdf Line: 26
 Info (12128): Elaborating entity "altpll_80u" for hierarchy "vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altpll.tdf Line: 898
-Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_adapter:VGA|vga_controller:controller" File: C:/intelFPGA/AhJump/platformer/VideoHelper/vga_adapter.v Line: 188
+Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_adapter:VGA|vga_controller:controller" File: C:/intelFPGA/poop/VideoHelper/vga_adapter.v Line: 188
 Warning (14284): Synthesized away the following node(s):
     Warning (14285): Synthesized away the following RAM node(s):
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[0]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 38
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[1]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 68
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[2]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 98
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[3]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 128
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[4]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 158
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[5]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 188
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[6]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 218
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[7]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 248
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[8]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 278
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[9]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 308
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[10]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 338
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[11]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 368
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[12]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 398
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[13]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 428
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[14]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 458
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[15]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 488
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[16]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 518
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[17]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 548
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[18]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 578
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[19]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 608
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[20]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 638
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[21]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 668
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[22]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 698
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[23]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 728
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[24]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 758
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[25]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 788
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[26]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 818
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[27]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 848
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[28]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 878
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[29]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 908
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[30]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 938
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[31]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 968
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[0]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 38
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[1]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 68
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[2]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 98
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[3]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 128
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[4]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 158
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[5]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 188
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[6]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 218
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[7]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 248
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[8]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 278
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[9]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 308
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[10]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 338
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[11]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 368
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[12]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 398
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[13]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 428
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[14]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 458
-        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[15]" File: C:/intelFPGA/AhJump/platformer/db/altsyncram_n3i1.tdf Line: 488
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[0]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 38
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[1]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 68
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[2]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 98
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[3]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 128
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[4]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 158
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[5]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 188
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[6]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 218
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[7]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 248
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[8]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 278
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[9]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 308
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[10]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 338
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[11]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 368
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[12]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 398
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[13]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 428
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[14]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 458
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[15]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 488
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[16]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 518
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[17]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 548
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[18]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 578
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[19]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 608
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[20]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 638
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[21]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 668
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[22]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 698
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[23]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 728
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[24]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 758
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[25]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 788
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[26]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 818
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[27]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 848
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[28]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 878
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[29]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 908
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[30]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 938
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Right_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[31]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 968
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[0]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 38
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[1]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 68
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[2]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 98
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[3]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 128
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[4]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 158
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[5]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 188
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[6]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 218
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[7]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 248
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[8]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 278
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[9]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 308
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[10]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 338
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[11]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 368
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[12]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 398
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[13]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 428
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[14]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 458
+        Warning (14320): Synthesized away node "Audio_Controller:AC|Altera_UP_Audio_In_Deserializer:Audio_In_Deserializer|Altera_UP_SYNC_FIFO:Audio_In_Left_Channel_FIFO|scfifo:Sync_FIFO|scfifo_7ba1:auto_generated|a_dpfifo_q2a1:dpfifo|altsyncram_n3i1:FIFOram|q_b[15]" File: C:/intelFPGA/poop/db/altsyncram_n3i1.tdf Line: 488
 Info (276014): Found 1 instances of uninferred RAM logic
-    Info (276004): RAM logic "avconf:AVC|Ram0" is uninferred due to inappropriate RAM size File: C:/intelFPGA/AhJump/platformer/AudioHelper/avconf.v Line: 131
+    Info (276004): RAM logic "avconf:AVC|Ram0" is uninferred due to inappropriate RAM size File: C:/intelFPGA/poop/AudioHelper/avconf.v Line: 131
 Warning (12241): 3 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 86
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/intelFPGA/poop/platformer.v Line: 86
 Info (286030): Timing-Driven Synthesis is running
 Info (17049): 84 registers lost all their fanouts during netlist optimizations.
-Info (144001): Generated suppressed messages file C:/intelFPGA/AhJump/platformer/output_files/platformer.map.smsg
+Info (144001): Generated suppressed messages file C:/intelFPGA/poop/output_files/platformer.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 8 node(s), including 0 DDIO, 2 PLL, 0 transceiver and 0 LCELL
-Warning: RST port on the PLL is not properly connected on instance vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: C:/intelFPGA/AhJump/platformer/db/altpll_80u.tdf Line: 34
+Warning: RST port on the PLL is not properly connected on instance vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: C:/intelFPGA/poop/db/altpll_80u.tdf Line: 34
     Info: Must be connected
-Warning: RST port on the PLL is not properly connected on instance Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component|Audio_Clock_altpll:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: C:/intelFPGA/AhJump/platformer/db/audio_clock_altpll.v Line: 63
+Warning: RST port on the PLL is not properly connected on instance Audio_Controller:AC|Audio_Clock:Audio_Clock|altpll:altpll_component|Audio_Clock_altpll:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: C:/intelFPGA/poop/db/audio_clock_altpll.v Line: 63
     Info: Must be connected
 Warning (21074): Design contains 7 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "SW[0]" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 76
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 76
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 76
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 76
-    Warning (15610): No output dependent on input pin "SW[7]" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 76
-    Warning (15610): No output dependent on input pin "SW[8]" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 76
-    Warning (15610): No output dependent on input pin "SW[9]" File: C:/intelFPGA/AhJump/platformer/platformer.v Line: 76
+    Warning (15610): No output dependent on input pin "SW[0]" File: C:/intelFPGA/poop/platformer.v Line: 76
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/intelFPGA/poop/platformer.v Line: 76
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/intelFPGA/poop/platformer.v Line: 76
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/intelFPGA/poop/platformer.v Line: 76
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/intelFPGA/poop/platformer.v Line: 76
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/intelFPGA/poop/platformer.v Line: 76
+    Warning (15610): No output dependent on input pin "SW[9]" File: C:/intelFPGA/poop/platformer.v Line: 76
 Info (21057): Implemented 3616 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 16 input pins
     Info (21059): Implemented 84 output pins
@@ -4475,15 +4472,15 @@ Info (21057): Implemented 3616 device resources after synthesis - the final reso
     Info (21064): Implemented 89 RAM segments
     Info (21065): Implemented 2 PLLs
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 90 warnings
-    Info: Peak virtual memory: 4979 megabytes
-    Info: Processing ended: Thu Dec  3 10:12:15 2026
-    Info: Elapsed time: 00:00:12
-    Info: Total CPU time (on all processors): 00:00:17
+    Info: Peak virtual memory: 4929 megabytes
+    Info: Processing ended: Thu Dec  3 21:16:26 2026
+    Info: Elapsed time: 00:00:18
+    Info: Total CPU time (on all processors): 00:00:27
 
 
 +------------------------------------------+
 ; Analysis & Synthesis Suppressed Messages ;
 +------------------------------------------+
-The suppressed messages can be found in C:/intelFPGA/AhJump/platformer/output_files/platformer.map.smsg.
+The suppressed messages can be found in C:/intelFPGA/poop/output_files/platformer.map.smsg.
 
 

@@ -1,5 +1,5 @@
 Timing Analyzer report for platformer
-Thu Dec  3 09:21:44 2026
+Thu Dec  3 21:19:31 2026
 Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
@@ -99,29 +99,19 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 28          ;
-; Maximum allowed            ; 16          ;
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 6           ;
 ;                            ;             ;
-; Average used               ; 2.50        ;
-; Maximum used               ; 16          ;
+; Average used               ; 1.94        ;
+; Maximum used               ; 6           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;  12.2%      ;
-;     Processor 3            ;  11.7%      ;
-;     Processor 4            ;  11.3%      ;
-;     Processor 5            ;  10.0%      ;
-;     Processor 6            ;   9.9%      ;
-;     Processor 7            ;   9.9%      ;
-;     Processor 8            ;   9.9%      ;
-;     Processor 9            ;   9.9%      ;
-;     Processor 10           ;   9.5%      ;
-;     Processor 11           ;   9.4%      ;
-;     Processor 12           ;   9.4%      ;
-;     Processor 13           ;   9.4%      ;
-;     Processor 14           ;   9.3%      ;
-;     Processor 15           ;   9.3%      ;
-;     Processor 16           ;   9.3%      ;
+;     Processor 2            ;  19.7%      ;
+;     Processor 3            ;  19.5%      ;
+;     Processor 4            ;  19.4%      ;
+;     Processor 5            ;  17.8%      ;
+;     Processor 6            ;  17.8%      ;
 +----------------------------+-------------+
 
 
@@ -143,9 +133,9 @@ https://fpgasoftware.intel.com/eula.
 +------------+-----------------+----------------------------------------------------------------------------------+------+
 ; Fmax       ; Restricted Fmax ; Clock Name                                                                       ; Note ;
 +------------+-----------------+----------------------------------------------------------------------------------+------+
-; 43.51 MHz  ; 43.51 MHz       ; CLOCK_50                                                                         ;      ;
-; 190.04 MHz ; 190.04 MHz      ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ;      ;
-; 268.89 MHz ; 268.89 MHz      ; avconf:AVC|mI2C_CTRL_CLK                                                         ;      ;
+; 41.65 MHz  ; 41.65 MHz       ; CLOCK_50                                                                         ;      ;
+; 116.7 MHz  ; 116.7 MHz       ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ;      ;
+; 256.48 MHz ; 256.48 MHz      ; avconf:AVC|mI2C_CTRL_CLK                                                         ;      ;
 +------------+-----------------+----------------------------------------------------------------------------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -161,9 +151,9 @@ HTML report is unavailable in plain text report export.
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                                         ; -4.490 ; -32.901       ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -4.280 ; -207.260      ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 34.738 ; 0.000         ;
+; CLOCK_50                                                                         ; -4.733 ; -52.347       ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -4.634 ; -210.638      ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 31.431 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -172,9 +162,9 @@ HTML report is unavailable in plain text report export.
 +----------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                            ; Slack ; End Point TNS ;
 +----------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                         ; 0.316 ; 0.000         ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.400 ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.434 ; 0.000         ;
+; CLOCK_50                                                                         ; 0.223 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.316 ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.328 ; 0.000         ;
 +----------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -183,9 +173,9 @@ HTML report is unavailable in plain text report export.
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -5.227 ; -144.306      ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 14.094 ; 0.000         ;
-; CLOCK_50                                                                         ; 16.680 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -4.354 ; -109.115      ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 14.893 ; 0.000         ;
+; CLOCK_50                                                                         ; 17.263 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -194,9 +184,9 @@ HTML report is unavailable in plain text report export.
 +----------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                            ; Slack ; End Point TNS ;
 +----------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                         ; 1.164 ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 1.532 ; 0.000         ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 2.828 ; 0.000         ;
+; CLOCK_50                                                                         ; 0.861 ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 1.256 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 2.481 ; 0.000         ;
 +----------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -205,10 +195,10 @@ HTML report is unavailable in plain text report export.
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -0.394 ; -38.974       ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -0.394 ; -38.803       ;
 ; VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; 1.666  ; 0.000         ;
-; CLOCK_50                                                                         ; 8.873  ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.776 ; 0.000         ;
+; CLOCK_50                                                                         ; 8.867  ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.786 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -224,9 +214,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +------------+-----------------+----------------------------------------------------------------------------------+------+
 ; Fmax       ; Restricted Fmax ; Clock Name                                                                       ; Note ;
 +------------+-----------------+----------------------------------------------------------------------------------+------+
-; 43.08 MHz  ; 43.08 MHz       ; CLOCK_50                                                                         ;      ;
-; 194.29 MHz ; 194.29 MHz      ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ;      ;
-; 270.2 MHz  ; 270.2 MHz       ; avconf:AVC|mI2C_CTRL_CLK                                                         ;      ;
+; 40.95 MHz  ; 40.95 MHz       ; CLOCK_50                                                                         ;      ;
+; 122.22 MHz ; 122.22 MHz      ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ;      ;
+; 255.1 MHz  ; 255.1 MHz       ; avconf:AVC|mI2C_CTRL_CLK                                                         ;      ;
 +------------+-----------------+----------------------------------------------------------------------------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -236,9 +226,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                                         ; -4.302 ; -36.018       ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -4.275 ; -206.199      ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 34.853 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -4.641 ; -211.486      ;
+; CLOCK_50                                                                         ; -4.564 ; -58.335       ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 31.818 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -247,9 +237,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                            ; Slack ; End Point TNS ;
 +----------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                         ; 0.301 ; 0.000         ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.400 ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.424 ; 0.000         ;
+; CLOCK_50                                                                         ; 0.214 ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.304 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.315 ; 0.000         ;
 +----------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -258,9 +248,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -5.208 ; -145.157      ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 14.247 ; 0.000         ;
-; CLOCK_50                                                                         ; 16.809 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -4.365 ; -111.469      ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 15.044 ; 0.000         ;
+; CLOCK_50                                                                         ; 17.166 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -269,9 +259,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                            ; Slack ; End Point TNS ;
 +----------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                         ; 1.304 ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 1.492 ; 0.000         ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 2.937 ; 0.000         ;
+; CLOCK_50                                                                         ; 0.814 ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 1.263 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 2.546 ; 0.000         ;
 +----------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -280,10 +270,10 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -0.394 ; -38.953       ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -0.394 ; -37.809       ;
 ; VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; 1.666  ; 0.000         ;
-; CLOCK_50                                                                         ; 8.831  ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.755 ; 0.000         ;
+; CLOCK_50                                                                         ; 8.824  ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.763 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -299,9 +289,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                                         ; -3.564 ; -3.564        ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -2.146 ; -99.169       ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 36.340 ; 0.000         ;
+; CLOCK_50                                                                         ; -3.681 ; -3.681        ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -2.344 ; -99.241       ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 33.610 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -310,9 +300,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                            ; Slack ; End Point TNS ;
 +----------------------------------------------------------------------------------+-------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.147 ; 0.000         ;
-; CLOCK_50                                                                         ; 0.178 ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.245 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.111 ; 0.000         ;
+; CLOCK_50                                                                         ; 0.130 ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.193 ; 0.000         ;
 +----------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -321,9 +311,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -2.900 ; -76.709       ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 16.264 ; 0.000         ;
-; CLOCK_50                                                                         ; 17.756 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -2.309 ; -53.132       ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 16.676 ; 0.000         ;
+; CLOCK_50                                                                         ; 18.144 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -332,9 +322,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                            ; Slack ; End Point TNS ;
 +----------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                         ; 0.699 ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.890 ; 0.000         ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 1.389 ; 0.000         ;
+; CLOCK_50                                                                         ; 0.470 ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.847 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 1.210 ; 0.000         ;
 +----------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -343,10 +333,10 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.017  ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -0.005 ; -0.067        ;
 ; VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; 1.666  ; 0.000         ;
-; CLOCK_50                                                                         ; 8.787  ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.887 ; 0.000         ;
+; CLOCK_50                                                                         ; 8.783  ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.896 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -362,9 +352,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                                         ; -2.987 ; -2.987        ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -2.025 ; -91.655       ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 36.787 ; 0.000         ;
+; CLOCK_50                                                                         ; -3.100 ; -3.100        ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -2.214 ; -92.587       ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 34.449 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -373,9 +363,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                            ; Slack ; End Point TNS ;
 +----------------------------------------------------------------------------------+-------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.133 ; 0.000         ;
-; CLOCK_50                                                                         ; 0.157 ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.220 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.095 ; 0.000         ;
+; CLOCK_50                                                                         ; 0.120 ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.176 ; 0.000         ;
 +----------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -384,9 +374,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; -2.679 ; -71.894       ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 16.599 ; 0.000         ;
-; CLOCK_50                                                                         ; 17.982 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; -2.171 ; -51.492       ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 16.966 ; 0.000         ;
+; CLOCK_50                                                                         ; 18.200 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -395,9 +385,9 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+-------+---------------+
 ; Clock                                                                            ; Slack ; End Point TNS ;
 +----------------------------------------------------------------------------------+-------+---------------+
-; CLOCK_50                                                                         ; 0.698 ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.736 ; 0.000         ;
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 1.371 ; 0.000         ;
+; CLOCK_50                                                                         ; 0.412 ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.735 ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 1.196 ; 0.000         ;
 +----------------------------------------------------------------------------------+-------+---------------+
 
 
@@ -406,10 +396,10 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+--------+---------------+
 ; Clock                                                                            ; Slack  ; End Point TNS ;
 +----------------------------------------------------------------------------------+--------+---------------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.046  ; 0.000         ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; 0.031  ; 0.000         ;
 ; VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; 1.666  ; 0.000         ;
-; CLOCK_50                                                                         ; 8.781  ; 0.000         ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.889 ; 0.000         ;
+; CLOCK_50                                                                         ; 8.776  ; 0.000         ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 18.895 ; 0.000         ;
 +----------------------------------------------------------------------------------+--------+---------------+
 
 
@@ -425,16 +415,16 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +-----------------------------------------------------------------------------------+----------+-------+----------+---------+---------------------+
 ; Clock                                                                             ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
 +-----------------------------------------------------------------------------------+----------+-------+----------+---------+---------------------+
-; Worst-case Slack                                                                  ; -4.490   ; 0.133 ; -5.227   ; 0.698   ; -0.394              ;
-;  CLOCK_50                                                                         ; -4.490   ; 0.157 ; 16.680   ; 0.698   ; 8.781               ;
+; Worst-case Slack                                                                  ; -4.733   ; 0.095 ; -4.365   ; 0.412   ; -0.394              ;
+;  CLOCK_50                                                                         ; -4.733   ; 0.120 ; 17.166   ; 0.412   ; 8.776               ;
 ;  VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; N/A      ; N/A   ; N/A      ; N/A     ; 1.666               ;
-;  VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 34.738   ; 0.220 ; 14.094   ; 0.736   ; 18.755              ;
-;  avconf:AVC|mI2C_CTRL_CLK                                                         ; -4.280   ; 0.133 ; -5.227   ; 1.371   ; -0.394              ;
-; Design-wide TNS                                                                   ; -242.217 ; 0.0   ; -145.157 ; 0.0     ; -38.974             ;
-;  CLOCK_50                                                                         ; -36.018  ; 0.000 ; 0.000    ; 0.000   ; 0.000               ;
+;  VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 31.431   ; 0.176 ; 14.893   ; 0.735   ; 18.763              ;
+;  avconf:AVC|mI2C_CTRL_CLK                                                         ; -4.641   ; 0.095 ; -4.365   ; 1.196   ; -0.394              ;
+; Design-wide TNS                                                                   ; -269.821 ; 0.0   ; -111.469 ; 0.0     ; -38.803             ;
+;  CLOCK_50                                                                         ; -58.335  ; 0.000 ; 0.000    ; 0.000   ; 0.000               ;
 ;  VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]   ; N/A      ; N/A   ; N/A      ; N/A     ; 0.000               ;
 ;  VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 0.000    ; 0.000 ; 0.000    ; 0.000   ; 0.000               ;
-;  avconf:AVC|mI2C_CTRL_CLK                                                         ; -207.260 ; 0.000 ; -145.157 ; 0.000   ; -38.974             ;
+;  avconf:AVC|mI2C_CTRL_CLK                                                         ; -211.486 ; 0.000 ; -111.469 ; 0.000   ; -38.803             ;
 +-----------------------------------------------------------------------------------+----------+-------+----------+---------+---------------------+
 
 
@@ -963,11 +953,11 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+--------------+----------+----------+----------+
 ; From Clock                                                                       ; To Clock                                                                         ; RR Paths     ; FR Paths ; RF Paths ; FF Paths ;
 +----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+--------------+----------+----------+----------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 772          ; 0        ; 0        ; 0        ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 763          ; 0        ; 0        ; 0        ;
 ; CLOCK_50                                                                         ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 36           ; 0        ; 0        ; 0        ;
 ; avconf:AVC|mI2C_CTRL_CLK                                                         ; CLOCK_50                                                                         ; 1            ; 1        ; 0        ; 0        ;
 ; CLOCK_50                                                                         ; CLOCK_50                                                                         ; > 2147483647 ; 0        ; 0        ; 0        ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 2207         ; 0        ; 0        ; 0        ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 2271         ; 0        ; 0        ; 0        ;
 +----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+--------------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -977,11 +967,11 @@ Entries labeled "false path" only account for clock-to-clock false paths and not
 +----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+--------------+----------+----------+----------+
 ; From Clock                                                                       ; To Clock                                                                         ; RR Paths     ; FR Paths ; RF Paths ; FF Paths ;
 +----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+--------------+----------+----------+----------+
-; avconf:AVC|mI2C_CTRL_CLK                                                         ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 772          ; 0        ; 0        ; 0        ;
+; avconf:AVC|mI2C_CTRL_CLK                                                         ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 763          ; 0        ; 0        ; 0        ;
 ; CLOCK_50                                                                         ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 36           ; 0        ; 0        ; 0        ;
 ; avconf:AVC|mI2C_CTRL_CLK                                                         ; CLOCK_50                                                                         ; 1            ; 1        ; 0        ; 0        ;
 ; CLOCK_50                                                                         ; CLOCK_50                                                                         ; > 2147483647 ; 0        ; 0        ; 0        ;
-; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 2207         ; 0        ; 0        ; 0        ;
+; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 2271         ; 0        ; 0        ; 0        ;
 +----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+--------------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -991,9 +981,9 @@ Entries labeled "false path" only account for clock-to-clock false paths and not
 +------------+----------------------------------------------------------------------------------+----------+----------+----------+----------+
 ; From Clock ; To Clock                                                                         ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
 +------------+----------------------------------------------------------------------------------+----------+----------+----------+----------+
-; CLOCK_50   ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 33       ; 0        ; 0        ; 0        ;
-; CLOCK_50   ; CLOCK_50                                                                         ; 22       ; 0        ; 0        ; 0        ;
-; CLOCK_50   ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 25       ; 0        ; 0        ; 0        ;
+; CLOCK_50   ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 32       ; 0        ; 0        ; 0        ;
+; CLOCK_50   ; CLOCK_50                                                                         ; 17       ; 0        ; 0        ; 0        ;
+; CLOCK_50   ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 28       ; 0        ; 0        ; 0        ;
 +------------+----------------------------------------------------------------------------------+----------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -1003,9 +993,9 @@ Entries labeled "false path" only account for clock-to-clock false paths and not
 +------------+----------------------------------------------------------------------------------+----------+----------+----------+----------+
 ; From Clock ; To Clock                                                                         ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
 +------------+----------------------------------------------------------------------------------+----------+----------+----------+----------+
-; CLOCK_50   ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 33       ; 0        ; 0        ; 0        ;
-; CLOCK_50   ; CLOCK_50                                                                         ; 22       ; 0        ; 0        ; 0        ;
-; CLOCK_50   ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 25       ; 0        ; 0        ; 0        ;
+; CLOCK_50   ; avconf:AVC|mI2C_CTRL_CLK                                                         ; 32       ; 0        ; 0        ; 0        ;
+; CLOCK_50   ; CLOCK_50                                                                         ; 17       ; 0        ; 0        ; 0        ;
+; CLOCK_50   ; VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk ; 28       ; 0        ; 0        ; 0        ;
 +------------+----------------------------------------------------------------------------------+----------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -1032,7 +1022,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 ; Unconstrained Input Ports       ; 14    ; 14   ;
 ; Unconstrained Input Port Paths  ; 39    ; 39   ;
 ; Unconstrained Output Ports      ; 86    ; 86   ;
-; Unconstrained Output Port Paths ; 807   ; 807  ;
+; Unconstrained Output Port Paths ; 806   ; 806  ;
 +---------------------------------+-------+------+
 
 
@@ -1287,11 +1277,11 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
     Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Processing started: Thu Dec  3 09:21:39 2026
+    Info: Processing started: Thu Dec  3 21:19:22 2026
 Info: Command: quartus_sta platformer -c platformer
 Info: qsta_default_script.tcl version: #1
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
-Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
+Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
 Info (21077): Low junction temperature is 0 degrees C
 Info (21077): High junction temperature is 85 degrees C
 Critical Warning (332012): Synopsys Design Constraints File file not found: 'platformer.sdc'. A Synopsys Design Constraints File is required by the Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
@@ -1315,37 +1305,37 @@ Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1100mV 85C Model
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -4.490
+Info (332146): Worst-case setup slack is -4.733
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -4.490             -32.901 CLOCK_50 
-    Info (332119):    -4.280            -207.260 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):    34.738               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case hold slack is 0.316
+    Info (332119):    -4.733             -52.347 CLOCK_50 
+    Info (332119):    -4.634            -210.638 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    31.431               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case hold slack is 0.223
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.316               0.000 CLOCK_50 
-    Info (332119):     0.400               0.000 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):     0.434               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case recovery slack is -5.227
+    Info (332119):     0.223               0.000 CLOCK_50 
+    Info (332119):     0.316               0.000 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):     0.328               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case recovery slack is -4.354
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -5.227            -144.306 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):    14.094               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):    16.680               0.000 CLOCK_50 
-Info (332146): Worst-case removal slack is 1.164
+    Info (332119):    -4.354            -109.115 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    14.893               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    17.263               0.000 CLOCK_50 
+Info (332146): Worst-case removal slack is 0.861
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     1.164               0.000 CLOCK_50 
-    Info (332119):     1.532               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):     2.828               0.000 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):     0.861               0.000 CLOCK_50 
+    Info (332119):     1.256               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     2.481               0.000 avconf:AVC|mI2C_CTRL_CLK 
 Info (332146): Worst-case minimum pulse width slack is -0.394
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.394             -38.974 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    -0.394             -38.803 avconf:AVC|mI2C_CTRL_CLK 
     Info (332119):     1.666               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0] 
-    Info (332119):     8.873               0.000 CLOCK_50 
-    Info (332119):    18.776               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.867               0.000 CLOCK_50 
+    Info (332119):    18.786               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info (332114): Report Metastability: Found 2 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info: Analyzing Slow 1100mV 0C Model
@@ -1359,37 +1349,37 @@ Info (332097): The following timing edges are non-unate.  The Timing Analyzer wi
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -4.302
+Info (332146): Worst-case setup slack is -4.641
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -4.302             -36.018 CLOCK_50 
-    Info (332119):    -4.275            -206.199 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):    34.853               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case hold slack is 0.301
+    Info (332119):    -4.641            -211.486 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    -4.564             -58.335 CLOCK_50 
+    Info (332119):    31.818               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case hold slack is 0.214
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.301               0.000 CLOCK_50 
-    Info (332119):     0.400               0.000 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):     0.424               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case recovery slack is -5.208
+    Info (332119):     0.214               0.000 CLOCK_50 
+    Info (332119):     0.304               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.315               0.000 avconf:AVC|mI2C_CTRL_CLK 
+Info (332146): Worst-case recovery slack is -4.365
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -5.208            -145.157 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):    14.247               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):    16.809               0.000 CLOCK_50 
-Info (332146): Worst-case removal slack is 1.304
+    Info (332119):    -4.365            -111.469 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    15.044               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    17.166               0.000 CLOCK_50 
+Info (332146): Worst-case removal slack is 0.814
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     1.304               0.000 CLOCK_50 
-    Info (332119):     1.492               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):     2.937               0.000 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):     0.814               0.000 CLOCK_50 
+    Info (332119):     1.263               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     2.546               0.000 avconf:AVC|mI2C_CTRL_CLK 
 Info (332146): Worst-case minimum pulse width slack is -0.394
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.394             -38.953 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    -0.394             -37.809 avconf:AVC|mI2C_CTRL_CLK 
     Info (332119):     1.666               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0] 
-    Info (332119):     8.831               0.000 CLOCK_50 
-    Info (332119):    18.755               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.824               0.000 CLOCK_50 
+    Info (332119):    18.763               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info (332114): Report Metastability: Found 2 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info: Analyzing Fast 1100mV 85C Model
@@ -1403,37 +1393,37 @@ Info (332097): The following timing edges are non-unate.  The Timing Analyzer wi
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -3.564
+Info (332146): Worst-case setup slack is -3.681
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.564              -3.564 CLOCK_50 
-    Info (332119):    -2.146             -99.169 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):    36.340               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case hold slack is 0.147
+    Info (332119):    -3.681              -3.681 CLOCK_50 
+    Info (332119):    -2.344             -99.241 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    33.610               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case hold slack is 0.111
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.147               0.000 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):     0.178               0.000 CLOCK_50 
-    Info (332119):     0.245               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case recovery slack is -2.900
+    Info (332119):     0.111               0.000 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):     0.130               0.000 CLOCK_50 
+    Info (332119):     0.193               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case recovery slack is -2.309
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -2.900             -76.709 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):    16.264               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):    17.756               0.000 CLOCK_50 
-Info (332146): Worst-case removal slack is 0.699
+    Info (332119):    -2.309             -53.132 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    16.676               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    18.144               0.000 CLOCK_50 
+Info (332146): Worst-case removal slack is 0.470
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.699               0.000 CLOCK_50 
-    Info (332119):     0.890               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):     1.389               0.000 avconf:AVC|mI2C_CTRL_CLK 
-Info (332146): Worst-case minimum pulse width slack is 0.017
+    Info (332119):     0.470               0.000 CLOCK_50 
+    Info (332119):     0.847               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     1.210               0.000 avconf:AVC|mI2C_CTRL_CLK 
+Info (332146): Worst-case minimum pulse width slack is -0.005
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.017               0.000 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    -0.005              -0.067 avconf:AVC|mI2C_CTRL_CLK 
     Info (332119):     1.666               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0] 
-    Info (332119):     8.787               0.000 CLOCK_50 
-    Info (332119):    18.887               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.783               0.000 CLOCK_50 
+    Info (332119):    18.896               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info (332114): Report Metastability: Found 2 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info: Analyzing Fast 1100mV 0C Model
@@ -1445,45 +1435,45 @@ Info (332097): The following timing edges are non-unate.  The Timing Analyzer wi
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -2.987
+Info (332146): Worst-case setup slack is -3.100
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -2.987              -2.987 CLOCK_50 
-    Info (332119):    -2.025             -91.655 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):    36.787               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case hold slack is 0.133
+    Info (332119):    -3.100              -3.100 CLOCK_50 
+    Info (332119):    -2.214             -92.587 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    34.449               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case hold slack is 0.095
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.133               0.000 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):     0.157               0.000 CLOCK_50 
-    Info (332119):     0.220               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-Info (332146): Worst-case recovery slack is -2.679
+    Info (332119):     0.095               0.000 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):     0.120               0.000 CLOCK_50 
+    Info (332119):     0.176               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+Info (332146): Worst-case recovery slack is -2.171
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -2.679             -71.894 avconf:AVC|mI2C_CTRL_CLK 
-    Info (332119):    16.599               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):    17.982               0.000 CLOCK_50 
-Info (332146): Worst-case removal slack is 0.698
+    Info (332119):    -2.171             -51.492 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):    16.966               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    18.200               0.000 CLOCK_50 
+Info (332146): Worst-case removal slack is 0.412
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.698               0.000 CLOCK_50 
-    Info (332119):     0.736               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
-    Info (332119):     1.371               0.000 avconf:AVC|mI2C_CTRL_CLK 
-Info (332146): Worst-case minimum pulse width slack is 0.046
+    Info (332119):     0.412               0.000 CLOCK_50 
+    Info (332119):     0.735               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     1.196               0.000 avconf:AVC|mI2C_CTRL_CLK 
+Info (332146): Worst-case minimum pulse width slack is 0.031
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.046               0.000 avconf:AVC|mI2C_CTRL_CLK 
+    Info (332119):     0.031               0.000 avconf:AVC|mI2C_CTRL_CLK 
     Info (332119):     1.666               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0] 
-    Info (332119):     8.781               0.000 CLOCK_50 
-    Info (332119):    18.889               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.776               0.000 CLOCK_50 
+    Info (332119):    18.895               0.000 VGA|mypll|altpll_component|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk 
 Info (332114): Report Metastability: Found 2 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info (332102): Design is not fully constrained for setup requirements
 Info (332102): Design is not fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 6 warnings
-    Info: Peak virtual memory: 5501 megabytes
-    Info: Processing ended: Thu Dec  3 09:21:44 2026
-    Info: Elapsed time: 00:00:05
-    Info: Total CPU time (on all processors): 00:00:09
+    Info: Peak virtual memory: 5443 megabytes
+    Info: Processing ended: Thu Dec  3 21:19:31 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:15
 
 
